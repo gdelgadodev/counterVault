@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposita tu dinero</title>
+    <link rel="stylesheet" href="deposito.css">
+
+</head>
+<body>
+    <header>
+        <h1>Logo</h1>
+        <nav>
+            <a href="dashboard.html">Subastas</a>
+            <a href="inventory.html">Inventario</a>
+            
+        </nav>
+    </header>
+    <h1>Depositar fondos</h1>
+    <form action="" method="get">
+        <label for="payment_option"></label>
+        <select name="po" id="payment_option" title="Seleccionar">
+            <option value="0" disabled selected>Seleccionar</option>
+            <option value="MasterCard">MasterCard</option>
+            <option value="Visa">Visa</option>
+        </select> <br>
+
+         <br> 
+
+        <label for="cc_number">Número de Tarjeta</label> <br>
+        <input type="text" name="cc" id="cc_number"> <br>
+        <br>
+
+        <table align="center">
+            <thead><label for="">Fecha de Caducidad</label></thead>
+            <tr>
+                <td><label for="cc_exp_dateM">Mes</label></td>
+                <td><label for="cc_exp_dateY">Año</label></td>
+            </tr>
+            <tr>
+                <td><input type="text" name="fechaVencimientoMes" id="cc_exp_dateM"></td>
+                <td><input type="text" name="fechaVencimientoYear" id="cc_exp_dateY"></td>
+            </tr>
+        <br>
+        </table>
+
+        <br> 
+
+        <label for="cc_sec_code">Codigo de Seguridad</label> <br>
+        <input type="text" name="cod_seguridad" id="cc_sec_code"><br>
+
+        <br>
+
+        <label for="cc_titular">Titular de la Tarjeta</label> <br>
+        <input type="text" name="tarj_titular" id="cc_holder"> <br>
+
+        <br>
+        <table align="center">
+            <tr>
+                <td><label for="cc_country">Pais</label></td>
+                <td><label for="cc_postalcode">Codigo Postal</label></td>
+            </tr>
+            <tr>
+                <td><input type="text" name="tarj_pais" id="cc_country"></td>
+                <td><input type="text" name="tarj_codpostal" id="cc_postalcode"></td>
+            </tr>
+        </table>
+        <br>
+        <input type="checkbox" name="guardar_tar_info" id="save_cc_info">
+        <label for="save_cc_info">Guardar informacion de la tarjeta para próximas compras</label> <br>
+        <br>
+
+        <table align="center">
+            <tr>
+                <!--<td><input type="button" value="Atrás"></td>-->
+                <!--aca lo q tenia pensado era hacer un boton que te llevara a la pagina anterior-->
+
+                <!--<td><input type="submit" value="Continuar"><a href=""></a></td>-->
+                <!--y aca uno q te dejara avanzar mandando el formulario-->
+                <td><a href="dashboard.html" class="boton_atras">Atrás</a></td>
+                <td><a href="pagoexitoso.html" class="boton_continuar">Continuar</a></td>
+            </tr>
+
+
+        </table>
+
+
+
+
+    </form>
+</body>
+</html>
