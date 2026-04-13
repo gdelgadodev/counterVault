@@ -1,0 +1,16 @@
+.boton_iniciar_sesion{
+background-color: #6a306b;
+border: none;
+color: aliceblue;
+padding: 10px 17px;
+text-align: center;
+text-decoration: none;
+border-radius: 12px;
+font-family: sans-serif;
+box-shadow: 2px 2px 5px #6a306b;
+}
+
+a{
+    text-decoration: none;
+    color: #6a306b;
+}
