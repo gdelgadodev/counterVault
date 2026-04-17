@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inventario</title>
     <link rel="stylesheet" href="basepagina.css">
+    <link rel="stylesheet" href="inventory.css">
 </head>
 <body>
     <header>
@@ -25,27 +26,73 @@
    
     <h2>Inventario</h2>
 
-    <div>
-        <label for="select_tier">Rareza</label><br>
-        <select id="select_tier" name="seleccionar rareza" title="Seleccione...">
-            <option>Consumer Grade</option>
-            <option>Industrial Grade</option>
-            <option>Mil-Spec</Mil-Spec></option>
-            <option>Restricted</option>
-            <option>Classified</option>
-            <option>Convert</option>
-        </select>
-    </div>
+    <div class="sidebar">
+        <ul>
+            <ul>
+            <li>Precio</li>
+                <li>
+                    <label for="price_inv"></label>
+                    <input type="text" name="precio_inventario" id="price_inv">
+                </li>
+            <li>
+                <label for="select_tier">Estado</label><br>
+                    <select id="select_tier" name="seleccionar rareza" title="Seleccione...">
+                    <option>Factory New (FN)</option>
+                    <option>Minimal Wear (MW)</option>
+                    <option>Field-Tested (FT)</option>
+                    <option>Well-Worn (WW)</option>
+                    <option>Battle-Scarred (BS)</option>
+                </select>
+            </li>
+            <li>
+                <li><a href="">Tipos de Arma</a></li>
+                <ul class="tiposArma">
+                    <li><a href="">Rifles</a>
+                        <ul>
+                            <li><a href="">AK-47</a></li>
+                            <li><a href="">M4A4</a></li>
+                            <li><a href="">M4A1-S</a></li>
+                            <li><a href="">AWP</a></li>
+                            <li><a href="">AUG</a></li>
+                            <li><a href="">FAMAS</a></li>
+                            <li><a href="">GALIL-AR</a></li>
+                            <li><a href="">SG</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="">Knifes</a>
+                    <ul>
+                            <li><a href="">BAYONET</a></li>
+                            <li><a href="">BUTTERFLY</a></li>
+                            <li><a href="">M9 BAYONET</a></li>
+                            <li><a href="">KARAMBIT</a></li>
+                            <li><a href="">TALON</a></li>
+                            <li><a href="">BOWIE</a></li>
+                            <li><a href="">DAGGERS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="">Gloves</a>
+                        <ul>
+                            <li><a href="">BAYONET</a></li>
+                            <li><a href="">BUTTERFLY</a></li>
+                            <li><a href="">M9 BAYONET</a></li>
+                            <li><a href="">KARAMBIT</a></li>
+                            <li><a href="">TALON</a></li>
+                            <li><a href="">BOWIE</a></li>
+                            <li><a href="">DAGGERS</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="">Submachine Guns</a></li>
+                    <li><a href="">Pistols</a></li>
+                    <li><a href="">Agents</a></li>
+                </ul>
+            </li>
+        </ul>
+<!--tipo de arma, rareza tipo color, float,-->
 
-    <div>
-        <label for="select_tier">Estado</label><br>
-        <select id="select_tier" name="seleccionar rareza" title="Seleccione...">
-            <option>Factory New (FN)</option>
-            <option>Minimal Wear (MW)</option>
-            <option>Field-Tested (FT)</option>
-            <option>Well-Worn (WW)</option>
-            <option>Battle-Scarred (BS)</option>
-        </select>
+       </ul>
+
+
+
     </div>
 
 </body>
