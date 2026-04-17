@@ -2,6 +2,18 @@ ul {
     list-style: none;
 }
 
+.tiposArma li ul{
+    display: none;
+    position: absolute;
+    min-width: 140px;
+}
+
+/*pongo esto porque sino las sublistas
+ aparecen en cualquier lado al pasar el cursor*/
+.tiposArma li{
+    position: relative;
+}
+
 .tiposArma li a{
     background-color:#383838 ;
     color: aliceblue;
@@ -11,27 +23,29 @@ ul {
 
 }
 
-.sidebar{
-float: left;
-}
-
-
 .tiposArma li a:hover{
     background-color: #5e5e5e;
 }
 
 
-
-.tiposArma li ul{
-    display: none;
-position: absolute;
-min-width: 140px;
-}
 .tiposArma li:hover > ul{
     display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 130px;
 }
 
 .tiposArma li ul li ul{
     right: -400px;
     top: 0px
 }
+
+.sidebar{
+float: left;
+}
+
+
+
+
+

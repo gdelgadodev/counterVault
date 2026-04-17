@@ -29,67 +29,117 @@
     <div class="sidebar">
         <ul>
             <ul>
-            <li>Precio</li>
+                <li>Precio</li>
+                    <li>
+                        <label for="price_inv"></label>
+                        <input type="text" name="precio_inventario" id="price_inv">
+                    </li>
                 <li>
-                    <label for="price_inv"></label>
-                    <input type="text" name="precio_inventario" id="price_inv">
+                    <label for="select_tier">Estado</label><br>
+                        <select id="select_tier" name="seleccionar rareza" title="Seleccione...">
+                        <option>Factory New (FN)</option>
+                        <option>Minimal Wear (MW)</option>
+                        <option>Field-Tested (FT)</option>
+                        <option>Well-Worn (WW)</option>
+                        <option>Battle-Scarred (BS)</option>
+                    </select>
                 </li>
-            <li>
-                <label for="select_tier">Estado</label><br>
-                    <select id="select_tier" name="seleccionar rareza" title="Seleccione...">
-                    <option>Factory New (FN)</option>
-                    <option>Minimal Wear (MW)</option>
-                    <option>Field-Tested (FT)</option>
-                    <option>Well-Worn (WW)</option>
-                    <option>Battle-Scarred (BS)</option>
-                </select>
-            </li>
-            <li>
-                <li><a href="">Tipos de Arma</a></li>
-                <ul class="tiposArma">
-                    <li><a href="">Rifles</a>
-                        <ul>
-                            <li><a href="">AK-47</a></li>
-                            <li><a href="">M4A4</a></li>
-                            <li><a href="">M4A1-S</a></li>
-                            <li><a href="">AWP</a></li>
-                            <li><a href="">AUG</a></li>
-                            <li><a href="">FAMAS</a></li>
-                            <li><a href="">GALIL-AR</a></li>
-                            <li><a href="">SG</a></li>
+                <li>
+                    <label for="weapon_types">Tipos de Arma</label><br>
+                        <ul class="tiposArma">
+                            <li><a href="">Rifles</a>
+                                <ul>
+                                    <li><a href="">All rifles</a></li>
+                                    <li><a href="">AK-47</a></li>
+                                    <li><a href="">M4A4</a></li>
+                                    <li><a href="">M4A1-S</a></li>
+                                    <li><a href="">AWP</a></li>
+                                    <li><a href="">AUG</a></li>
+                                    <li><a href="">FAMAS</a></li>
+                                    <li><a href="">GALIL-AR</a></li>
+                                    <li><a href="">SG</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Knives</a>
+                                <ul>
+                                    <li><a href="">All knives</a></li>
+                                    <li><a href="">BAYONET</a></li>
+                                    <li><a href="">BUTTERFLY</a></li>
+                                    <li><a href="">M9 BAYONET</a></li>
+                                    <li><a href="">KARAMBIT</a></li>
+                                    <li><a href="">TALON</a></li>
+                                    <li><a href="">BOWIE</a></li>
+                                    <li><a href="">DAGGERS</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Gloves</a>
+                                <ul>
+                                    <li><a href="">All gloves</a></li>
+                                    <li><a href="">BAYONET</a></li>
+                                    <li><a href="">BUTTERFLY</a></li>
+                                    <li><a href="">M9 BAYONET</a></li>
+                                    <li><a href="">KARAMBIT</a></li>
+                                    <li><a href="">TALON</a></li>
+                                    <li><a href="">BOWIE</a></li>
+                                    <li><a href="">DAGGERS</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Submachine Guns</a>
+                                <ul>
+                                    <li><a href="">All submachine guns</a></li>
+                                    <li><a href="">BAYONET</a></li>
+                                    <li><a href="">MAC-10</a></li>
+                                    <li><a href="">MP5-SD</a></li>
+                                    <li><a href="">MP7</a></li>
+                                    <li><a href="">MP9</a></li>
+                                    <li><a href="">PP-BIZON</a></li>
+                                    <li><a href="">UMP-45</a></li>
+                                    <li><a href="">P90</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Pistols</a>
+                                <ul>
+                                    <li><a href="">All pistols</a></li>
+                                    <li><a href="">USP-S</a></li>
+                                    <li><a href="">Glock-18</a></li>
+                                    <li><a href="">Five-seveN</a></li>
+                                    <li><a href="">CZ75-Auto</a></li>
+                                    <li><a href="">P2000</a></li>
+                                    <li><a href="">Berettas Dobles</a></li>
+                                    <li><a href="">Desert Eagle</a></li>
+                                    <li><a href="">Tec-9</a></li>
+                                    <li><a href="">P250</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Agents</a>
+                                <ul>
+                                    <li><a href="">All agents</a></li>
+                                    <li><a href="">Counter-Terrorists</a></li>
+                                    <li><a href="">Terrorists</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Shotguns</a>
+                                <ul>
+                                    <li><a href="">All shotguns</a></li>
+                                    <li><a href="">Nova</a></li>
+                                    <li><a href="">MAG-7</a></li>
+                                    <li><a href="">XM1014</a></li>
+                                    <li><a href="">Sawed-off</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="">Machine Guns</a>
+                                <ul>
+                                    <li><a href="">All Machine Guns</a></li>
+                                    <li><a href="">M249</a></li>
+                                    <li><a href="">Negev</a></li>
+                                </ul>
+                            </li>
                         </ul>
                     </li>
-                    <li><a href="">Knifes</a>
-                    <ul>
-                            <li><a href="">BAYONET</a></li>
-                            <li><a href="">BUTTERFLY</a></li>
-                            <li><a href="">M9 BAYONET</a></li>
-                            <li><a href="">KARAMBIT</a></li>
-                            <li><a href="">TALON</a></li>
-                            <li><a href="">BOWIE</a></li>
-                            <li><a href="">DAGGERS</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="">Gloves</a>
-                        <ul>
-                            <li><a href="">BAYONET</a></li>
-                            <li><a href="">BUTTERFLY</a></li>
-                            <li><a href="">M9 BAYONET</a></li>
-                            <li><a href="">KARAMBIT</a></li>
-                            <li><a href="">TALON</a></li>
-                            <li><a href="">BOWIE</a></li>
-                            <li><a href="">DAGGERS</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="">Submachine Guns</a></li>
-                    <li><a href="">Pistols</a></li>
-                    <li><a href="">Agents</a></li>
-                </ul>
-            </li>
-        </ul>
-<!--tipo de arma, rareza tipo color, float,-->
-
+                </li>
+            </ul>
        </ul>
+       <!--tipo de arma, rareza tipo color, float,-->
 
 
 
