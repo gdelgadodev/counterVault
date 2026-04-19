@@ -3,35 +3,41 @@ ul {
 }
 
 .tabla-container{
+    
     display: grid;
+    text-align:justify;
     grid-template-columns: 260px 1fr 1fr 1fr;
-    grid-template-rows: 0.2fr 3fr;
+    grid-template-rows: 0fr 3fr;
     grid-template-areas:
      "sidebar header header header"
      "sidebar main main main";
-    height: 100vh;
+    height:100vh;
+
 }
 
 
 #sidebar{
     grid-area: sidebar;
     float: left;
-    background-color: grey;
+    overflow-y: visible;
+    background-color: #383838;
 }
 
 .dashboard-container{
     grid-area: main;
-    background-color: blueviolet;
+    background-color: #1f1f1f;
 }
 
 .select li{
     position: relative;
+   text-align: center;
 }
 
 .select li ul{
     display: none;
     position: absolute;
     min-width: 110px;
+    
 }
 
 /*pongo esto porque sino las sublistas
@@ -57,24 +63,20 @@ ul {
     position: absolute;
     min-width: 140px;
     top: 0;
-    left: 140px;
-}
-
-.select li ul li ul{
-    right: -400px;
-    top: 0px
+    left: 100px;
 }
 
 
 
 .container{
+    position:relative;
     display:flex;
     align-items: center;
-    background: #fff;
-    padding: 2rem;
+    background: #1f1f1f;
+    padding: 10px;
     border-radius: 5px;
     margin:1rem auto;
-    width: 50%;
+    width: 100%;
 }
 
 #price_inv_slider{
@@ -91,5 +93,6 @@ ul {
     justify-content: center;
     align-items: center;
     font-size: 20px;
-    color: #383838;
+    color: #ffffff;
 }
+
