@@ -2,6 +2,28 @@ ul {
     list-style: none;
 }
 
+.tabla-container{
+    display: grid;
+    grid-template-columns: 260px 1fr 1fr 1fr;
+    grid-template-rows: 0.2fr 3fr;
+    grid-template-areas:
+     "sidebar header header header"
+     "sidebar main main main";
+    height: 100vh;
+}
+
+
+#sidebar{
+    grid-area: sidebar;
+    float: left;
+    background-color: grey;
+}
+
+.dashboard-container{
+    grid-area: main;
+    background-color: blueviolet;
+}
+
 .select li{
     position: relative;
 }
@@ -9,7 +31,7 @@ ul {
 .select li ul{
     display: none;
     position: absolute;
-    min-width: 140px;
+    min-width: 110px;
 }
 
 /*pongo esto porque sino las sublistas
@@ -35,7 +57,7 @@ ul {
     position: absolute;
     min-width: 140px;
     top: 0;
-    left: 150px;
+    left: 140px;
 }
 
 .select li ul li ul{
@@ -43,9 +65,7 @@ ul {
     top: 0px
 }
 
-.sidebar{
-float: left;
-}
+
 
 .container{
     display:flex;
