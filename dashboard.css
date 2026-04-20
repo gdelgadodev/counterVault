@@ -2,21 +2,21 @@ ul {
     list-style: none;
 }
 
-.tabla-container{
-    
+.tabla-container {
+
     display: grid;
-    text-align:justify;
-    grid-template-columns: 260px ;
+    text-align: justify;
+    grid-template-columns: 260px;
     grid-template-rows: 0fr 3fr;
     grid-template-areas:
-     "sidebar header header header"
-     "sidebar main main main";
-    height:100vh;
+        "sidebar header header header"
+        "sidebar main main main";
+    height: 100vh;
 
 }
 
 
-#sidebar{
+#sidebar {
     grid-area: sidebar;
     float: left;
     overflow-y: visible;
@@ -25,25 +25,25 @@ ul {
 
 
 
-.select li{
+.select li {
     position: relative;
-   text-align: center;
-   z-index: 1;
+    text-align: center;
+    z-index: 1;
 }
 
-.select li ul{
+.select li ul {
     display: none;
     position: absolute;
     min-width: 110px;
-    
+
 }
 
 /*pongo esto porque sino las sublistas
  aparecen en cualquier lado al pasar el cursor*/
 
 
-.select li a{
-    background-color:#383838 ;
+.select li a {
+    background-color: #383838;
     color: aliceblue;
     text-decoration: none;
     padding: 10px 15px;
@@ -51,12 +51,12 @@ ul {
 
 }
 
-.select li a:hover{
+.select li a:hover {
     background-color: #5e5e5e;
 }
 
 
-.select li:hover > ul{
+.select li:hover>ul {
     display: block;
     position: absolute;
     min-width: 140px;
@@ -66,18 +66,18 @@ ul {
 
 
 
-.container{
-    position:relative;
-    display:flex;
+.container {
+    position: relative;
+    display: flex;
     align-items: center;
     background: #1f1f1f;
     padding: 10px;
     border-radius: 5px;
-    margin:1rem auto;
+    margin: 1rem auto;
     width: 100%;
 }
 
-#price_inv_slider{
+#price_inv_slider {
     appearance: none;
     width: 100%;
     height: 7px;
@@ -86,7 +86,7 @@ ul {
     border-radius: 5px;
 }
 
-.value{
+.value {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -99,18 +99,18 @@ ul {
     list-style: none;
 }
 
-.tiposArma li ul{
+.tiposArma li ul {
     display: none;
     position: absolute;
     min-width: 140px;
 }
 
-.tiposArma li{
+.tiposArma li {
     position: relative;
 }
 
-.tiposArma li a{
-    background-color:#383838 ;
+.tiposArma li a {
+    background-color: #383838;
     color: aliceblue;
     text-decoration: none;
     padding: 10px 15px;
@@ -118,12 +118,12 @@ ul {
 
 }
 
-.tiposArma li a:hover{
+.tiposArma li a:hover {
     background-color: #5e5e5e;
 }
 
 
-.tiposArma li:hover > ul{
+.tiposArma li:hover>ul {
     display: block;
     position: absolute;
     min-width: 140px;
@@ -131,51 +131,80 @@ ul {
     left: 130px;
 }
 
-.tiposArma li ul li ul{
+.tiposArma li ul li ul {
     right: -400px;
     top: 0px
 }
 
-.sidebar{
-float: left;
+.sidebar {
+    float: left;
 }
-.showroom{
-    position:relative ;
-    left:10px;
-    width: 1550px;
-    height: 505px;
+
+.showroom {
+    position: relative;
+    left: 10px;
+    width: 100hv;
+    height: 100hv;
     border: none;
     z-index: 0;
 }
 
-img{
+img {
     width: 300px;
     height: 200px;
 
 }
-td{
+
+td {
     width: 300px;
+    padding-bottom: 15px;
 }
 
-.PrecioTiempoArma{
-text-align: center;
-
-
-}
-.boton_ofertar{
-font-size: 30px;
-background-color: #6a306b;
-border: none;
-color: aliceblue;
-padding:15px 100px;
-text-align: center;
-text-decoration: none;
-border-radius: 12px;
-font-family: sans-serif;
-box-shadow: 2px 2px 5px #6a306b;
+.PrecioTiempoArma {
+    text-align: center;
 
 }
 
-.boton_ofertar:hover{
+.boton_ofertar {
+    display: block;      
+    width: 100%;
+    font-size: 30px;
+    background-color: #6a306b;
+    padding: 15px 0;
+    border: none;
+    color: aliceblue;
+    padding: 15px 100px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+    box-sizing: border-box;
+
+}
+
+.boton_ofertar:hover {
+    background-color: #934394;
+}
+
+.boton_crearOferta {
+    position: fixed;        /* ← esto es lo clave */
+    bottom: 30px;           /* distancia desde abajo */
+    right: 30px;            /* distancia desde la derecha */
+    float: right;
+    border-radius: 100px;
+    z-index: 4;
+    font-size: 30px;
+    background-color: #6a306b;
+    border: 7px;
+    border-color: #ffffff;
+    color: aliceblue;
+    padding: 15px 25px;
+    text-align: center;
+    text-decoration: none;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+}
+.boton_crearOferta:hover {
     background-color: #934394;
 }
