@@ -1,14 +1,5 @@
-.boton_crear_subasta {
-    background-color: #6a306b;
-    border: none;
-    color: aliceblue;
-    padding: 10px 17px;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 12px;
-    font-family: sans-serif;
-    box-shadow: 2px 2px 5px #6a306b;
-}
+/*BOTONES*/
+
 
 a {
     text-decoration: none;
@@ -20,31 +11,26 @@ a {
     background-color: #6a306b;
     border: none;
     color: aliceblue;
-    padding: 10px 17px;
+    padding: 30px 200px;
     text-align: center;
     text-decoration: none;
     border-radius: 12px;
     font-family: sans-serif;
+    font-size: 40px;
     box-shadow: 2px 2px 5px #6a306b;
+    
+}
+
+input:focus{
+    background-color: bisque;
 }
 
 
-a {
-    text-decoration: none;
-    color: #6a306b;
-}
-
-
-ul {
-    list-style: none;
-    width: 260px;
-    padding-inline-start: 0;
-}
-
-
-div {
-    height: 100px;
-    width: 260px;
+#upload-box {
+    display: flex;
+    place-items: center;  
+    padding:0;     
+    width: 100%;
 }
 
 .grid-container {
@@ -58,31 +44,73 @@ div {
     height: 100vh;
 
 }
-
-#weapon-select-label {
+#weapon-select-label { /*esto no lo usamos nunca(?)*/
     padding-top: 200px;
 }
 
-.select ul li {
-    position: relative;
+.upload-zone {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 16px 16px;
     text-align: center;
+    width: 400px;
+    height: 200px;
+}
+div.upload-zone>p{
+    padding-top: 20px;
+    text-align:center;
+}
+.upload-zone:hover {
+    background: #383838;
+}
+
+#upload-box{
+    display: grid;
+    padding-top: 50px;
+    position: center;
+}
+
+#weapon-metadata {
+    display: inline-block;
+    align-items: center;
+    padding: 50px;
+    right: 200px;
+}
+
+td{
+    padding: 0px 30px;
+}
+table{padding-bottom: 30px;}
+
+tr.tiempo td{text-align: center}
+/*TODO LO QUE TIENE QUE VER CON MENUS Y SUBMENUS EN (casi) ORDEN*/
+/**/
+
+
+ul {
+    list-style: none;
     width: 260px;
+    padding-inline-start: 0;
+
 }
 
-.select li {
-    position: relative;
-    text-align: center;
-    z-index: 1;
+div>ul>li>ul{/*esto lo puse para q las listas queden mas chiquitas y no de 260px como el boton inicial*/
+    width: 120px;
 }
 
-.select li ul {
+div>ul>li>ul>li>ul{ /*lo mismo pero para las sublistas */
+    width: 120px;
+}
+
+
+
+.select li > ul { 
     display: none;
     position: absolute;
-    min-width: 100px;
-
+    min-width: 110px;
+    left: 100%;
+    top: 0;
 }
-
-
 
 .select li a {
     background-color: #383838;
@@ -98,37 +126,35 @@ div {
 }
 
 
-.select li:hover>ul {
+.select li:hover > ul {
     display: block;
     position: absolute;
     min-width: 140px;
     top: 0;
-    left: 230px;
+    left: 260px; 
 }
 
-
-.upload-zone {
-    border: 2px dashed #ccc;
-    border-radius: 8px;
-    padding: 16px;
+.select li {
+    position: relative;
     text-align: center;
-    width: 400px;
+    z-index: 1;
 }
 
-.upload-zone:hover {
-    background: #383838;
+.select li ul {
+    display: none;
+    position: absolute;
+    min-width: 100px;
+
 }
 
-#upload-box{
-    display: grid;
-    padding-left: 510px;
-    padding-top: 50px;
-    position: center;
+.select li ul li:hover > ul { 
+    padding: 0;
+    display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 100%;
 }
 
-#weapon-metadata {
-    display: inline-block;
-    align-items: center;
-    padding: 50px;
-    right: 200px;
-}
+
+

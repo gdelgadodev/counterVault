@@ -1,3 +1,7 @@
+
+/*CSS Base (Header y body)*/
+
+
 body {
 background-color: #1f1f1f;
 text-align: center;
@@ -94,3 +98,5 @@ padding-bottom: 0;
     height: 90px;
     object-fit: contain;
 }
+
+/*CSS RESPONSIVE*/
