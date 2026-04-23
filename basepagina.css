@@ -49,6 +49,11 @@ nav a:hover{color: #5e5e55;}
     
 }
 
+.dropmenu a:hover{
+    background-color: #5e5e55;
+    
+}
+
 div.dropmenu{
 padding-bottom: 0;
 }
