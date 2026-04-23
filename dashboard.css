@@ -3,7 +3,7 @@ ul {
 }
 
 .tabla-container {
-
+    width: 260px;
     display: grid;
     text-align: justify;
     grid-template-columns: 260px;
@@ -12,6 +12,26 @@ ul {
         "sidebar header header header"
         "sidebar main main main";
     height: 100vh;
+
+}
+
+
+#sidebar > ul{
+    padding: 0px 0px;
+}
+
+#sidebar > ul>ul{
+    padding: 0px 0px;
+}
+
+#sidebar > ul>li{
+    padding: 0px 0px;
+}
+.titulo{
+    text-align: center;
+    padding-bottom: 15px;
+    padding-top: 20px;
+    font-size: 20px;
 
 }
 
@@ -28,19 +48,29 @@ ul {
 .select li {
     position: relative;
     text-align: center;
+    
     z-index: 1;
 }
 
-.select li ul {
+
+.select li > ul {
     display: none;
     position: absolute;
     min-width: 110px;
-
+    left: 100%;
+    top: 0;
 }
 
-/*pongo esto porque sino las sublistas
- aparecen en cualquier lado al pasar el cursor*/
+.select li ul li:hover > ul {
+    padding: 0;
+    display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 100%;
+}
 
+h2{text-align: center;font-size: 20px;}
 
 .select li a {
     background-color: #383838;
@@ -48,22 +78,24 @@ ul {
     text-decoration: none;
     padding: 10px 15px;
     display: block;
-
 }
+
+
+
+
 
 .select li a:hover {
     background-color: #5e5e5e;
 }
 
 
-.select li:hover>ul {
+.select li:hover > ul {
     display: block;
     position: absolute;
     min-width: 140px;
     top: 0;
-    left: 100px;
+    left: 220px; 
 }
-
 
 
 .container {
@@ -74,25 +106,27 @@ ul {
     padding: 10px;
     border-radius: 5px;
     margin: 1rem auto;
-    width: 100%;
+    width: 80%;
 }
 
 #price_inv_slider {
     appearance: none;
-    width: 100%;
+    width: 260px;
     height: 7px;
     outline: none;
     background: #ebe9e7;
     border-radius: 5px;
 }
+
 #float_inv_slider {
     appearance: none;
-    width: 100%;
+    width: 260px;
     height: 7px;
     outline: none;
     background: #ebe9e7;
     border-radius: 5px;
 }
+    
 .value {
     display: flex;
     justify-content: center;
@@ -100,52 +134,25 @@ ul {
     font-size: 20px;
     color: #ffffff;
 }
+div > ul> ul > li > label >ul{ 
+    width: 260px;
+    align-items: left ;
+}
+
+ul.select{padding: 0;}
+
+#sidebar> ul> ul> li> ul{padding: 0;}
 
 
 ul {
     list-style: none;
 }
 
-.tiposArma li ul {
-    display: none;
-    position: absolute;
-    min-width: 140px;
-}
-
-.tiposArma li {
-    position: relative;
-}
-
-.tiposArma li a {
-    background-color: #383838;
-    color: aliceblue;
-    text-decoration: none;
-    padding: 10px 15px;
-    display: block;
-
-}
-
-.tiposArma li a:hover {
-    background-color: #5e5e5e;
-}
-
-
-.tiposArma li:hover>ul {
-    display: block;
-    position: absolute;
-    min-width: 140px;
-    top: 0;
-    left: 130px;
-}
-
-.tiposArma li ul li ul {
-    right: -400px;
-    top: 0px
-}
-
 .sidebar {
     float: left;
 }
+
+
 
 .showroom {
     position: relative;
