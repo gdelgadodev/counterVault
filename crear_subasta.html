@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear Subasta</title>
-    
+
     <link rel="stylesheet" href="basepagina.css">
     <link rel="stylesheet" href="crear_subasta.css">
 </head>
+
 <body>
     <header>
-         <div class="logo-container"><img class="logo" src="images/ChatGPT Image 22 abr 2026, 10_16_22 p.m..png" alt=""></div>
+        <div class="logo-container"><img class="logo" src="images/ChatGPT Image 22 abr 2026, 10_16_22 p.m..png" alt="">
+        </div>
         <nav>
             <a href="dashboard.html">Subastas</a>
             <a href="inventory.html">Inventario</a>
@@ -24,62 +27,154 @@
         </div>
     </header>
 
-    <h1>Counter Vault</h1>
-    <div>
-    <label for="imgGun">Agregar Skin:</label><br>
-        <input type="file" name="archivo" id="imgGun"/><br>
+    <div id="upload-box">
+        <div class="upload-zone">
+            <p>Arrastrá una imagen o hacé clic para elegir</p>
+            <p>JPG, PNG, GIF — hasta 10 MB</p>
+        </div>
     </div>
-    <div>
-    <label for="selGun">Tipo de arma:</label><br>
-        <select id="selGun" name="Tipo de arma" title="Seleccione...">
-            <option value="0" disabled selected>Seleccionar..</option>
-            <option value="1200">Pistola</option>
-            <option value="1201">Rifle</option>
-            <option value="1202">Subfusil</option>
-            <option value="1203">Guante</option>
-            <option value="1204">Cuchillo</option>
-            <option value="1205">Pesado</option>
-        </select><br>
+
+    <div id="weapon-metadata">
+        <div>
+            <label for="select-gun">Tipo de arma:</label><br>
+            <ul class="select" name="select-gun">
+                <li><a href="">Seleccione...</a>
+                    <ul>
+                        <li><a href="">Rifles</a>
+                            <ul>
+                                <li><a href="">AK-47</a></li>
+                                <li><a href="">M4A4</a></li>
+                                <li><a href="">M4A1-S</a></li>
+                                <li><a href="">AWP</a></li>
+                                <li><a href="">AUG</a></li>
+                                <li><a href="">FAMAS</a></li>
+                                <li><a href="">GALIL-AR</a></li>
+                                <li><a href="">SG</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Knives</a>
+                            <ul>
+                                <li><a href="">All knives</a></li>
+                                <li><a href="">BAYONET</a></li>
+                                <li><a href="">BUTTERFLY</a></li>
+                                <li><a href="">M9 BAYONET</a></li>
+                                <li><a href="">KARAMBIT</a></li>
+                                <li><a href="">TALON</a></li>
+                                <li><a href="">BOWIE</a></li>
+                                <li><a href="">DAGGERS</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Gloves</a>
+                            <ul>
+                                <li><a href="">All gloves</a></li>
+                                <li><a href="">BAYONET</a></li>
+                                <li><a href="">BUTTERFLY</a></li>
+                                <li><a href="">M9 BAYONET</a></li>
+                                <li><a href="">KARAMBIT</a></li>
+                                <li><a href="">TALON</a></li>
+                                <li><a href="">BOWIE</a></li>
+                                <li><a href="">DAGGERS</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Submachine Guns</a>
+                            <ul>
+                                <li><a href="">MAC-10</a></li>
+                                <li><a href="">MP5-SD</a></li>
+                                <li><a href="">MP7</a></li>
+                                <li><a href="">MP9</a></li>
+                                <li><a href="">PP-BIZON</a></li>
+                                <li><a href="">UMP-45</a></li>
+                                <li><a href="">P90</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Pistols</a>
+                            <ul>
+                                <li><a href="">USP-S</a></li>
+                                <li><a href="">Glock-18</a></li>
+                                <li><a href="">Five-seveN</a></li>
+                                <li><a href="">CZ75-Auto</a></li>
+                                <li><a href="">P2000</a></li>
+                                <li><a href="">Berettas Dobles</a></li>
+                                <li><a href="">Desert Eagle</a></li>
+                                <li><a href="">Tec-9</a></li>
+                                <li><a href="">P250</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Agents</a>
+                            <ul>
+                                <li><a href="">Counter-Terrorists</a></li>
+                                <li><a href="">Terrorists</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Shotguns</a>
+                            <ul>
+                                <li><a href="">Nova</a></li>
+                                <li><a href="">MAG-7</a></li>
+                                <li><a href="">XM1014</a></li>
+                                <li><a href="">Sawed-off</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="">Machine Guns</a>
+                            <ul>
+                                <li><a href="">M249</a></li>
+                                <li><a href="">Negev</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <label for="select-weapon-state">Estado de arma:</label><br>
+            <ul class="select" name="select-weapon-state">
+                <li><a href="">Seleccione...</a>
+                    <ul>
+                        <li><a href="">Factory New (FN)</a></li>
+                        <li><a href="">Minimal Wear (MW)</a></li>
+                        <li><a href="">Field-Tested (FT)</a></li>
+                        <li><a href="">Well-Worn (WW)</a></li>
+                        <li><a href="">Battle-Scarred (BS)</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <label for="select-skintype">Tipo de skin:</label><br>
+            <ul class="select" name="select-skintype">
+                <li><a href="">Seleccione...</a>
+                    <ul>
+                        <li><a href="">Consumer Grade</a></li>
+                        <li><a href="">Industrial Grade</a></li>
+                        <li><a href="">Mil-Spec</a></li>
+                        <li><a href="">Restricted</a></li>
+                        <li><a href="">Classified</a></li>
+                        <li><a href="">Covert</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <label for="precio">Precio:</label><br>
+            <input type="number" name="precio" id="precio_crear_subasta"><br>
+        </div>
+        <div>
+            <label for="float">Float:</label><br>
+            <input type="number" name="float" id="float_crear_subasta"><br>
+        </div>
+        <div>
+            <label for="pattern">Pattern:</label><br>
+            <input type="number" name="pattern" id="pattern_crear_subasta"><br>
+        </div>
+
+        <div>
+            <!--<input type="button" value="Crear Subasta"><br>-->
+            <a href="dashboard.html" class="boton_crear_subasta">Crear Subasta</a>
+        </div>
+
     </div>
-    <div>
-    <label for="selGun">Estado de arma:</label><br>
-        <select id="selGun" name="Tipo de arma" title="Seleccione...">
-            <option value="0" disabled selected>Seleccionar..</option>
-            <option value="1400">Battle Scarred (BS)</option>
-            <option value="1401">Well-Worn (WW)</option>
-            <option value="1402">Field-Tested (FT)</option>
-            <option value="1403">Minimal Wear (MW)</option>
-            <option value="1404">Factory New (FN)</option>
-        </select><br>
-    </div>
-    <div>
-    <label for="selSkin">Tipo de skin:</label><br>
-    <select id="selSkin" name="Tipo de skin" title="Seleccione...">
-        <option value="0" disabled selected>Seleccionar..</option>
-        <option value="1300">Consumer Grade</option>
-        <option value="1301">Industrial Grade</option>
-        <option value="1302">Mil-Spec</option>
-        <option value="1303">Restricted</option>
-        <option value="1304">Classified</option>
-        <option value="1305">Covert</option>
-    </select><br>
-    </div>
-    <div>
-    <label for="precio">Precio:</label><br>
-        <input type="number" name="precio" id="precio_crear_subasta"  ><br>
-    </div>
-    <div>
-    <label for="float">Float:</label><br>
-        <input type="number" name="float" id="float_crear_subasta"  ><br>
-    </div>
-    <div>
-    <label for="pattern">Pattern:</label><br>
-        <input type="number" name="pattern" id="pattern_crear_subasta"  ><br>
-    </div>
-    <br>
-    <div>
-        <!--<input type="button" value="Crear Subasta"><br>-->
-        <a href="dashboard.html" class="boton_crear_subasta">Crear Subasta</a>
-    </div>
+
+
 </body>
+
 </html>

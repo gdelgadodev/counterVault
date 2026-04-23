@@ -1,16 +1,134 @@
-.boton_crear_subasta{
-background-color: #6a306b;
-border: none;
-color: aliceblue;
-padding: 10px 17px;
-text-align: center;
-text-decoration: none;
-border-radius: 12px;
-font-family: sans-serif;
-box-shadow: 2px 2px 5px #6a306b;
+.boton_crear_subasta {
+    background-color: #6a306b;
+    border: none;
+    color: aliceblue;
+    padding: 10px 17px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
 }
 
-a{
+a {
     text-decoration: none;
     color: #6a306b;
+}
+
+
+.boton_crear_subasta {
+    background-color: #6a306b;
+    border: none;
+    color: aliceblue;
+    padding: 10px 17px;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+}
+
+
+a {
+    text-decoration: none;
+    color: #6a306b;
+}
+
+
+ul {
+    list-style: none;
+    width: 260px;
+    padding-inline-start: 0;
+}
+
+
+div {
+    height: 100px;
+    width: 260px;
+}
+
+.grid-container {
+    display: grid;
+    text-align: center;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1f 1fr;
+    grid-template-areas:
+        "header header header"
+        "img main main main";
+    height: 100vh;
+
+}
+
+#weapon-select-label {
+    padding-top: 200px;
+}
+
+.select ul li {
+    position: relative;
+    text-align: center;
+    width: 260px;
+}
+
+.select li {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+}
+
+.select li ul {
+    display: none;
+    position: absolute;
+    min-width: 100px;
+
+}
+
+
+
+.select li a {
+    background-color: #383838;
+    color: aliceblue;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+
+}
+
+.select li a:hover {
+    background-color: #5e5e5e;
+}
+
+
+.select li:hover>ul {
+    display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 230px;
+}
+
+
+.upload-zone {
+    border: 2px dashed #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    width: 400px;
+}
+
+.upload-zone:hover {
+    background: #383838;
+}
+
+#upload-box{
+    display: grid;
+    padding-left: 510px;
+    padding-top: 50px;
+    position: center;
+}
+
+#weapon-metadata {
+    display: inline-block;
+    align-items: center;
+    padding: 50px;
+    right: 200px;
 }
