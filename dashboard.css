@@ -2,18 +2,79 @@ ul {
     list-style: none;
 }
 
-.tabla-container {
-    width: 260px;
-    display: grid;
-    text-align: justify;
-    grid-template-columns: 260px;
-    grid-template-rows: 0fr 3fr;
-    grid-template-areas:
-        "sidebar header header header"
-        "sidebar main main main";
-    height: 100vh;
+.tabla-container { 
+    
+    width: 100%;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: row;
+}
+
+.btn-toggle-sidebar {
+    display: none; 
+    background: #383838;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+
+@media (max-width: 768px){
+    .tabla-container{
+        flex-direction: column;
+    }
+
+    .table-element{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .btn-toggle-sidebar {
+        display: block; 
+    }
+
+    #sidebar {
+        display: none;  
+        width: 100%;
+    }
+
+    #sidebar.abierto {
+        display: block;
+    }
+
 
 }
+
+@media (max-width: 600px){
+    .tabla-container{
+        flex-direction: column;
+    }
+    
+    .table-element{
+        display: flex;
+        flex-direction: column;
+    }
+
+    .btn-toggle-sidebar {
+        display: block; 
+    }
+
+    #sidebar {
+        display: none;
+        width: 100%;
+    }
+
+    #sidebar.abierto {
+        display: block;
+    }
+
+
+}
+
 
 
 #sidebar > ul{
@@ -37,7 +98,6 @@ ul {
 
 
 #sidebar {
-    grid-area: sidebar;
     float: left;
     overflow-y: visible;
     background-color: #383838;
@@ -47,7 +107,7 @@ ul {
 
 .select li {
     position: relative;
-    text-align: center;;
+    text-align: center;
     z-index: 1;
 }
 
@@ -100,7 +160,7 @@ h2{text-align: center;font-size: 20px;}
     background: #1f1f1f;
     padding: 10px;
     border-radius: 5px;
-    margin: 1rem auto;
+    margin: 16px auto;
     width: 80%;
 }
 
@@ -158,10 +218,10 @@ ul {
     z-index: 0;
 }
 
+
 img {
     max-width: 100%;
     height: auto;
-
 }
 
 td {
@@ -182,7 +242,6 @@ td {
     padding: 15px 0;
     border: none;
     color: aliceblue;
-    padding: 15px 100px;
     text-align: center;
     text-decoration: none;
     border-radius: 12px;
