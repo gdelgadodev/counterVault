@@ -91,12 +91,5 @@ padding-bottom: 0;
 .logo-container {
     width: 200px;  
     display: flex;
-    align-items: center;
-}
-.logo {
-    width: auto;
-    height: 90px;
-    object-fit: contain;
-}
-
+    align-items: center;}
 /*CSS RESPONSIVE*/

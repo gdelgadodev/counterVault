@@ -47,8 +47,7 @@ ul {
 
 .select li {
     position: relative;
-    text-align: center;
-    
+    text-align: center;;
     z-index: 1;
 }
 
@@ -160,8 +159,8 @@ ul {
 }
 
 img {
-    width: 300px;
-    height: 200px;
+    max-width: 100%;
+    height: auto;
 
 }
 
