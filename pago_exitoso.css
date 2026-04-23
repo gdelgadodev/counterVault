@@ -2,7 +2,7 @@
 background-color: #6a306b;
 border: none;
 color: aliceblue;
-padding: 10px 17px;
+padding: 17px 27px;
 text-align: center;
 text-decoration: none;
 border-radius: 12px;
@@ -10,4 +10,11 @@ font-family: sans-serif;
 box-shadow: 2px 2px 5px #6a306b;
 position: relative;
 display: inline-block;
+font-size: 20px;
 }
+
+img{
+    border-radius: 5px;
+    padding-bottom: 30px;
+}
+h2{padding-bottom: 30px ;font-size: 40px;}

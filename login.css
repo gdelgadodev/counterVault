@@ -8,9 +8,22 @@ text-decoration: none;
 border-radius: 12px;
 font-family: sans-serif;
 box-shadow: 2px 2px 5px #6a306b;
+
 }
 
 a{
     text-decoration: none;
     color: #6a306b;
+    
+}
+
+
+div{
+    text-align: center;
+    font-size: 23px;
+    padding-bottom: 15px;
+}
+
+input:focus{
+    background-color: bisque;
 }

@@ -25,4 +25,21 @@ box-shadow: 2px 2px 5px aliceblue;
 }
 table {
   border-spacing: 16px 0;
+  margin:  auto;
+}
+
+div{
+  text-align: center;
+  font-size: 19px;
+  padding-bottom: 10px;
+
+}
+
+input:focus{
+  background-color: bisque;
+}
+.guardarInfo{
+font-size: 15px;
+padding-bottom: 20px;
+
 }

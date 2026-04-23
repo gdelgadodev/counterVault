@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,37 +8,41 @@
     <link rel="stylesheet" href="basepagina.css">
     <link rel="stylesheet" href="register.css">
 </head>
+
 <body>
     <header>
         <h1>Logo</h1>
-        
+
     </header>
     <h1>Counter Vault</h1>
-    
+
     <h3>Crea tu cuenta para acceder al sitio</h3>
+    <div>
+        <form action="" method="">
+            <div>
+                <label for="register_username">Nombre de Usuario:</label>
+                <div><input type="text" id="register_username"></div>
+            </div>
 
-    <form action="" method="">
-        <label for="register_username">Nombre de Usuario:</label><br>
-        <input type="text" id="register_username"><br>
+            <div>
+                <label for="register_email">Correo electrónico:</label>
+                <div><input type="email" id="register_email"></div>
+            </div>
 
-        <br>
+            <div>
+                <label for="register_password">Contraseña:</label>
+                <div><input type="password" id="register_password"></div>
+            </div>
 
-        <label for="register_email">Correo electrónico:</label><br>
-        <input type="email" id="register_email"><br>
+            <div>
+            <label for="register_password">Confirmar Contraseña:</label>
+            <div><input type="password" id="register_password"></div>
+            </div>    
 
-        <br>
 
-        <label for="register_password">Contraseña:</label><br>
-        <input type="password" id="register_password"><br>
-
-        <br>
-
-        <label for="register_password">Confirmar Contraseña:</label><br>
-        <input type="password" id="register_password"><br>
-        
-        <br>
-
-        <a href="dashboard.html" class="boton_crear_cuenta">Crear Cuenta</a>
-    </form>
+            <a href="dashboard.html" class="boton_crear_cuenta">Crear Cuenta</a>
+        </form>
+    </div>
 </body>
+
 </html>

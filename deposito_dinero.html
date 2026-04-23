@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="deposito_dinero.css">
     <link rel="stylesheet" href="basepagina.css">
 </head>
+
 <body>
     <header>
         <h1>Logo</h1>
@@ -16,47 +18,57 @@
         </nav>
         <div class="dropmenu">
             <button>Perfil</button>
-                <div class="opciones_perfil">
+            <div class="opciones_perfil">
                 <a href="deposito_dinero.html">Depositar fondos</a>
                 <a href="login.html">Log out</a>
             </div>
         </div>
     </header>
+
+
     <h1>Depositar fondos</h1>
-    <form action="" method="get">
-        <label for="payment_option">Forma de Pago</label> <br>
-        <select name="po" id="payment_option" title="Seleccionar">
-            <option value="0" disabled selected>Seleccionar</option>
-            <option value="MasterCard">MasterCard</option>
-            <option value="Visa">Visa</option>
-        </select> <br>
+    <div>
+        <form action="" method="get">
+            <label for="payment_option">Forma de Pago</label>
+            <div>
+                <select name="po" id="payment_option" title="Seleccionar">
+                    <option value="0" disabled selected>Seleccionar</option>
+                    <option value="MasterCard">MasterCard</option>
+                    <option value="Visa">Visa</option>
+                </select>
+            </div>
+    </div>
 
-         <br> 
+    <div>
+        <label for="cc_number">Número de Tarjeta</label>
+        <div><input type="text" name="cc" id="cc_number" placeholder="XXXX XXXX XXXX XXXX"></div>
+    </div>
 
-        <label for="cc_number">Número de Tarjeta</label> <br>
-        <input type="text" name="cc" id="cc_number" placeholder="XXXX XXXX XXXX XXXX"> <br>
-        <br>
+    <div>
+        <table>
+            <thead>
 
-        <table align="center">
-            <thead><label for="cc_exp_date">Fecha de Caducidad</label></thead>
+                <label for="cc_exp_date">Fecha de Caducidad</label>
+            </thead>
             <tr>
                 <td><input type="text" name="fechaVencimiento" id="cc_exp_date" placeholder="mm/aa"></td>
             </tr>
-        <br>
         </table>
+    </div>
 
-        <br> 
+    <div>
+        <label for="cc_sec_code">Codigo de Seguridad</label>
+        <div><input type="text" name="cod_seguridad" id="cc_sec_code"></div>
+    </div>
 
-        <label for="cc_sec_code">Codigo de Seguridad</label> <br>
-        <input type="text" name="cod_seguridad" id="cc_sec_code"><br>
+    <div>
 
-        <br>
+        <label for="cc_titular">Titular de la Tarjeta</label>
+        <div><input type="text" name="tarj_titular" id="cc_holder"></div>
+    </div>
 
-        <label for="cc_titular">Titular de la Tarjeta</label> <br>
-        <input type="text" name="tarj_titular" id="cc_holder"> <br>
-
-        <br>
-        <table align="center">
+    <div>
+        <table>
             <tr>
                 <td><label for="cc_country">Pais</label></td>
                 <td><label for="cc_postalcode">Codigo Postal</label></td>
@@ -66,28 +78,30 @@
                 <td><input type="text" name="tarj_codpostal" id="cc_postalcode"></td>
             </tr>
         </table>
-        <br>
+    </div>
+
+    <div class="guardarInfo">
         <input type="checkbox" name="guardar_tar_info" id="save_cc_info">
-        <label for="save_cc_info">Guardar informacion de la tarjeta para próximas compras</label> <br>
-        <br>
-
-        <table align="center">
-            <tr>
-                <!--<td><input type="button" value="Atrás"></td>-->
-                <!--aca lo q tenia pensado era hacer un boton que te llevara a la pagina anterior-->
-
-                <!--<td><input type="submit" value="Continuar"><a href=""></a></td>-->
-                <!--y aca uno q te dejara avanzar mandando el formulario-->
-                <td><a href="dashboard.html" class="boton_atras">Atrás</a></td>
-                <td><a href="pago_exitoso.html" class="boton_continuar">Continuar</a></td>
-            </tr>
+        <label for="save_cc_info">Guardar informacion de la tarjeta para próximas compras</label>
+    </div>
 
 
-        </table>
 
 
+    <table>
+        <tr>
+            <!--<td><input type="button" value="Atrás"></td>-->
+            <!--aca lo q tenia pensado era hacer un boton que te llevara a la pagina anterior-->
+
+            <!--<td><input type="submit" value="Continuar"><a href=""></a></td>-->
+            <!--y aca uno q te dejara avanzar mandando el formulario-->
+            <td><a href="dashboard.html" class="boton_atras">Atrás</a></td>
+            <td><a href="pago_exitoso.html" class="boton_continuar">Continuar</a></td>
+        </tr>
+    </table>
 
 
     </form>
 </body>
+
 </html>
