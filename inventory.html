@@ -27,11 +27,11 @@
             </div>
     </header>
 
-     <div class="tabla-container">
-        <div id="sidebar"> <!--Sidebar-->
+    <div class="tabla-container">
+        <div id="sidebar"> <h2>Filtros</h2>
             <ul>
                 <ul>
-                    <li>Precio</li>
+                    <li class="titulo">Precio</li>
                     <li>
                         <div class="container">
                             <label for="price_inv"></label>
@@ -41,7 +41,7 @@
                         </div>
                     </li>
                     <li>
-                        <label for="">Estado</label>
+                        <li class="titulo"><label for="">Estado</label></li>
                         <ul class="select">
                             <li><a href="">Seleccione...</a>
                                 <ul>
@@ -56,7 +56,7 @@
                         </ul>
                     </li>
                     <li>
-                        <label for="weapon_types">Tipos de Arma</label><br>
+                        <li class="titulo"><label for="weapon_types" >Tipos de Arma</label></li>
                         <ul class="select">
                             <li><a href="">Seleccione...</a>
                                 <ul>
@@ -151,40 +151,43 @@
                         </ul>
                     </li>
                     </li>
-                </ul>
-                <ul>
                     <li>
-                        <label for="">Rareza</label>
-                        <ul class="select">
-                                <li><a href="">Seleccione...</a>
-                                    <ul>
-                                        <li><a href="">Todas las rarezas</a></li>
-                                        <li><a href="">Consumer Grade</a></li>
-                                        <li><a href="">Industrial Grade</a></li>
-                                        <li><a href="">Mil-Spec</a></li>
-                                        <li><a href="">Restricted</a></li>
-                                        <li><a href="">Classified</a></li>
-                                        <li><a href="">Covert</a></li>
-                                    </ul>
+                        <ul>
+                            <li>
+                                <li class="titulo"><label for="" class="titulo">Rareza</label></li>
+                                <ul class="select">
+                                    <li><a href="">Seleccione...</a>
+                                        <ul>
+                                            <li><a href="">Todas las rarezas</a></li>
+                                            <li><a href="">Consumer Grade</a></li>
+                                            <li><a href="">Industrial Grade</a></li>
+                                            <li><a href="">Mil-Spec</a></li>
+                                            <li><a href="">Restricted</a></li>
+                                            <li><a href="">Classified</a></li>
+                                            <li><a href="">Covert</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    <li>
+                        <ul>
+                            <li class="titulo">Float</li>
+                            <li>
+                                <div class="container">
+                                    <label for="float_inv"></label>
+                                    
+                                        <input type="range" class="float_inv_slider" min="0" max="1000"
+                                            name="float_inventario" id="float_inv_slider">
+                                        <div class="value"></div>
+                                </div>
                         </ul>
                     </li>
                 </ul>
-                <ul>
-                    <li>Float</li>
-                    <li>
-                        <div class="container">
-                            <label for="float_inv"></label>
-                            <input type="range" class="float_slider" min="0" max="1000" name="float_inventario"
-                                id="float_inv_slider">
-                            <div class="value"></div>
-                        </div>
-                    </li>
-                </ul>
             </ul>
+            </li>
             <!--tipo de arma, rareza tipo color, float,-->
         </div>
-
-        
    
     <!--Showroom Skins inventario-->
         <div class="showroom">
