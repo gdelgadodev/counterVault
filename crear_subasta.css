@@ -80,7 +80,7 @@ div.upload-zone>p{
 td{
     padding: 0px 30px;
 }
-table{padding-bottom: 30px;}
+table{padding-bottom: 30px; display: flex;}
 
 tr.tiempo td{text-align: center}
 /*TODO LO QUE TIENE QUE VER CON MENUS Y SUBMENUS EN (casi) ORDEN*/
@@ -158,3 +158,94 @@ div>ul>li>ul>li>ul{ /*lo mismo pero para las sublistas */
 
 
 
+/* Tablet (max 768px) */
+@media (max-width: 768px) {
+ 
+    /* Zona de upload centrada y más angosta */
+    .upload-zone {
+        width: 90%;
+        max-width: 400px;
+        height: auto;
+        min-height: 150px;
+        margin: 0 auto;
+    }
+ 
+    #upload-box {
+        padding-top: 30px;
+        justify-items: center;
+    }
+ 
+ 
+ 
+ 
+    table tr {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+ 
+    td {
+        padding: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+ 
+    /* El ul del select ocupa todo el ancho disponible */
+    ul {
+        width: 220px;
+    }
+ 
+    .select li:hover > ul {
+        left: 220px;
+    }
+ 
+    /* Botón crear subasta más compacto */
+    .boton_crear_subasta {
+        padding: 20px 60px;
+        font-size: 28px;
+        margin-bottom: 30px;
+    }
+}
+ 
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+ 
+    .upload-zone {
+        width: 95%;
+        padding: 12px;
+    }
+ 
+    /* En móvil los submenús se abren hacia abajo para evitar salirse de la pantalla */
+    .select li > ul,
+    .select li ul li:hover > ul {
+        left: 0;
+        top: 100%;
+    }
+ 
+    .select li:hover > ul {
+        left: 0;
+        top: 100%;
+    }
+ 
+    /* Inputs numéricos full width */
+    input[type="number"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        font-size: 16px; /* evita zoom automático en iOS */
+    }
+ 
+    /* Botón crear subasta full width */
+    .boton_crear_subasta {
+        display: block;
+        padding: 18px 20px;
+        font-size: 22px;
+        width: 90%;
+        margin: 0 auto 30px;
+        box-sizing: border-box;
+    }
+}
