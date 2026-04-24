@@ -230,15 +230,7 @@ div>ul>li>ul>li>ul{ /*lo mismo pero para las sublistas */
         left: 0;
         top: 100%;
     }
- 
-    /* Inputs numéricos full width */
-    input[type="number"] {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 8px;
-        font-size: 16px; /* evita zoom automático en iOS */
-    }
- 
+
     /* Botón crear subasta full width */
     .boton_crear_subasta {
         display: block;
