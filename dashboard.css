@@ -256,9 +256,9 @@ td {
 }
 
 .boton_crearOferta {
-    position: fixed;        /* ← esto es lo clave */
-    bottom: 30px;           /* distancia desde abajo */
-    right: 30px;            /* distancia desde la derecha */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
     float: right;
     border-radius: 100px;
     z-index: 4;
