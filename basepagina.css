@@ -12,6 +12,7 @@ font-family: sans-serif;
 header {
     background-color: #1f1f1f;
     border-bottom: 3px solid #5e5e5e;
+    
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -102,6 +103,7 @@ padding-bottom: 0;
         flex-wrap: wrap;
         padding: 10px 15px;
         gap: 10px;
+        
     }
  
     .logo-container {
