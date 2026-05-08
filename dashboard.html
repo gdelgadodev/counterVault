@@ -198,14 +198,37 @@
 
                     <div class="armaOfertar">
                         <div class="NomEstadoArma">
+                            
                             <p>AWP - Asiimov (FN)</p>
                         </div>
                         <img class="skin-image" src="images/Skins CS2/Rifles/AWP/awpasiimov.png" alt="">
                         <div class="PrecioTiempoArma">
                             <p>45$ hh:mm:ss</p>
                         </div>
-                        <a href="ofertar.html" class="boton_ofertar">Ofertar</a>
+                    
+                        <button id="open">Ofertar</button>
+
+                            <div id="modal-container">
+                                <div class="modal">
+                                    <div>
+                                        <h1>AWP Asiimov</h1>
+                                    <p>
+                                        <img class="skin-image" src="images/Skins CS2/Rifles/AWP/awpasiimov.png" alt="">
+                                        Estado de desgaste: FN
+                                        Float: 0.013412
+                                        Tipo de Arma: Rifle
+                                        Colección: Fénix
+                                        Rareza: (no se)
+                                        <input type="text" id="OfertaUsuario" placeholder="Oferta mínima: $46">
+                                    </p>
+                                    <button class="close">
+                                        Cerrar
+                                    </button>
+                                    </div>
+                                </div>
+                            </div>
                     </div>
+                    
 
                     <div class="armaOfertar">
                         <div class="NomEstadoArma">
@@ -296,7 +319,7 @@
         </div>
 
     </div>
-
+    <script src="Javascripts/botonAgregarOferta.js"></script>
 </body>
 
 </html>

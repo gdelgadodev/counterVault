@@ -234,13 +234,13 @@ td {
 
 }
 
-.boton_ofertar {
+button {
     display: block;      
     width: 100%;
     font-size: 30px;
     background-color: #6a306b;
     padding: 15px 0;
-    border: none;
+   /* border: none;*/
     color: aliceblue;
     text-align: center;
     text-decoration: none;
@@ -249,9 +249,10 @@ td {
     box-shadow: 2px 2px 5px #6a306b;
     box-sizing: border-box;
 
+
 }
 
-.boton_ofertar:hover {
+button:hover {
     background-color: #934394;
 }
 
@@ -283,6 +284,7 @@ td {
   grid-template-columns: repeat(4, 1fr); /* desktop: 4 columnas */
   padding: 10px;
   gap: 10px;
+  
 }
 
 .container div {
@@ -296,3 +298,42 @@ div .container{
     width: 100%;
 }
 
+
+#modal-container{
+    display: none;
+    background-color: #151515 ;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+}
+.show{
+    pointer-events:auto;
+    display: block;
+    position: absolute;
+    z-index: 5;
+    background-color: #1f1f1f;
+    width: 129px;
+    max-width: 100%;
+    padding: 10px 10px;
+
+    border-radius: 5px;
+    text-align: center;
+
+}
+.modal{
+    background-color: #1f1f1f;
+    width: 129px;
+    max-width: 100%;
+    padding: 10px 10px;
+    display: block;
+    border-radius: 5px;
+    text-align: center;
+
+}
+
+.modal h1{margin: 0;}
