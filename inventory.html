@@ -35,11 +35,10 @@
                     <ul>
                         <li class="titulo">Precio</li>
                         <li>
-                            <div class="slider">
-                                <label for="price_inv"></label>
-                                <input type="range" class="price_slider" min="0" max="100" name="precio_inventario"
-                                    id="price_inv_slider">
-                                <div class="value"></div>
+                            <div class="slider-container">
+                                <label for="price_slider"></label>
+                                <input type="range" class="slider" min="1" max="100" id="price_slider">
+                                <p><span id="price_value"></span></p>
                             </div>
                         </li>
                         <li>
@@ -176,12 +175,11 @@
                         <ul>
                             <li class="titulo">Float</li>
                             <li>
-                                <div class="slider">
-                                    <label for="float_inv"></label>
-
-                                    <input type="range" class="float_inv_slider" min="0" max="1000"
-                                        name="float_inventario" id="float_inv_slider">
-                                    <div class="value"></div>
+                                <div class="slider-container">
+                                    <label for="float_slider"></label>
+                                    <input type="range" class="slider" min="0.00000" max="1.00000" step="0.00001"
+                                        id="float_slider">
+                                    <p><span id="float_value"></span></p>
                                 </div>
                         </ul>
                     </li>
@@ -209,92 +207,92 @@
 
 
 
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>AK-47 - Fire Serpent (FT)</p>
-                            </div>
-                            <img src="images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>800$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>AK-47 - Fire Serpent (FT)</p>
                         </div>
-
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>M4A4 - Howl (FN)</p>
-                            </div>
-                            <img src="images/Skins CS2/Rifles/M4A4/M4A4 howl.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>12.500$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
+                        <img src="images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>800$ hh:mm:ss</p>
                         </div>
-
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>Butterfly Knife - Marble Fade (BS)</p>
-                            </div>
-                            <img src="images/Skins CS2/Knives/BUTTERFLY/BUTTERFLY marble fade.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>2359$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
-                        </div>
-
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>USP-S - Kill Confirmed (MW)</p>
-                            </div>
-                            <img src="images/Skins CS2/Pistols/USP-S/USP kill confirmed.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>110$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
-                        </div>
-
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>Bayoneta M9 - Gamma Doppler (WW)</p>
-                            </div>
-                            <img src="images/Skins CS2/Knives/M9 BAYONET/M9 gamma doppler.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>160$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
-                        </div>
-
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>M4A1-S - Knight (FN)</p>
-                            </div>
-                            <img src="images/Skins CS2/Rifles/M4A1-S/M4A1-S knight.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>85$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
-                        </div>
-
-                        <div class="armaOfertar">
-                            <div class="NomEstadoArma">
-                                <p>MAC-10 - Stalker (FN)</p>
-                            </div>
-                            <img src="images/Skins CS2/Submachine Guns/MAC-10/MAC 10 stalker.png" alt="">
-                            <div class="PrecioTiempoArma">
-                                <p>15$ hh:mm:ss</p>
-                            </div>
-                            <a href="" class="boton_crearSubasta">+</a>
-                        </div>
-
-
-
+                        <a href="" class="boton_crearSubasta">+</a>
                     </div>
 
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>M4A4 - Howl (FN)</p>
+                        </div>
+                        <img src="images/Skins CS2/Rifles/M4A4/M4A4 howl.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>12.500$ hh:mm:ss</p>
+                        </div>
+                        <a href="" class="boton_crearSubasta">+</a>
+                    </div>
+
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>Butterfly Knife - Marble Fade (BS)</p>
+                        </div>
+                        <img src="images/Skins CS2/Knives/BUTTERFLY/BUTTERFLY marble fade.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>2359$ hh:mm:ss</p>
+                        </div>
+                        <a href="" class="boton_crearSubasta">+</a>
+                    </div>
+
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>USP-S - Kill Confirmed (MW)</p>
+                        </div>
+                        <img src="images/Skins CS2/Pistols/USP-S/USP kill confirmed.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>110$ hh:mm:ss</p>
+                        </div>
+                        <a href="" class="boton_crearSubasta">+</a>
+                    </div>
+
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>Bayoneta M9 - Gamma Doppler (WW)</p>
+                        </div>
+                        <img src="images/Skins CS2/Knives/M9 BAYONET/M9 gamma doppler.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>160$ hh:mm:ss</p>
+                        </div>
+                        <a href="" class="boton_crearSubasta">+</a>
+                    </div>
+
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>M4A1-S - Knight (FN)</p>
+                        </div>
+                        <img src="images/Skins CS2/Rifles/M4A1-S/M4A1-S knight.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>85$ hh:mm:ss</p>
+                        </div>
+                        <a href="" class="boton_crearSubasta">+</a>
+                    </div>
+
+                    <div class="armaOfertar">
+                        <div class="NomEstadoArma">
+                            <p>MAC-10 - Stalker (FN)</p>
+                        </div>
+                        <img src="images/Skins CS2/Submachine Guns/MAC-10/MAC 10 stalker.png" alt="">
+                        <div class="PrecioTiempoArma">
+                            <p>15$ hh:mm:ss</p>
+                        </div>
+                        <a href="" class="boton_crearSubasta">+</a>
+                    </div>
+
+
+
                 </div>
+
             </div>
+        </div>
 
-        
 
+        <script src="Javascripts/filtros.js"></script>
 </body>
 
 </html>
