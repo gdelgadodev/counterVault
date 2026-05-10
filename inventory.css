@@ -2,7 +2,8 @@ ul {
     list-style: none;
 }
 
-.tabla-container {  
+.tabla-container { 
+    
     width: 100%;
     display: flex;
     min-height: 100vh;
@@ -22,19 +23,18 @@ ul {
 }
 
 
-
 @media (max-width: 768px){
     .tabla-container{
         flex-direction: column;
     }
+.container {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .table-element{
-        display: flex;
-        flex-direction: column;
-    }
 
     .btn-toggle-sidebar {
-        display: block; 
+        display: block;
+        width: 100vh;
     }
 
     #sidebar {
@@ -54,10 +54,10 @@ ul {
         flex-direction: column;
     }
     
-    .table-element{
-        display: flex;
-        flex-direction: column;
-    }
+.container {
+    grid-template-columns: 1fr;
+  }
+
 
     .btn-toggle-sidebar {
         display: block; 
@@ -108,9 +108,9 @@ ul {
 .select li {
     position: relative;
     text-align: center;
-    
     z-index: 1;
 }
+
 
 .select li > ul {
     display: none;
@@ -153,8 +153,7 @@ h2{text-align: center;font-size: 20px;}
 }
 
 
-
-.container {
+.slider {
     position: relative;
     display: flex;
     align-items: center;
@@ -182,12 +181,17 @@ h2{text-align: center;font-size: 20px;}
     background: #ebe9e7;
     border-radius: 5px;
 }
+    
 .value {
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 20px;
     color: #ffffff;
+}
+div > ul> ul > li > label >ul{ 
+    width: 260px;
+    align-items: left ;
 }
 
 ul.select{padding: 0;}
@@ -203,14 +207,17 @@ ul {
     float: left;
 }
 
+
+
 .showroom {
     position: relative;
     left: 10px;
-    width: 100hv;
+    width: 100%;
     height: 100hv;
     border: none;
     z-index: 0;
 }
+
 
 img {
     max-width: 100%;
@@ -220,7 +227,6 @@ img {
 td {
     width: 300px;
     padding-bottom: 15px;
-    
 }
 
 .PrecioTiempoArma {
@@ -228,25 +234,127 @@ td {
 
 }
 
-.boton_crearSubasta {
-    display: block;        /* ← clave */
-    width: 100%;           /* ← ocupa todo el td */
+button {
+    display: block;      
+    width: 100%;
     font-size: 30px;
     background-color: #6a306b;
-    border: none;
+    padding: 15px 0;
+   /* border: none;*/
     color: aliceblue;
-    padding: 15px 0;       /* ← cambiá el padding horizontal a 0 */
     text-align: center;
     text-decoration: none;
     border-radius: 12px;
     font-family: sans-serif;
     box-shadow: 2px 2px 5px #6a306b;
-    box-sizing: border-box; /* ← evita que se desborde */
+    box-sizing: border-box;
+
+
+}
+
+button:hover {
+    background-color: #934394;
+}
+
+.boton_crearOferta {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    float: right;
+    border-radius: 100px;
+    z-index: 4;
+    font-size: 30px;
+    background-color: #6a306b;
+    border: 7px;
+    border-color: #ffffff;
+    color: aliceblue;
+    padding: 15px 25px;
+    text-align: center;
+    text-decoration: none;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+}
+.boton_crearOferta:hover {
+    background-color: #934394;
+}
+
+.container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, 1fr); /* desktop: 4 columnas */
+  padding: 10px;
+  gap: 10px;
+  
+}
+
+.container div {
+  background-color: #1f1f1f;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+}
+div .container{
+    width: 100%;
+}
+
+
+#modal-container{
+    display: none;
+    background-color: #151515 ;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+}
+.show{
+    pointer-events:auto;
+    display: block;
+    position: absolute;
+    z-index: 5;
+    background-color: #1f1f1f;
+    width: 129px;
+    max-width: 100%;
+    padding: 10px 10px;
+
+    border-radius: 5px;
+    text-align: center;
+
+}
+.modal{
+    background-color: #1f1f1f;
+    width: 129px;
+    max-width: 100%;
+    padding: 10px 10px;
+    display: block;
+    border-radius: 5px;
+    text-align: center;
+
+}
+
+.modal h1{margin: 0;}
+
+
+.boton_crearSubasta {
+    display: block;        
+    width: 100%;           
+    font-size: 30px;
+    background-color: #6a306b;
+    border: none;
+    color: aliceblue;
+    padding: 15px 0;       
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+    box-sizing: border-box; 
 }
 
 .boton_crearSubasta:hover {
     background-color: #934394;
 }
-
-
-
