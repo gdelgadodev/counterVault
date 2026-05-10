@@ -35,11 +35,10 @@
                     <ul>
                         <li class="titulo">Precio</li>
                         <li>
-                            <div class="slider">
-                                <label for="price_inv"></label>
-                                <input type="range" class="price_slider" min="0" max="100" name="precio_inventario"
-                                    id="price_inv_slider">
-                                <div class="value"></div>
+                            <div class="slider-container">
+                                <label for="price_slider"></label>
+                                <input type="range" class="slider" min="1" max="100" id="price_slider">
+                                <p><span id="price_value"></span></p>
                             </div>
                         </li>
                         <li>
@@ -176,12 +175,11 @@
                         <ul>
                             <li class="titulo">Float</li>
                             <li>
-                                <div class="slider">
-                                    <label for="float_inv"></label>
+                                <div class="slider-container">
+                                    <label for="float_slider"></label>
 
-                                    <input type="range" class="float_inv_slider" min="0" max="1000"
-                                        name="float_inventario" id="float_inv_slider">
-                                    <div class="value"></div>
+                                    <input type="range" class="slider" min="0.00000" max="1.00000" step="0.00001" id="float_slider">
+                                    <p><span id="float_value"></span></p>
                                 </div>
                         </ul>
                     </li>
@@ -460,6 +458,7 @@
 
     </div>
     <script src="Javascripts/botonAgregarOferta.js"></script>
+    <script src="Javascripts/filtros.js"></script>
 </body>
 
 </html>
