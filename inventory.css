@@ -101,6 +101,7 @@ ul {
     float: left;
     overflow-y: visible;
     background-color: #383838;
+    width: 284px;
 }
 
 
@@ -153,9 +154,10 @@ h2{text-align: center;font-size: 20px;}
 }
 
 
-.slider {
+.slider-container {
     position: relative;
     display: flex;
+    flex-direction: column; 
     align-items: center;
     background: #1f1f1f;
     padding: 10px;
@@ -164,31 +166,48 @@ h2{text-align: center;font-size: 20px;}
     width: 80%;
 }
 
-#price_inv_slider {
+.slider-container p {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+#price_slider {
     appearance: none;
-    width: 260px;
+    width: 100%;
     height: 7px;
     outline: none;
     background: #ebe9e7;
     border-radius: 5px;
 }
 
-#float_inv_slider {
+
+#float_slider {
     appearance: none;
-    width: 260px;
+    width: 100%;
     height: 7px;
     outline: none;
     background: #ebe9e7;
     border-radius: 5px;
 }
     
-.value {
+.price_value {
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 20px;
     color: #ffffff;
 }
+
+.float_value {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    color: #ffffff;
+}
+
 div > ul> ul > li > label >ul{ 
     width: 260px;
     align-items: left ;
