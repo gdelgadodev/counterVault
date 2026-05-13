@@ -22,9 +22,39 @@ ul {
     cursor: pointer;
 }
 
+/* ESTILOS BASE DEL CONTAINER */
+.container {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px;
+  gap: 10px;
+  box-sizing: border-box;
+}
 
-/* Tablet: 768px y menos */
-@media (max-width: 1024px){
+.container div {
+  background-color: #1f1f1f;
+  border: none;
+  padding: 10px;
+  font-size: clamp(14px, 2.5vw, 20px);
+  text-align: center;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container div:hover {
+  box-shadow: 0 4px 12px rgba(106, 48, 107, 0.3);
+}
+
+/* MEDIA QUERIES - RESPONSIVE */
+@media (min-width: 1025px) {
+    .container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Tablet grande: 1024px y menos */
+@media (max-width: 1024px) {
     .container {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -39,9 +69,9 @@ ul {
     }
 }
 
-/* Tablet pequeña: 768px y menos */
-@media (max-width: 768px){
-    .tabla-container{
+/* Tablet: 768px y menos */
+@media (max-width: 870px) {
+    .tabla-container {
         flex-direction: column;
     }
     
@@ -79,8 +109,8 @@ ul {
 }
 
 /* Móvil: 600px y menos */
-@media (max-width: 600px){
-    .tabla-container{
+@media (max-width: 600px) {
+    .tabla-container {
         flex-direction: column;
     }
     
@@ -147,7 +177,7 @@ ul {
 }
 
 /* Móvil pequeño: 480px y menos */
-@media (max-width: 480px){
+@media (max-width: 480px) {
     .container {
         grid-template-columns: 1fr;
     }
@@ -207,76 +237,94 @@ ul {
 }
 .titulo{
     text-align: center;
-    padding-bottom: 15px;
-    padding-top: 20px;
+    padding-bottom: 50px;
+    padding-top: 50px;
     font-size: 20px;
 
 }
 
 
 #sidebar {
-    float: left;
     overflow-y: visible;
     background-color: #383838;
     width: 284px;
+    flex-shrink: 0;
 }
 
 
 
-.select> li {
+.select > li {
     position: relative;
     text-align: center;
-    top: 0;
+    width: 100%;
     z-index: 1;
-    padding: 10px;
+    padding: 0px;
+    margin-top: 10px;
+    margin-bottom: 10px;
 }
 
-
-.select li > ul {
+.select > li > ul {
     display: none;
     position: absolute;
     min-width: 110px;
     left: 100%;
     top: 0;
-    
+    z-index: 10;
+    padding: 0px;
+    margin: 0%;
 }
 
-.select li ul li:hover > ul {
-    padding: 0;
+.select li a {
+    background-color: #383838 ;
+    color: aliceblue;
+    text-decoration: none;
+    
+    padding: 10px 0px;
+    display: block;
+}
+
+.select li a:hover {
+    background-color: #515151 ;
+}
+
+.select > li:hover > ul {
     display: block;
     position: absolute;
     min-width: 140px;
     top: 0;
     left: 100%;
-    
+    z-index: 10;
 }
 
-h2{text-align: center;font-size: 20px;}
-
-.select li a {
-    background-color: #383838;
-    color: aliceblue;
-    text-decoration: none;
-    padding: 10px 15px;
-    display: block;
-    
+.select li ul li {
+    position: relative;
+    padding: 0px;
+    text-align: center;
 }
 
-.select li a:hover {
-    background-color: #1cb1c8;
+.select li ul li > ul {
+    display: none;
+    position: absolute;
+    min-width: 110px;
+    left: 100%;
+    top: 0;
+    z-index: 11;
 }
 
-
-.select li:hover > ul {
+.select li ul li:hover > ul {
     display: block;
     position: absolute;
     min-width: 140px;
     top: 0;
-    z-index:2;
-    left: 220px; 
-    
+    left: 100%;
+    padding: 0px;
+    z-index: 11;
 }
 
+h2 {
+    text-align: center;
+    font-size: 20px;
+}
 
 .slider-container {
     position: relative;
@@ -361,8 +409,9 @@ ul {
     overflow-y: auto;
     border: none;
     z-index: 0;
-    padding: 10px;
+    padding: 0;
 }
+
 
 
 img {
@@ -424,34 +473,6 @@ button:hover {
 .boton_crearOferta:hover {
     background-color: #934394;
 }*/
-
-.container {
-  display: grid;
-  width: 100%;
-  grid-template-columns: repeat(4, 1fr); /* desktop: 4 columnas */
-  padding: 10px;
-  gap: 10px;
-  
-}
-
-.container div {
-  background-color: #1f1f1f;
-  border: none;
-  padding: 10px;
-  font-size: clamp(14px, 2.5vw, 20px);
-  text-align: center;
-  border-radius: 8px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.container div:hover {
-  
-  box-shadow: 0 4px 12px rgba(106, 48, 107, 0.3);
-}
-div .container{
-    width: 100%;
-}
-
 
 /* Modal container - el overlay de fondo*/
 .modal-container {
@@ -540,7 +561,7 @@ div .container{
     font-size: clamp(24px, 5vw, 30px);
     background-color: #6a306b;
     color: aliceblue;
-    padding: clamp(12px, 3vw, 25px);
+    padding: clamp(15px, 5vw, 12px);
     text-align: center;
     text-decoration: none;
     font-family: sans-serif;
