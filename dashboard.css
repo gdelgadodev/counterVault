@@ -552,6 +552,21 @@ button:hover {
     background-color: #934394;
 }
 
+.continue{
+     margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #6a306b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.continue:hover{
+    background-color: #934394;
+}
+
+
 .boton_crearOferta {
     position: fixed;
     bottom: 30px;
@@ -574,4 +589,57 @@ button:hover {
 .boton_crearOferta:hover {
     background-color: #934394;
     transform: scale(1.1);
+}
+
+
+
+/*Validaciones*/
+
+.form{
+    padding: 30px 40px;
+}
+.form-control{
+    margin-bottom: 10px;
+    padding-bottom: 20px;
+    position: relative;
+}
+.form-control label{
+    display: inline-block;
+    margin-bottom: 5px;
+}
+.form-control input{
+    border: 2px solid #f0f0f0;
+    border-radius: 4px;
+    display: absolute;
+    position: center;
+    font-family: sans-serif;
+    font-size: 14px;
+    padding: 10px;
+    width: 300px;
+}
+.form-control i {
+    position: absolute;
+    top: 40px;
+    right: 10px;
+    visibility: hidden;
+}
+.form-control small {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    visibility: hidden;
+}
+.form-control.exito i.fa-check-circle{ /*muestra el simbolo exitoso cuando la validacion sale bien*/
+    color: #27ae60;
+    visibility: visible;
+}
+.form-control.error i.fa-exclamation-circle{ /*muestra el simbolo de error cuando la validación falla*/
+    color: #e74c3c;
+    visibility: visible;
+}
+.form-control.exito input{ /*Bordea de verde cuando la validación es exitosa*/
+    border-color: #27ae60;
+}
+.form-control.error input{ /*Bordea de rojo cuando la validación es fallida*/
+    border-color: #e74c3c;
 }
