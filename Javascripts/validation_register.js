@@ -2,6 +2,7 @@ const username = document.getElementById('register_username');
 const email = document.getElementById('register_email');
 const password = document.getElementById('register_password');
 const password2 = document.getElementById('register_password_confirm');
+const usernameRegex = /^[^\s]+$/; //Constante que contiene expresion regular que evita espacios
 
 function validateForm() {
     const usernameValor = username.value.trim();
@@ -13,6 +14,9 @@ function validateForm() {
 
     if(usernameValor === '') {
         setErrorFor(username, 'El nombre de usuario no puede estar vacío');
+        isValid = false;
+    } else if (!usernameRegex.test(usernameValor)) { //Condicion que valida que no haya espacios en username
+        setErrorFor(username, 'El nombre de usuario no puede contener espacios ni caracteres especiales');
         isValid = false;
     } else {
         setSuccessFor(username);
@@ -49,14 +53,16 @@ function validateForm() {
 }
 
 function setErrorFor(input, message) {
-    const formControl = input.parentElement.parentElement;
+    const formControl = input.parentElement;
     const small = formControl.querySelector('small');
+    //Agrega mensaje de error
     small.innerText = message;
+    //agrega la clase error
     formControl.className = 'form-control error';
 }
 
 function setSuccessFor(input) {
-    const formControl = input.parentElement.parentElement;
+    const formControl = input.parentElement;
     formControl.className = 'form-control exito';
 }
 
