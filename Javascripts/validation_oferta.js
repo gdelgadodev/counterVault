@@ -2,7 +2,7 @@ const oferta = document.getElementById('ofertaUsuario')
 
 function validateOferta(button) {
 
-    const modal = button.closest('.modal');
+    const modal = button.parentElement;
     const oferta = modal.querySelector('input[type="text"]');
 
     const ofertaValor = oferta.value.trim();
