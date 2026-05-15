@@ -1,4 +1,6 @@
 const oferta = document.getElementById('ofertaUsuario')
+const formControl = document.getElementsByClassName('modal-container').getElementsByClassName('modal').getElementsByClassName('form-control')
+
 
 function validateOferta(button) {
 
@@ -33,7 +35,7 @@ function validateOferta(button) {
 }
 
 function setErrorFor(input, message) {
-    const formControl = input.parentElement.parentElement;
+    const formControl = formControl.querySelector('input');
     const small = formControl.querySelector('small');
     small.innerText = message;
     formControl.className = 'form-control error';

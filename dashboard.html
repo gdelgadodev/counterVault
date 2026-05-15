@@ -249,41 +249,39 @@
 
                         <div class="modal-container">
                             <div class="modal">
-                                <div>
-                                    <h1>Fire Serpent</h1>
-                                    <p>
-                                        <img class="skin-image"
-                                            src="images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png" alt="">
-                                    </p>
-                                    <p>Estado de desgaste: FT</p>
-                                    <p>Float: 0.313412</p>
-                                    <p>Tipo de Arma: Rifle</p>
-                                    <p>Colección: Bravo</p>
-                                    <p>Rareza: Covert</p>
+                                <h1>Fire Serpent</h1>
+                                <p>
+                                    <img class="skin-image" src="images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png"
+                                        alt="">
+                                </p>
+                                <p>Estado de desgaste: FT</p>
+                                <p>Float: 0.313412</p>
+                                <p>Tipo de Arma: Rifle</p>
+                                <p>Colección: Bravo</p>
+                                <p>Rareza: Covert</p>
 
-                                    <div class="form-control">
-                                        <label for="ofertaUsuario">Tu oferta:</label>
-                                        <div>
-                                            <input type="text" id="ofertaUsuario" placeholder="Oferta mínima: $900">
-                                        </div>
-                                        <i class="fas fa-check-circle"></i>
-                                        <i class="fas fa-exclamation-circle"></i>
-                                        <small>Error</small>
+                                <form class="form-control" onsubmit="validateOferta()">
+                                    <label for="ofertaUsuario">Tu oferta:</label>
+                                    <div>
+                                        <input type="text" id="ofertaUsuario" placeholder="Oferta mínima: $900">
                                     </div>
+                                    <i class="fas fa-check-circle"></i>
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <small>Error</small>
+                                </form>
 
 
-                                    <table>
-                                        <tr>
-                                            <td>
-                                                <button class="close">Cerrar</button>
-                                            </td>
-                                            <td>
-                                                <button class="continue"
-                                                    onclick="return validateOferta(this)">Continuar</button>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </div>
+                                <table>
+                                    <tr>
+                                        <td>
+                                            <button class="close">Cerrar</button>
+                                        </td>
+                                        <td>
+                                            <button class="continue"
+                                                onclick="return validateOferta(this)">Continuar</button>
+                                        </td>
+                                    </tr>
+                                </table>
                             </div>
                         </div>
                     </div>
