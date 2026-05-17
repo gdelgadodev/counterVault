@@ -1,30 +1,32 @@
 const oferta = document.getElementById('ofertaUsuario')
-const formControl = document.getElementsByClassName('modal-container').getElementsByClassName('modal').getElementsByClassName('form-control')
-
 
 function validateOferta(button) {
 
-    const modal = button.parentElement;
-    const oferta = modal.querySelector('input[type="text"]');
+    const modalId = button.getAttribute('data-modal');
+    const modal = document.getElementById(modalId);
 
-    const ofertaValor = oferta.value.trim();
-    const placeholderText = oferta.getAttribute('placeholder') || '';
+    const input = modal.querySelector('input[type="text"]');
+    const formControl = modal.querySelector('.form-control');
+    const small = modal.querySelector('.form-control small');
+
+    const ofertaValor = input.value.trim();
+    const placeholderText = input.getAttribute('placeholder') || '';
     const matchMin = placeholderText.match(/\$([0-9]+(\.[0-9]+)?)/); //
     const minPrice = matchMin ? parseFloat(matchMin[1]) : 0;
  
     var isValid = true;
  
     if (ofertaValor === '') {
-        setErrorFor(oferta, 'El monto no puede estar vacío');
+        setErrorFor(formControl, small,'El monto no puede estar vacío');
         isValid = false;
     } else if (!/^\d+(\.\d{1,2})?$/.test(ofertaValor)) {
-        setErrorFor(oferta, 'Solo se permiten números');
+        setErrorFor(formControl, small,'Solo se permiten números');
         isValid = false;
     } else if (parseFloat(ofertaValor) < minPrice) {
-        setErrorFor(oferta, `El monto mínimo es $${minPrice}`);
+        setErrorFor(formControl, small,`El monto mínimo es $${minPrice}`);
         isValid = false;
     } else {
-        setSuccessFor(oferta);
+        setSuccessFor(formControl,small);
     }
 
     if(isValid){
@@ -34,14 +36,12 @@ function validateOferta(button) {
     return isValid;
 }
 
-function setErrorFor(input, message) {
-    const formControl = formControl.querySelector('input');
-    const small = formControl.querySelector('small');
+function setErrorFor(formControl,small, message) {
     small.innerText = message;
     formControl.className = 'form-control error';
 }
  
-function setSuccessFor(input) {
-    const formControl = input.parentElement.parentElement;
+function setSuccessFor(formControl,small) {
+    small.innerText = '';
     formControl.className = 'form-control exito';
 }
