@@ -13,3 +13,30 @@ float_output.innerHTML = float_slider.value;
 float_slider.oninput = function(){
 	float_output.innerHTML = this.value
 }
+
+
+//para togglear el sidebar de filtros
+const btnToggle = document.querySelector('.btn-toggle-sidebar');
+const sidebar = document.getElementById('sidebar');
+var sidebarAbierto = false;
+
+function toggleSidebar(){
+	if(sidebarAbierto){
+		ocultarSidebar();
+	}else{
+		mostrarSidebar();
+	}
+}
+
+function mostrarSidebar(){
+	sidebar.classList.add('abierto');
+	sidebarAbierto = true;
+}
+
+function ocultarSidebar(){
+	sidebar.classList.remove('abierto');
+	sidebarAbierto = false;
+}
+
+btnToggle.addEventListener('click', toggleSidebar);
+

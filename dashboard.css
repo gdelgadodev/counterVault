@@ -47,14 +47,14 @@ ul {
 }
 
 /* MEDIA QUERIES - RESPONSIVE */
-@media (min-width: 1025px) {
+@media (min-width: 1301px) {
     .container {
         grid-template-columns: repeat(4, 1fr);
     }
 }
 
 /* Tablet grande: 1024px y menos */
-@media (max-width: 1024px) {
+@media (max-width: 1300px) {
     .container {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -92,9 +92,9 @@ ul {
         left: 0;
         top: 50px;
         width: 100%;
-        max-width: 280px;
+        height: calc(100vh - 50px);
         overflow-y: auto;
-        max-height: calc(100vh - 50px);
+        background-color: #383838;
         z-index: 999;
     }
 
@@ -133,9 +133,9 @@ ul {
         left: 0;
         top: 50px;
         width: 100%;
-        max-width: 100%;
+        height: calc(100vh - 50px);
         overflow-y: auto;
-        max-height: calc(100vh - 50px);
+        background-color: #383838;
         z-index: 999;
     }
 
