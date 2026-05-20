@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -7,19 +7,20 @@
     <title>Crear Cuenta Counter Vault</title>
     <link rel="stylesheet" href="basepagina.css">
     <link rel="stylesheet" href="register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
     <header>
         <div class="logo-container"><img class="logo" src="images/ChatGPT Image 22 abr 2026, 10_16_22 p.m..png" alt="">
         </div>
-
     </header>
+    
     <h1>Counter Vault</h1>
-
     <h3>Crea tu cuenta para acceder al sitio</h3>
+    
     <div>
-        <form action="demo_form.php" id="form" class="form">
+        <form action="" id="form" class="form">
             <div class="form-control">
                 <label for="register_username">Nombre de Usuario:</label>
                 <input type="text" id="register_username" placeholder="Sin espacios ni caracteres especiales">
@@ -38,24 +39,27 @@
 
             <div class="form-control">
                 <label for="register_password">Contraseña:</label>
-                <input type="password" id="register_password">
+                <input type="password" id="register_password" placeholder="Mín. 8 caracteres">
                 <i class="fas fa-check-circle"></i>
                 <i class="fas fa-exclamation-circle"></i>
                 <small>Error</small>
             </div>
 
             <div class="form-control">
-                <label for="register_password">Confirmar Contraseña:</label>
-                <input type="password" id="register_password_confirm">
+                <label for="register_password_confirm">Confirmar Contraseña:</label>
+                <input type="password" id="register_password_confirm" placeholder="Repite tu contraseña">
                 <i class="fas fa-check-circle"></i>
                 <i class="fas fa-exclamation-circle"></i>
                 <small>Error</small>
             </div>
 
-
-            <a href="dashboard.html" class="boton_crear_cuenta" onclick="return validateForm()">Crear Cuenta</a>
+            <div class="botones-container">
+                <a href="login.html" class="boton_atras">Volver</a>
+                <a href="dashboard.html" class="boton_crear_cuenta" onclick="return validateForm()">Crear Cuenta</a>
+            </div>
         </form>
     </div>
+    
     <script src="Javascripts/validation_register.js"></script>
 </body>
 

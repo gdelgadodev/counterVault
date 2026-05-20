@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Log In</title>
+    <title>Iniciar Sesión Counter Vault</title>
     <link rel="stylesheet" href="basepagina.css">
     <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
@@ -14,32 +15,40 @@
         <div class="logo-container"><img class="logo" src="images/ChatGPT Image 22 abr 2026, 10_16_22 p.m..png" alt="">
         </div>
     </header>
+    
     <h1>Counter Vault</h1>
-
     <h3>Inicia sesión para acceder al sitio</h3>
 
     <div>
-        <form action="" method="get">
-            <div>
+        <form action="" method="get" id="form" class="form">
+            <div class="form-control">
                 <label for="login_email">Correo Electrónico:</label>
-                <div><input type="email" id="login_email"></div>
+                <input type="email" id="login_email" placeholder="ejemplo@email.com">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
             </div>
 
-            <div>
+            <div class="form-control">
                 <label for="login_password">Contraseña:</label>
-                <div><input type="password" id="login_password"></div>
+                <input type="password" id="login_password" placeholder="Tu contraseña">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
             </div>
 
-            <div><a href="recover_password.html"> Olvidé mi contraseña </a> </div>
+            <div class="links-container">
+                <a href="recover_password.html">¿Olvidaste tu contraseña?</a>
+                <a href="register.html">¿No tienes cuenta? Regístrate ahora</a>
+            </div>
 
-            <div><a href="register.html"> No tenes cuenta? Registrate ahora </a></div>
-
-            <div><a href="dashboard.html" class="boton_iniciar_sesion">Iniciar Sesión</a></div>
-            <!--<input type="submit" value="Iniciar sesión"><br><!-->
+            <div class="botones-container">
+                <a href="dashboard.html" class="boton_iniciar_sesion" onclick="return validateForm()">Iniciar Sesión</a>
+            </div>
         </form>
     </div>
 
-
+    <script src="Javascripts/validation_login.js"></script>
 </body>
 
 </html>

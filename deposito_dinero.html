@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deposita tu dinero</title>
-    <link rel="stylesheet" href="deposito_dinero.css">
     <link rel="stylesheet" href="basepagina.css">
+    <link rel="stylesheet" href="deposito_dinero.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
@@ -26,75 +27,84 @@
         </div>
     </header>
     
+    <h1>Depositar fondos</h1>
+    <h3>Completa tu información de pago</h3>
+    
     <div>
-        <h1>Depositar fondos</h1>
-        <div>
-            <form action="" method="get">
+        <form action="" method="get" id="form" class="form">
+            <div class="form-control">
                 <label for="payment_option">Forma de Pago</label>
-                <div>
-                    <select name="po" id="payment_option" title="Seleccionar">
-                        <option value="0" disabled selected>Seleccionar</option>
-                        <option value="MasterCard">MasterCard</option>
-                        <option value="Visa">Visa</option>
-                    </select>
-                </div>
-        </div>
+                <select name="po" id="payment_option" title="Seleccionar">
+                    <option value="0" disabled selected>Seleccionar</option>
+                    <option value="MasterCard">MasterCard</option>
+                    <option value="Visa">Visa</option>
+                </select>
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-        <div>
-            <label for="cc_number">Número de Tarjeta</label>
-            <div><input type="text" name="cc" id="cc_number" placeholder="XXXX XXXX XXXX XXXX"></div>
-        </div>
+            <div class="form-control">
+                <label for="cc_number">Número de Tarjeta</label>
+                <input type="text" name="cc" id="cc_number" placeholder="XXXX XXXX XXXX XXXX">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-        <div>
-            <table>
-                <thead>
+            <div class="form-control">
+                <label for="cc_exp_date">Fecha de Caducidad</label>
+                <input type="text" name="fechaVencimiento" id="cc_exp_date" placeholder="mm/aa">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-                    <label for="cc_exp_date">Fecha de Caducidad</label>
-                </thead>
-                <tr>
-                    <td><input type="text" name="fechaVencimiento" id="cc_exp_date" placeholder="mm/aa"></td>
-                </tr>
-            </table>
-        </div>
+            <div class="form-control">
+                <label for="cc_sec_code">Código de Seguridad</label>
+                <input type="text" name="cod_seguridad" id="cc_sec_code" placeholder="CVV">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-        <div>
-            <label for="cc_sec_code">Codigo de Seguridad</label>
-            <div><input type="text" name="cod_seguridad" id="cc_sec_code"></div>
-        </div>
+            <div class="form-control">
+                <label for="cc_holder">Titular de la Tarjeta</label>
+                <input type="text" name="tarj_titular" id="cc_holder" placeholder="Nombre completo">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-        <div>
+            <div class="form-control">
+                <label for="cc_country">País</label>
+                <input type="text" name="tarj_pais" id="cc_country" placeholder="Tu país">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-            <label for="cc_titular">Titular de la Tarjeta</label>
-            <div><input type="text" name="tarj_titular" id="cc_holder"></div>
-        </div>
+            <div class="form-control">
+                <label for="cc_postalcode">Código Postal</label>
+                <input type="text" name="tarj_codpostal" id="cc_postalcode" placeholder="Código postal">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
 
-        <div>
-            <table>
-                <tr>
-                    <td><label for="cc_country">Pais</label></td>
-                    <td><label for="cc_postalcode">Codigo Postal</label></td>
-                </tr>
-                <tr>
-                    <td><input type="text" name="tarj_pais" id="cc_country"></td>
-                    <td><input type="text" name="tarj_codpostal" id="cc_postalcode"></td>
-                </tr>
-            </table>
-        </div>
+            <div class="form-control checkbox-control">
+                <input type="checkbox" name="guardar_tar_info" id="save_cc_info">
+                <label for="save_cc_info">Guardar información de la tarjeta para próximas compras</label>
+            </div>
 
-        <div class="guardarInfo">
-            <input type="checkbox" name="guardar_tar_info" id="save_cc_info">
-            <label for="save_cc_info">Guardar informacion de la tarjeta para próximas compras</label>
-        </div>
-
-        <table>
-            <tr>
-                <td><a href="dashboard.html" class="boton_atras">Atrás</a></td>
-                <td><a href="pago_exitoso.html" class="boton_continuar">Continuar</a></td>
-            </tr>
-        </table>
+            <div class="botones-container">
+                <a href="dashboard.html" class="boton_atras">Atrás</a>
+                <a href="pago_exitoso.html" class="boton_continuar" onclick="return validateForm()">Continuar</a>
+            </div>
+        </form>
     </div>
 
-
+    <script src="Javascripts/validate_pago.js"></script>
 </body>
 
 </html>
