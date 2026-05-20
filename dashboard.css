@@ -628,6 +628,16 @@ button:hover {
     left: 0;
     visibility: hidden;
 }
+
+.form-control.error small {
+    visibility: visible;
+    color: #e74c3c;
+}
+.form-control.exito small {
+    visibility: visible;
+}
+
+
 .form-control.exito i.fa-check-circle{ /*muestra el simbolo exitoso cuando la validacion sale bien*/
     color: #27ae60;
     visibility: visible;

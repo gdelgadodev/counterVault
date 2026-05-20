@@ -11,7 +11,7 @@ function validateOferta(button) {
 
     const ofertaValor = input.value.trim();
     const placeholderText = input.getAttribute('placeholder') || '';
-    const matchMin = placeholderText.match(/\$([0-9]+(\.[0-9]+)?)/); //
+    const matchMin = placeholderText.match(/\$([0-9]+(\.[0-9]+)?)/); //signo pesos, parte entera(uno o mas digitos), parte decimal(uno o mas digitos)
     const minPrice = matchMin ? parseFloat(matchMin[1]) : 0;
  
     var isValid = true;
