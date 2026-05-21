@@ -84,6 +84,9 @@ ul {
     .btn-toggle-sidebar {
         display: block;
         width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 998;
     }
 
     #sidebar {
@@ -125,6 +128,9 @@ ul {
         width: 100%;
         font-size: 16px;
         padding: 10px 15px;
+        position: sticky;
+        top: 0;
+        z-index: 998;
     }
 
     #sidebar {
