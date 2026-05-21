@@ -180,7 +180,9 @@
 
             <!--Showroom Skins inventario-->
             <div class="showroom">
-                <div class="container">
+                <div class="showroom-section subastas-promovidas">
+                    <h2>Subastas Promovidas</h2>
+                    <div class="container">
                     <div class="armaOfertar">
                         <div class="NomEstadoArma">
                             <p>AWP - Asiimov (FN)</p>
@@ -189,7 +191,7 @@
                         <div class="PrecioTiempoArma">
                             <p>$45 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
+                        <button class="open">+</button>
                         <div class="modal-container">
                             <div class="modal">
                                 <h2>Crear Subasta</h2>
@@ -207,7 +209,7 @@
                         <div class="PrecioTiempoArma">
                             <p>$800 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
+                        <button class="open">+</button>
                         <div class="modal-container">
                             <div class="modal">
                                 <h2>Crear Subasta</h2>
@@ -225,7 +227,7 @@
                         <div class="PrecioTiempoArma">
                             <p>$12.500 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
+                        <button class="open">+</button>
                         <div class="modal-container">
                             <div class="modal">
                                 <h2>Crear Subasta</h2>
@@ -243,7 +245,7 @@
                         <div class="PrecioTiempoArma">
                             <p>$2.359 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
+                        <button class="open">+</button>
                         <div class="modal-container">
                             <div class="modal">
                                 <h2>Crear Subasta</h2>
@@ -252,6 +254,11 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+            <div class="showroom-section mis-subastas">
+                <h2>Mis Subastas</h2>
+                <div class="container">
 
                     <div class="armaOfertar">
                         <div class="NomEstadoArma">
@@ -261,12 +268,15 @@
                         <div class="PrecioTiempoArma">
                             <p>$110 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
-                        <div class="modal-container">
-                            <div class="modal">
-                                <h2>Crear Subasta</h2>
+                        <button class="cancel">Cancelar Subasta</button>
+                        <div class="confirmation-modal">
+                            <div class="confirmation-content">
+                                <h2>¿Está seguro?</h2>
                                 <p>USP-S - Kill Confirmed (MW)</p>
-                                <button class="close">Cerrar</button>
+                                <div class="confirmation-buttons">
+                                    <button class="confirm">Sí</button>
+                                    <button class="cancel-confirm">Cancelar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -279,12 +289,15 @@
                         <div class="PrecioTiempoArma">
                             <p>$160 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
-                        <div class="modal-container">
-                            <div class="modal">
-                                <h2>Crear Subasta</h2>
+                        <button class="cancel">Cancelar Subasta</button>
+                        <div class="confirmation-modal">
+                            <div class="confirmation-content">
+                                <h2>¿Está seguro?</h2>
                                 <p>M9 Bayonet - Gamma Doppler (WW)</p>
-                                <button class="close">Cerrar</button>
+                                <div class="confirmation-buttons">
+                                    <button class="confirm">Sí</button>
+                                    <button class="cancel-confirm">Cancelar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -297,12 +310,15 @@
                         <div class="PrecioTiempoArma">
                             <p>$85 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
-                        <div class="modal-container">
-                            <div class="modal">
-                                <h2>Crear Subasta</h2>
+                        <button class="cancel">Cancelar Subasta</button>
+                        <div class="confirmation-modal">
+                            <div class="confirmation-content">
+                                <h2>¿Está seguro?</h2>
                                 <p>M4A1-S - Knight (FN)</p>
-                                <button class="close">Cerrar</button>
+                                <div class="confirmation-buttons">
+                                    <button class="confirm">Sí</button>
+                                    <button class="cancel-confirm">Cancelar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -315,21 +331,25 @@
                         <div class="PrecioTiempoArma">
                             <p>$15 hh:mm:ss</p>
                         </div>
-                        <button class="open">Crear Subasta</button>
-                        <div class="modal-container">
-                            <div class="modal">
-                                <h2>Crear Subasta</h2>
+                        <button class="cancel">Cancelar Subasta</button>
+                        <div class="confirmation-modal">
+                            <div class="confirmation-content">
+                                <h2>¿Está seguro?</h2>
                                 <p>MAC-10 - Stalker (FN)</p>
-                                <button class="close">Cerrar</button>
+                                <div class="confirmation-buttons">
+                                    <button class="confirm">Sí</button>
+                                    <button class="cancel-confirm">Cancelar</button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
             </div>
-        </div>
+            </div>
     </div>
 
     <script src="Javascripts/filtros.js"></script>
+    <script src="Javascripts/countdowns.js"></script>
+    <script src="Javascripts/botonCancelarSubasta.js"></script>
 </body>
 
 </html>

@@ -32,8 +32,6 @@ function validateOferta(button) {
     if(isValid){
         window.location.href = 'inventory.html'
     }
- 
-    return isValid;
 }
 
 function setErrorFor(formControl,small, message) {

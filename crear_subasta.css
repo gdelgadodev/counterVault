@@ -8,17 +8,22 @@ a {
 
 
 .boton_crear_subasta {
-    background-color: #6a306b;
+    background-color: #5a1f5b;
     border: none;
     color: aliceblue;
-    padding: 30px 200px;
+    padding: 30px 100px;
     text-align: center;
     text-decoration: none;
     border-radius: 12px;
     font-family: sans-serif;
-    font-size: 40px;
+    font-size: 24px;
     box-shadow: 2px 2px 5px #6a306b;
-    
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton_crear_subasta:hover {
+    background-color: #6a306b;
 }
 
 input:focus{
@@ -80,7 +85,7 @@ div.upload-zone>p{
 td{
     padding: 0px 30px;
 }
-table{padding-bottom: 30px; display: flex;}
+table{display: flex;}
 
 tr.tiempo td{text-align: center}
 /*TODO LO QUE TIENE QUE VER CON MENUS Y SUBMENUS EN (casi) ORDEN*/
@@ -162,22 +167,85 @@ div>ul>li>ul>li>ul{ /*lo mismo pero para las sublistas */
     position: relative;
 }
 
-.form-control small {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    visibility: hidden;
+/*Labels centrados del formulario*/
+.form-control label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    text-align: center;
 }
+
+/*Inputs del formulario*/
+.form-control input {
+    border: 2px solid #f0f0f0;
+    border-radius: 4px;
+    display: block;
+    font-family: sans-serif;
+    font-size: 14px;
+    padding: 10px;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    background-color: #2a2a2a;
+    color: aliceblue;
+    box-sizing: border-box;
+}
+
+.form-control input::placeholder {
+    color: #999;
+}
+
+/*Focus en inputs para resaltar cuando están seleccionados*/
+.form-control input:focus {
+    outline: none;
+    border-color: #6a306b;
+}
+
+/*Iconos de validación (ícono de éxito y error)*/
 .form-control i {
     position: absolute;
     top: 40px;
-    right: 10px;
+    right: 50px;
     visibility: hidden;
+    font-size: 20px;
 }
-.form-control.exito input{ /*Bordea de verde cuando la validación es exitosa*/
+
+/*Mensaje de error debajo del input*/
+.form-control small {
+    position: relative;
+    display: block;
+    bottom: 0;
+    left: 0;
+    visibility: hidden;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+/*Muestra el ícono de éxito cuando la validación es exitosa*/
+.form-control.exito i.fa-check-circle {
+    color: #27ae60;
+    visibility: visible;
+}
+
+/*Muestra el ícono de error cuando la validación es fallida*/
+.form-control.error i.fa-exclamation-circle {
+    color: #e74c3c;
+    visibility: visible;
+}
+
+/*Muestra el mensaje de error cuando la validación es fallida*/
+.form-control.error small {
+    color: #e74c3c;
+    visibility: visible;
+}
+
+/*Bordea de verde cuando la validación es exitosa*/
+.form-control.exito input {
     border-color: #27ae60;
 }
-.form-control.error input{ /*Bordea de rojo cuando la validación es fallida*/
+
+/*Bordea de rojo cuando la validación es fallida*/
+.form-control.error input {
     border-color: #e74c3c;
 }
 

@@ -95,10 +95,11 @@ ul {
         left: 0;
         top: 50px;
         width: 100%;
-        height: calc(100vh - 50px);
+        max-width: 280px;
         overflow-y: auto;
-        background-color: #383838;
+        max-height: calc(100vh - 50px);
         z-index: 999;
+        box-shadow: 0 4px 12px #6a306b;;
     }
 
     #sidebar.abierto {
@@ -126,8 +127,6 @@ ul {
     .btn-toggle-sidebar {
         display: block;
         width: 100%;
-        font-size: 16px;
-        padding: 10px 15px;
         position: sticky;
         top: 0;
         z-index: 998;
@@ -143,6 +142,8 @@ ul {
         overflow-y: auto;
         background-color: #383838;
         z-index: 999;
+        box-shadow:  0 4px 12px #6a306b;
+        
     }
 
     #sidebar.abierto {
@@ -180,6 +181,7 @@ ul {
         padding: 12px 18px;
         font-size: 24px;
     }
+    
 }
 
 /* Móvil pequeño: 480px y menos */
@@ -225,6 +227,13 @@ ul {
         right: 15px;
         padding: 10px 15px;
         font-size: 20px;
+    }
+        .btn-toggle-sidebar {
+        display: block;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 998;
     }
 }
 

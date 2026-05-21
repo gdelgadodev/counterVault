@@ -8,6 +8,7 @@
 
     <link rel="stylesheet" href="basepagina.css">
     <link rel="stylesheet" href="crear_subasta.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 
 <body>
@@ -135,7 +136,7 @@
                     <td>
                         <div class="form-control">
                             <label for="precio">Precio:</label>
-                            <div><input type="number" name="precio" id="precio_crear_subasta"></div>
+                            <input type="number" name="precio" id="precio_crear_subasta" placeholder="ej: 150.50">
                             <i class="fas fa-check-circle"></i>
                             <i class="fas fa-exclamation-circle"></i>  
                             <small>Error</small>
@@ -162,7 +163,7 @@
                     <td>
                         <div class="form-control">
                             <label for="float">Float:</label>
-                            <div><input type="number" name="float" id="float_crear_subasta"></div>
+                            <input type="number" name="float" id="float_crear_subasta" placeholder="ej: 0.05" step="0.01">
                             <i class="fas fa-check-circle"></i>
                             <i class="fas fa-exclamation-circle"></i>  
                             <small>Error</small>
@@ -190,7 +191,7 @@
                     <td>
                         <div class="form-control">
                             <label for="pattern">Pattern:</label>
-                            <div><input type="number" name="pattern" id="pattern_crear_subasta"></div>
+                            <input type="number" name="pattern" id="pattern_crear_subasta" placeholder="ej: 500">
                             <i class="fas fa-check-circle"></i>
                             <i class="fas fa-exclamation-circle"></i>
                             <small>Error</small>
@@ -198,9 +199,14 @@
                     </td>
                 </tr>
                 <tr class="tiempo">
-                    <td colspan="2"> <!--hace q este elemento ocupe 2 columnas (asi me queda en el medio)-->
-                        <label for="TiempoSubasta">Tiempo</label>
-                        <div><input type="number" id="TiempoSubasta" placeholder="hh:mm:ss"></div>
+                    <td colspan="2">
+                        <div class="form-control">
+                            <label for="TiempoSubasta">Tiempo:</label>
+                            <input type="text" id="TiempoSubasta" placeholder="hh:mm:ss">
+                            <i class="fas fa-check-circle"></i>
+                            <i class="fas fa-exclamation-circle"></i>
+                            <small>Error</small>
+                        </div>
                     </td>
                 </tr>
             </table>
@@ -209,7 +215,7 @@
         </div>
         <div>
             <!--<input type="button" value="Crear Subasta">-->
-            <a href="dashboard.html" class="boton_crear_subasta">Crear Subasta</a>
+            <a href="dashboard.html" class="boton_crear_subasta" onclick="return validateForm()">Crear Subasta</a>
         </div>
 
     </div>

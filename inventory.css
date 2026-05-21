@@ -1,5 +1,6 @@
 ul {
     list-style: none;
+    padding: 0px 0px;
 }
 
 .tabla-container { 
@@ -21,15 +22,53 @@ ul {
     cursor: pointer;
 }
 
+/*ESTILOS DEL SHOWROOM*/
+.showroom {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 50px);
+}
+
+.showroom-section {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.showroom-section h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #6a306b;
+}
+
+.subastas-promovidas {
+    border-right: 2px solid #6a306b;
+}
+
+.mis-subastas {
+    border-left: none;
+}
+
 /*ESTILOS BASE DEL CONTAINER*/
 .container {
     display: grid;
     width: 100%;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
     gap: 10px;
     box-sizing: border-box;
 }
+
+.mis-subastas .container {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
 
 .container div {
     background-color: #1f1f1f;
@@ -46,18 +85,25 @@ ul {
 }
 
 /*MEDIA QUERIES - RESPONSIVE*/
-@media (min-width: 1025px) {
+@media (min-width: 1301px) {
     .container {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
+    .mis-subastas .container {
+    grid-template-columns: repeat(2, 1fr);
+
+}
 }
 
-/*Tablet grande: 1024px y menos*/
-@media (max-width: 1024px) {
+/*Tablet grande: 1300px y menos*/
+@media (max-width: 1300px) {
     .container {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(1, 1fr);
     }
-    
+    .mis-subastas .container {
+    grid-template-columns: repeat(1, 1fr);
+
+}
     #sidebar {
         width: 220px;
     }
@@ -73,16 +119,23 @@ ul {
     .tabla-container {
         flex-direction: column;
     }
-    
+    .mis-subastas .container {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 8px;
+       gap: 8px;
+}
     .container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(1, 1fr);
         padding: 8px;
         gap: 8px;
     }
 
     .btn-toggle-sidebar {
-        display: block;
-        width: 100%;
+    display: block;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 998;
     }
 
     #sidebar {
@@ -95,6 +148,7 @@ ul {
         overflow-y: auto;
         max-height: calc(100vh - 50px);
         z-index: 999;
+        box-shadow: 0 4px 12px #6a306b;
     }
 
     #sidebar.abierto {
@@ -118,7 +172,11 @@ ul {
         padding: 5px;
         gap: 5px;
     }
-
+    .mis-subastas .container {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 8px;
+       gap: 8px;
+}
     .btn-toggle-sidebar {
         display: block;
         width: 100%;
@@ -136,6 +194,7 @@ ul {
         overflow-y: auto;
         max-height: calc(100vh - 50px);
         z-index: 999;
+        box-shadow: 0 4px 12px #6a306b;
     }
 
     #sidebar.abierto {
@@ -163,6 +222,13 @@ ul {
         padding: 12px 18px;
         font-size: 24px;
     }
+    .btn-toggle-sidebar {
+        display: block;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 998;
+    }
 }
 
 /*Móvil pequeño: 480px y menos*/
@@ -170,7 +236,7 @@ ul {
     .container {
         grid-template-columns: 1fr;
     }
-    
+
     .select li a {
         padding: 8px 12px;
         font-size: 14px;
@@ -199,6 +265,13 @@ ul {
         right: 15px;
         padding: 10px 15px;
         font-size: 20px;
+    }
+    .btn-toggle-sidebar {
+        display: block;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 998;
     }
 }
 
@@ -251,15 +324,16 @@ ul {
 }
 
 .select li a {
-    background-color: #383838;
+    background-color: #383838 ;
     color: aliceblue;
     text-decoration: none;
+    
     padding: 10px 0px;
     display: block;
 }
 
 .select li a:hover {
-    background-color: #515151;
+    background-color: #515151 ;
 }
 
 .select > li:hover > ul {
@@ -274,18 +348,26 @@ ul {
 .select li ul li {
     position: relative;
     padding: 0px;
+    text-align: center;
 }
 
-.select li ul li ul {
+.select li ul li > ul {
     display: none;
     position: absolute;
+    min-width: 110px;
     left: 100%;
     top: 0;
-    z-index: 10;
+    z-index: 11;
 }
 
 .select li ul li:hover > ul {
     display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 100%;
+    padding: 0px;
+    z-index: 11;
 }
 
 /*Estilos del slider*/
@@ -381,7 +463,6 @@ button {
     box-sizing: border-box;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    font-weight: 600;
 }
 
 .open:hover,button:hover {
@@ -438,6 +519,12 @@ button {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
 
+
+h2 {
+    text-align: center;
+    font-size: 20px;
+}
+
 .modal h2 {
     color: aliceblue;
     margin-bottom: 20px;
@@ -455,6 +542,82 @@ button {
     background-color: #383838;
     border: 2px solid #5e5e5e;
     margin-top: 20px;
+}
+
+/*Estilos para modal de confirmación*/
+.confirmation-modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;;
+    background-color: rgba(0, 0, 0, 0.6);
+
+}
+
+.confirmation-modal.show {
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    width: 100%;
+    height: 100vh;
+}
+
+.confirmation-content {
+    background-color: #2a2a2a;  
+    border-radius: 8px;         
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+
+.confirmation-content h2 {
+    color: aliceblue;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.confirmation-content p {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.confirmation-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.confirmation-buttons button {
+    flex: 1;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.confirmation-buttons .confirm {
+    background-color: #27ae60;
+    color: white;
+}
+
+.confirmation-buttons .confirm:hover {
+    background-color: #229954;
+}
+
+.confirmation-buttons .cancel-confirm {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.confirmation-buttons .cancel-confirm:hover {
+    background-color: #c0392b;
 }
 
 .container div {
@@ -508,6 +671,11 @@ div .container{
 
 .modal h1{margin: 0;}
 
+.modal img {
+    max-width: 50%;
+    height: 10%;
+    margin: 2%;
+}
 
 .boton_crearSubasta {
     display: block;        

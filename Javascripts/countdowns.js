@@ -6,10 +6,11 @@ function getRandomTime() {
 }
 
 function agregarCero(numero) {
+    var num = numero;
     if (numero < 10) {
-        return '0' + numero;
+         num='0' + numero;
     }
-    return String(numero);
+    return String(num);
 }
 
 function formatTime(s) {

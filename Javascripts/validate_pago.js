@@ -49,12 +49,12 @@ function validateForm() {
         setSuccessFor(cc_exp_date);
     }
 
-    /*Validar código de seguridad (3 o 4 dígitos)*/
+    /*Validar código de seguridad (3 dígitos)*/
     if(cc_sec_codeValor === '') {
         setErrorFor(cc_sec_code, 'El código de seguridad no puede estar vacío');
         isValid = false;
-    } else if (!/^\d{3,4}$/.test(cc_sec_codeValor)) {
-        setErrorFor(cc_sec_code, 'El código debe tener 3 o 4 dígitos');
+    } else if (!/^\d{3}$/.test(cc_sec_codeValor)) {
+        setErrorFor(cc_sec_code, 'El código debe tener 3 dígitos');
         isValid = false;
     } else {
         setSuccessFor(cc_sec_code);

@@ -1,6 +1,7 @@
 const precio = document.getElementById('precio_crear_subasta');
 const float = document.getElementById('float_crear_subasta');
 const pattern = document.getElementById('pattern_crear_subasta');
+const tiempo = document.getElementById('TiempoSubasta');
 
 function validateForm() {
     const precioValor = precio.value.trim();
@@ -33,6 +34,15 @@ function validateForm() {
         setSuccessFor(pattern);
     }
 
+    const tiempoValor = tiempo.value.trim();
+    if(tiempoValor === '' || !esHoraValida(tiempoValor)) {
+        setErrorFor(tiempo, 'El tiempo debe estar en formato hh:mm:ss');
+        isValid = false;
+    }
+    else {
+        setSuccessFor(tiempo);
+    }
+
     return isValid;
 }
 
@@ -46,4 +56,9 @@ function setErrorFor(input, message) {
 function setSuccessFor(input) {
     const formControl = input.parentElement;
     formControl.className = 'form-control exito';
+}
+
+/*Función para validar formato de hora hh:mm:ss*/
+function esHoraValida(hora) {
+    return /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$/.test(hora);
 }
