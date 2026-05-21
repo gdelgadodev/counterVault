@@ -567,7 +567,7 @@ h2 {
 .confirmation-modal.show {
     opacity: 1;
     pointer-events: auto;
-     position: fixed;
+    position: fixed;
     display:flex;
     background-color: #1f1f1fa2; 
     width: 100%;
