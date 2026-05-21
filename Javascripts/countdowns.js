@@ -26,6 +26,7 @@ function crearContador(elemento) {
         tiempo: getRandomTime(),
         elemento: p,
         precio: p.textContent.split(' ')[0]
+        //textContent: "precio timer", .split(' '): [precio, timer], [0]: precio 
     };
     contadores.push(contador);
     return contador;
@@ -53,6 +54,8 @@ function inicializar() {
         crearContador(items[i]);
         i = i + 1;
     }
+
+    //cada 1seg actualiza los contadores
     setInterval(actualizarTodos, 1000);
 }
 
