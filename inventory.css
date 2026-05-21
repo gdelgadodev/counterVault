@@ -621,12 +621,12 @@ h2 {
     background-color: #229954;
 }
 
-.confirmation-buttons .cancel-confirm {
+.confirmation-buttons .cancel-modal {
     background-color: #e74c3c;
     color: white;
 }
 
-.confirmation-buttons .cancel-confirm:hover {
+.confirmation-buttons .cancel-modal:hover {
     background-color: #c0392b;
 }
 .container div .confirmation-content {
