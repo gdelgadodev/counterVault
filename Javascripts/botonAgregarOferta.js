@@ -6,7 +6,7 @@ function encontrarBoton_show(){
     var padre = this.parentElement;
     var modal = null;
         
-    // Subir hasta encontrar el modal-container
+    // subo hasta encontrar el modal-container
     while (padre && !modal) {
         modal = padre.getElementsByClassName('modal-container')[0];
         padre = padre.parentElement;

@@ -496,32 +496,34 @@ button {
 .modal-container {
     display: none;
     position: fixed;
-    top: 0;
+    z-index: 100;
     left: 0;
-    width: 100vw;
+    top: 0;
+    width: 100%;
     height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
     justify-content: center;
     align-items: center;
-    z-index: 100; /*asi aparece arriba del todo como prioridad (igual se siguen viendo raras las listas de la izquierda)*/
     pointer-events: none; /* no interfiere cuando está hidden */
 } 
 
 .modal-container.show {
     opacity: 1;
     pointer-events: auto;
-    display: flex;
+    position: fixed;
+    display:flex;
     background-color: #1f1f1fa2; 
+    width: 100%;
 }
 
 .modal {
-    background-color: #2a2a2a;
-    padding: 30px;
+    background-color: #2a2a2a;  
     position: relative;
-    border-radius: 12px;
-    max-width: 500px;
-    width: 90%;
-     z-index: 101;
+    border-radius: 8px;         
+    padding: 30px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    overflow-y: auto;
 }
 
 
@@ -676,12 +678,14 @@ div .container{
 }
 .modal{
     background-color: #1f1f1f;
-    width: 129px;
+    position: relative;
+    width: 400px;
     max-width: 100%;
     padding: 10px 10px;
     display: block;
     border-radius: 5px;
     text-align: center;
+    overflow-y: auto;
 
 }
 

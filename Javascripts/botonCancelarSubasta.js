@@ -3,11 +3,11 @@ var botonesConfirmar = document.getElementsByClassName('confirm');
 var botonesCancelarModal = document.getElementsByClassName('cancel-modal');
 
 function muestraConfirmModal() {
-    // Buscar el confirmation-modal más cercano
+    // busco el confirmation-modal mas cercano
     var padre = this.parentElement;
     var confirmModal = null;
     
-    // Subir hasta encontrar el confirmation-modal
+    //subo hasta encontrar el confirmation-modal
     while (padre && !confirmModal) {
         confirmModal = padre.getElementsByClassName('confirmation-modal')[0];
         padre = padre.parentElement;
@@ -23,7 +23,7 @@ for (var i = 0; i < botonesCancelar.length; i++) {
 }
 
 function ocultaConfirmModal() {
-    // Busca hacia arriba hasta encontrar confirmation-modal
+    // busco para arriba hasta encontrar confirmation-modal
     var elemento = this;
     while (elemento && !elemento.classList.contains('confirmation-modal')) {
         elemento = elemento.parentElement;
@@ -40,9 +40,9 @@ for (var i = 0; i < botonesConfirmar.length; i++) {
     botonesConfirmar[i].addEventListener('click', ocultaConfirmModal);
 }
 
-//Click afuera del
+//Click en cancelar
 function ocultaConfirmModalSinLog() {
-    // Buscar hacia arriba hasta encontrar confirmation-modal
+    // busco para arriba hasta encontrar confirmation-modal
     var elemento = this;
     while (elemento && !elemento.classList.contains('confirmation-modal')) {
         elemento = elemento.parentElement;
