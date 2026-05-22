@@ -712,3 +712,158 @@ div .container{
 .boton_crearSubasta:hover {
     background-color: #934394;
 }
+
+/* Estilos para modal de oferta en subastas promovidas */
+.oferta-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.oferta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.oferta-nombre {
+    color: aliceblue;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+.oferta-item label {
+    color: #ccc;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.precio-mostrar {
+    background-color: #1f1f1f;
+    color: #6a306b;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #6a306b;
+}
+
+.oferta-input {
+    background-color: #1f1f1f;
+    color: aliceblue;
+    border: 2px solid #6a306b;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.oferta-input:focus {
+    border-color: #934394;
+    background-color: #2a2a2a;
+}
+
+.oferta-input::placeholder {
+    color: #666;
+}
+
+.botones-oferta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-ofertar {
+    background-color: #27ae60;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-ofertar:hover {
+    background-color: #229954;
+}
+
+.btn-cancelar-oferta {
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-cancelar-oferta:hover {
+    background-color: #c0392b;
+}
+
+.modal .close-oferta {
+    width: 100%;
+    background-color: #383838;
+    color: aliceblue;
+    padding: 12px 20px;
+    border: 2px solid #5e5e5e;
+    margin: 0;
+}
+
+/* Estilos para validación de formularios */
+.form-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+}
+
+.form-control input {
+    background-color: #1f1f1f;
+    color: aliceblue;
+    border: 2px solid #6a306b;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-control input:focus {
+    border-color: #934394;
+    background-color: #2a2a2a;
+}
+
+.form-control small {
+    color: #e74c3c;
+    font-size: 12px;
+    min-height: 14px;
+    display: block;
+}
+
+.form-control.error input {
+    border-color: #e74c3c;
+    background-color: #3d1f1f;
+}
+
+.form-control.error small {
+    color: #e74c3c;
+}
+
+.form-control.exito input {
+    border-color: #27ae60;
+    background-color: #1f3d2a;
+}
+
+.form-control.exito small {
+    color: #27ae60;
+}
