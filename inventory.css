@@ -856,7 +856,6 @@ div .container{
 
 .form-control.error input {
     border-color: #e74c3c;
-    background-color: #3d1f1f;
 }
 
 .form-control.error small {
@@ -865,7 +864,6 @@ div .container{
 
 .form-control.exito input {
     border-color: #27ae60;
-    background-color: #1f3d2a;
 }
 
 .form-control.exito small {

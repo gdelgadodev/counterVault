@@ -1,13 +1,11 @@
-/*Obtenemos las referencias de los elementos del formulario*/
 const username = document.getElementById('register_username');
 const email = document.getElementById('register_email');
 const password = document.getElementById('register_password');
 const password2 = document.getElementById('register_password_confirm');
 
-/*Expresión regular que valida que el usuario no tenga espacios ni caracteres especiales*/
+/*usuario sin espacios ni caracteres especiales*/
 const usernameRegex = /^[^\s]+$/;
 
-/*Función principal que valida todos los campos del formulario de registro*/
 function validateForm() {
     const usernameValor = username.value.trim();
     const emailValor = email.value.trim();
