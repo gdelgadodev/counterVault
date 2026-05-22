@@ -101,9 +101,16 @@ function setSuccessFor(formControl, small) {
     formControl.className = 'form-control exito';
 }
 
-// Agregar evento click a todos los botones ofertar
+//evento click en todos los botones ofertar
 for (var i = 0; i < botonesOfertar.length; i++) {
     botonesOfertar[i].addEventListener('click', realizarOferta);
+}
+
+
+//click fuera del modal - le doy al modal container 
+var modalContainers = document.getElementsByClassName('modal-container');
+for (var i = 0; i < modalContainers.length; i++) {
+    modalContainers[i].addEventListener('click', cerrarAlHacerClickAfuera);
 }
 
 // Función para cerrar modal
@@ -111,10 +118,4 @@ function cerrarAlHacerClickAfuera(e) {
     if (e.target === this) {
         this.classList.remove('show');
     }
-}
-
-// Agregar evento click fuera del modal
-var modalContainers = document.getElementsByClassName('modal-container');
-for (var i = 0; i < modalContainers.length; i++) {
-    modalContainers[i].addEventListener('click', cerrarAlHacerClickAfuera);
 }
