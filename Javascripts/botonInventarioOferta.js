@@ -106,7 +106,7 @@ for (var i = 0; i < botonesOfertar.length; i++) {
     botonesOfertar[i].addEventListener('click', realizarOferta);
 }
 
-// Función para cerrar modal al hacer clic fuera de él
+// Función para cerrar modal
 function cerrarAlHacerClickAfuera(e) {
     if (e.target === this) {
         this.classList.remove('show');

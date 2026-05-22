@@ -1,4 +1,3 @@
-/*Obtenemos las referencias de los elementos del formulario*/
 const payment_option = document.getElementById('payment_option');
 const numTarj = document.getElementById('cc_number');
 const cc_exp_date = document.getElementById('cc_exp_date');
@@ -87,19 +86,15 @@ function validateForm() {
     return isValid;
 }
 
-/*Función que muestra el estado de error en un campo*/
 function setErrorFor(input, message) {
     const formControl = input.parentElement;
     const small = formControl.querySelector('small');
-    /*Agrega mensaje de error*/
     small.innerText = message;
-    /*Agrega la clase error para mostrar los estilos de error*/
     formControl.className = 'form-control error';
 }
 
-/*Función que muestra el estado de éxito en un campo*/
+
 function setSuccessFor(input) {
     const formControl = input.parentElement;
-    /*Agrega la clase exito para mostrar los estilos de éxito*/
     formControl.className = 'form-control exito';
 }
