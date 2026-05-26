@@ -21,12 +21,11 @@ function abrirModal() {
     }
 }
 
-// Agregar evento click a todos los botones open
+//le doy a todos los botones la capacidad de "abrirse" - evento click
 for (var i = 0; i < botonesOpen.length; i++) {
     botonesOpen[i].addEventListener('click', abrirModal);
 }
 
-// Función para cerrar el modal
 function cerrarModal() {
     // busco para arriba hasta encontrar modal-container
     var elemento = this;
@@ -39,12 +38,12 @@ function cerrarModal() {
     }
 }
 
-// Agregar evento click a todos los botones close
+//le doy a todos los botones la capacidad de "abrirse" - evento click
 for (var i = 0; i < botonesCerrar.length; i++) {
     botonesCerrar[i].addEventListener('click', cerrarModal);
 }
 
-// Agregar evento click a los botones cancelar
+//le doy a todos los botones la capacidad de "abrirse" - evento click
 for (var i = 0; i < botonesCancelar.length; i++) {
     botonesCancelar[i].addEventListener('click', cerrarModal);
 }
@@ -107,7 +106,7 @@ for (var i = 0; i < botonesOfertar.length; i++) {
 }
 
 
-//click fuera del modal - le doy al modal container 
+//click fuera del modal - le doy al modal container la capacidad de lo q hago en la funcion de abajo (sacarle el show)
 var modalContainers = document.getElementsByClassName('modal-container');
 for (var i = 0; i < modalContainers.length; i++) {
     modalContainers[i].addEventListener('click', cerrarAlHacerClickAfuera);
