@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-06-2026 a las 15:07:26
+-- Tiempo de generación: 16-06-2026 a las 00:23:00
 -- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.1.25
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,15 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `countervault`
 --
+
+DESCRIBE armas;
+DESCRIBE datos_pago;
+DESCRIBE estado_arma;
+DESCRIBE oferta;
+DESCRIBE pais;
+DESCRIBE subasta;
+DESCRIBE transaccion_saldo;
+DESCRIBE usuario;
 
 -- --------------------------------------------------------
 
@@ -246,20 +255,25 @@ ALTER TABLE `usuario`
 -- Filtros para la tabla `armas`
 --
 ALTER TABLE `armas`
-  ADD CONSTRAINT `Id_a_arma_id_subasta` FOREIGN KEY (`id`) REFERENCES `subasta` (`arma_id`),
   ADD CONSTRAINT `fk_estado_id_a_estado_arma` FOREIGN KEY (`estado_id`) REFERENCES `estado_arma` (`id`);
 
 --
--- Filtros para la tabla `pais`
+-- Filtros para la tabla `datos_pago`
 --
-ALTER TABLE `pais`
-  ADD CONSTRAINT `pais_id a pago_pais_id` FOREIGN KEY (`id`) REFERENCES `datos_pago` (`id_pais`);
+ALTER TABLE `datos_pago`
+  ADD CONSTRAINT `fk_datos_pago_pais` FOREIGN KEY (`id_pais`) REFERENCES `pais` (`id`);
+
+--
+-- Filtros para la tabla `oferta`
+--
+ALTER TABLE `oferta`
+  ADD CONSTRAINT `fk_oferta_subasta` FOREIGN KEY (`subasta_id`) REFERENCES `subasta` (`id`);
 
 --
 -- Filtros para la tabla `subasta`
 --
 ALTER TABLE `subasta`
-  ADD CONSTRAINT `id_subasta_a_oferta_subasta_id` FOREIGN KEY (`id`) REFERENCES `oferta` (`subasta_id`);
+  ADD CONSTRAINT `fk_subasta_arma_id` FOREIGN KEY (`arma_id`) REFERENCES `armas` (`id`);
 
 --
 -- Filtros para la tabla `usuario`
@@ -273,3 +287,50 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+
+INSERT INTO estado_arma (id, estado, float_wear)
+VALUES 
+(1, 'Factory New', 0.07),
+(2, 'Minimal Wear', 0.15),
+(3, 'Field-Tested', 0.38),
+(4, 'Well-Worn', 0.45),
+(5, 'Battle-Scarred', 1.0);
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(1, 1, 1, 'AWP-Asiimov', 'Rifles', 'Covert', 'images/Skins CS2/Rifles/AWP/awpasiimov.png');
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(2,2,2,'AK-47-Fire Serpent','Rifles','Covert','images/Skins CS2/Rifles/AK-47/ak47fireSerpent.png');
+
+UPDATE armas
+SET rutaImagen='images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png'
+WHERE id=2;
+
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(3,3,3,'M4A4-Howl','Rifles','Covert','images/Skins CS2/Rifles/M4A4/M4A4 howl.png');
+
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(4,4,4,'Butterfly Knife - Marble Fade','Knives','Covert','images/Skins CS2/Knives/BUTTERFLY/BUTTERFLY marble fade.png');
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(5,5,5,'USP-S - Kill Confirmed','Pistols','Covert','images/Skins CS2/Pistols/USP-S/USP kill confirmed.png');
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(6,6,4,'Bayoneta M9 - Gamma Doppler','Knives','Covert','images/Skins CS2/Knives/M9 BAYONET/M9 gamma doppler.png');
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(7,7,1,'M4A1-S - Knight','Rifles','Classified','images/Skins CS2/Rifles/M4A1-S/M4A1-S knight.png');
+
+INSERT INTO armas (id, id_arma, estado_id, nombre, tipoArma, rareza, rutaImagen)
+VALUES
+(8,8,1,'MAC-10 Stalker','Rifles','Covert','images/Skins CS2/Submachine Guns/MAC-10/MAC 10 stalker.png');
