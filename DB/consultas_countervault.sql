@@ -1,4 +1,4 @@
--- Active: 1781807740321@@127.0.0.1@3306@countervault
+-- Active: 1781820074650@@127.0.0.1@3306@countervault
 
 INSERT INTO estado_arma (id, estado, float_wear)
 VALUES 
