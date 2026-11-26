@@ -18,35 +18,62 @@
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}<div class="messages">{% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
         {% endwith %}
-        <section class="skin-grid">
-            {% for auction in auctions %}
-            <article class="skin-card {{ 'cancelled' if auction.status == 'Cancelada' else '' }}">
-                <img src="{{ image_url(auction.image_path) }}" alt="{{ auction.name }}">
-                <div class="skin-details">
-                    <h2>{{ auction.name }}</h2>
-                    <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>
-                    <p>Float: {{ '%.5f'|format(auction.float_value) }}</p>
-                    <strong>${{ '%.2f'|format(auction.price) }}</strong>
-                    <p class="status {{ 'active' if auction.status == 'Activa' else 'cancelled' if auction.status == 'Cancelada' else '' }}">
-                        {{ 'Cancelada' if auction.status == 'Cancelada' else auction.status }}
-                    </p>
-                    <small>Cierre: {{ auction.ends_at[:16].replace('T', ' ') }}</small>
-                    {% if auction.status == 'Activa' %}
-                    <div class="card-actions">
-                        <a class="secondary-button" href="{{ url_for('editar_subasta', auction_id=auction.auction_id) }}">Editar</a>
-                        <form method="post" action="{{ url_for('cancelar_subasta', auction_id=auction.auction_id) }}" onsubmit="return confirm('¿Cancelar esta subasta?')">
-                            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-                            <button class="danger-button" type="submit">Cancelar</button>
-                        </form>
-                    </div>
-                    {% endif %}
+        <section class="inventory-showrooms">
+            <div class="showroom-section subastas-promovidas">
+                <h2>Subastas Promovidas</h2>
+                <div class="skin-grid">
+                    {% for promoted in promoted_auctions %}
+                    <article class="skin-card">
+                        <img src="{{ image_url(promoted.image_path) }}" alt="{{ promoted.name }}">
+                        <div class="skin-details">
+                            <h3>{{ promoted.name }}</h3>
+                            <p>{{ promoted.weapon_type }} · {{ promoted.weapon }} · {{ promoted.rarity }}</p>
+                            <p>Float: {{ '%.5f'|format(promoted.float_value) }}</p>
+                            <p>Vendedor: {{ promoted.seller_name or 'Counter Vault demo' }}</p>
+                            <strong>${{ '%.2f'|format(promoted.price) }}</strong>
+                            <small>Cierra: {{ promoted.ends_at[:16].replace('T', ' ') }}</small>
+                            <a class="secondary-button" href="{{ url_for('dashboard', weapon_type=promoted.weapon_type, weapon=promoted.weapon) }}">Ver en subastas</a>
+                        </div>
+                    </article>
+                    {% else %}
+                    <p class="empty-state">No hay subastas promovidas activas en este momento.</p>
+                    {% endfor %}
                 </div>
-            </article>
-            {% else %}
-            <div class="empty-state"><p>Todavía no creaste subastas.</p><a class="action-button" href="{{ url_for('crear_subasta') }}">Crear la primera</a></div>
-            {% endfor %}
+                <p class="demo-note">Las ofertas todavía no se procesan en esta demo.</p>
+            </div>
+            <div class="showroom-section mis-subastas">
+                <h2>Mis Subastas</h2>
+                <div class="skin-grid">
+                    {% for auction in auctions %}
+                    <article class="skin-card {{ 'cancelled' if auction.status == 'Cancelada' else '' }}">
+                        <img src="{{ image_url(auction.image_path) }}" alt="{{ auction.name }}">
+                        <div class="skin-details">
+                            <h3>{{ auction.name }}</h3>
+                            <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>
+                            <p>Float: {{ '%.5f'|format(auction.float_value) }}</p>
+                            <strong>${{ '%.2f'|format(auction.price) }}</strong>
+                            <p class="status {{ 'active' if auction.status == 'Activa' else 'cancelled' if auction.status == 'Cancelada' else '' }}">
+                                {{ 'Cancelada' if auction.status == 'Cancelada' else auction.status }}
+                            </p>
+                            <small>Cierre: {{ auction.ends_at[:16].replace('T', ' ') }}</small>
+                            {% if auction.status == 'Activa' %}
+                            <div class="card-actions">
+                                <a class="secondary-button" href="{{ url_for('editar_subasta', auction_id=auction.auction_id) }}">Editar</a>
+                                <form method="post" action="{{ url_for('cancelar_subasta', auction_id=auction.auction_id) }}" onsubmit="return confirm('¿Cancelar esta subasta?')">
+                                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                                    <button class="danger-button" type="submit">Cancelar</button>
+                                </form>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% else %}
+                    <div class="empty-state"><p>Todavía no creaste subastas.</p><a class="action-button" href="{{ url_for('crear_subasta') }}">Crear la primera</a></div>
+                    {% endfor %}
+                </div>
+            </div>
         </section>
-        <p class="demo-note">Las skins son datos ingresados por usuarios de la demo; no se verifica la propiedad de artículos de Steam.</p>
+        <p class="demo-note">Las skins son datos de demostración; no se verifica la propiedad de artículos de Steam.</p>
     </main>
 </body>
 </html>

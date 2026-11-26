@@ -118,6 +118,31 @@
     margin: 18px 0;
 }
 
+.inventory-showrooms {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+}
+
+.showroom-section {
+    min-width: 0;
+}
+
+.showroom-section h2 {
+    margin: 0 0 18px;
+    color: #b879bd;
+    text-align: center;
+}
+
+.subastas-promovidas {
+    padding-right: 20px;
+    border-right: 2px solid #6a306b;
+}
+
+.mis-subastas {
+    padding-left: 4px;
+}
+
 .skin-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -156,6 +181,11 @@
 }
 
 .skin-details h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.skin-details h3 {
     margin: 0;
     font-size: 19px;
 }
@@ -222,5 +252,16 @@
     .page-title {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .inventory-showrooms {
+        grid-template-columns: 1fr;
+    }
+
+    .subastas-promovidas {
+        padding-right: 0;
+        border-right: 0;
+        border-bottom: 2px solid #6a306b;
+        padding-bottom: 20px;
     }
 }

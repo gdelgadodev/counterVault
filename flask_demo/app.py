@@ -397,7 +397,8 @@ def create_app(test_config=None):
     @app.get("/inventory.html")
     @login_required
     def inventory():
-        auctions = get_db().execute(
+        database = get_db()
+        auctions = database.execute(
             """
             SELECT a.id AS auction_id, a.price, a.ends_at, a.status,
                    s.name, s.weapon_type, s.weapon, s.rarity, s.image_path, s.float_value
@@ -408,7 +409,26 @@ def create_app(test_config=None):
             """,
             (session["user_id"],),
         ).fetchall()
-        return render_template("inventory_flask.html", auctions=auctions)
+        promoted_auctions = database.execute(
+            """
+            SELECT a.id AS auction_id, a.price, a.ends_at,
+                   s.name, s.weapon_type, s.weapon, s.rarity, s.image_path, s.float_value,
+                   u.username AS seller_name
+            FROM auctions a
+            JOIN skins s ON s.id = a.skin_id
+            LEFT JOIN users u ON u.id = a.seller_id
+            WHERE a.status = 'Activa'
+              AND a.ends_at > ?
+              AND (a.seller_id IS NULL OR a.seller_id != ?)
+            ORDER BY a.created_at DESC, a.id DESC
+            """,
+            (datetime.now().isoformat(timespec="seconds"), session["user_id"]),
+        ).fetchall()
+        return render_template(
+            "inventory_flask.html",
+            auctions=auctions,
+            promoted_auctions=promoted_auctions,
+        )
 
     def parse_auction_form(current_image_path=None):
         name = request.form.get("skin_name", "").strip()

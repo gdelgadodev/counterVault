@@ -203,6 +203,28 @@ class CounterVaultFlaskTests(unittest.TestCase):
         public_auctions = self.client.get("/dashboard.html")
         self.assertNotIn(b"Dragon Lore Updated", public_auctions.data)
 
+    def test_inventory_keeps_promoted_and_my_auctions_separate(self):
+        self.register()
+        self.client.post(
+            "/crear_subasta.html",
+            data=self.auction_form(self.csrf_token()),
+        )
+
+        inventory = self.client.get("/inventory.html").get_data(as_text=True)
+        promoted_section, my_section = inventory.split("<h2>Mis Subastas</h2>", maxsplit=1)
+        self.assertIn("Subastas Promovidas", promoted_section)
+        self.assertIn("AWP Asiimov", promoted_section)
+        self.assertNotIn("Dragon Lore", promoted_section)
+        self.assertIn("Dragon Lore", my_section)
+        self.assertIn("Ver en subastas", promoted_section)
+
+        self.client.get("/logout")
+        self.register(username="other_user", email="other@example.com")
+        other_inventory = self.client.get("/inventory.html").get_data(as_text=True)
+        other_promoted, other_mine = other_inventory.split("<h2>Mis Subastas</h2>", maxsplit=1)
+        self.assertIn("Dragon Lore", other_promoted)
+        self.assertNotIn("Dragon Lore", other_mine)
+
     def test_cannot_edit_or_cancel_another_users_auction(self):
         self.register()
         self.client.post(
