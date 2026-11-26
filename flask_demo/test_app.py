@@ -196,7 +196,12 @@ class CounterVaultFlaskTests(unittest.TestCase):
             data={"_csrf_token": cancel_token},
         )
         self.assertEqual(cancelled.status_code, 302)
-        self.assertIn(b"Cancelada", self.client.get("/inventory.html").data)
+        inventory_after_cancel = self.client.get("/inventory.html")
+        self.assertIn(b'class="skin-card cancelled"', inventory_after_cancel.data)
+        self.assertIn(b'class="status cancelled"', inventory_after_cancel.data)
+        self.assertIn("Cancelada".encode(), inventory_after_cancel.data)
+        public_auctions = self.client.get("/dashboard.html")
+        self.assertNotIn(b"Dragon Lore Updated", public_auctions.data)
 
     def test_cannot_edit_or_cancel_another_users_auction(self):
         self.register()

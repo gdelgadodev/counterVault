@@ -20,14 +20,16 @@
         {% endwith %}
         <section class="skin-grid">
             {% for auction in auctions %}
-            <article class="skin-card">
+            <article class="skin-card {{ 'cancelled' if auction.status == 'Cancelada' else '' }}">
                 <img src="{{ image_url(auction.image_path) }}" alt="{{ auction.name }}">
                 <div class="skin-details">
                     <h2>{{ auction.name }}</h2>
                     <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>
                     <p>Float: {{ '%.5f'|format(auction.float_value) }}</p>
                     <strong>${{ '%.2f'|format(auction.price) }}</strong>
-                    <p class="status {{ 'active' if auction.status == 'Activa' else '' }}">{{ auction.status }}</p>
+                    <p class="status {{ 'active' if auction.status == 'Activa' else 'cancelled' if auction.status == 'Cancelada' else '' }}">
+                        {{ 'Cancelada' if auction.status == 'Cancelada' else auction.status }}
+                    </p>
                     <small>Cierre: {{ auction.ends_at[:16].replace('T', ' ') }}</small>
                     {% if auction.status == 'Activa' %}
                     <div class="card-actions">

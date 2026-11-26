@@ -131,6 +131,16 @@
     background: #292929;
 }
 
+.skin-card.cancelled {
+    opacity: 0.58;
+    filter: grayscale(0.75);
+}
+
+.skin-card.cancelled .status.cancelled {
+    color: #ff8b8b;
+    font-weight: 700;
+}
+
 .skin-card > img {
     display: block;
     width: 100%;
