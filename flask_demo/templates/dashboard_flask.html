@@ -41,7 +41,7 @@
         <section class="skin-grid">
             {% for auction in auctions %}
             <article class="skin-card">
-                <img src="{{ url_for('static', filename=auction.image_path) }}" alt="{{ auction.name }}">
+                <img src="{{ image_url(auction.image_path) }}" alt="{{ auction.name }}">
                 <div class="skin-details">
                     <h2>{{ auction.name }}</h2>
                     <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>

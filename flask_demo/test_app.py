@@ -3,6 +3,9 @@ import re
 import sqlite3
 import tempfile
 import unittest
+from io import BytesIO
+
+from PIL import Image
 
 from app import create_app
 
@@ -11,11 +14,15 @@ class CounterVaultFlaskTests(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         database = os.path.join(self.temp_dir.name, "test.sqlite3")
+        uploads = os.path.join(self.temp_dir.name, "uploads")
         self.app = create_app(
             {
                 "TESTING": True,
                 "SECRET_KEY": "test-key",
                 "DATABASE": database,
+                "UPLOAD_FOLDER": uploads,
+                "MAX_CONTENT_LENGTH": 6 * 1024 * 1024,
+                "MAX_IMAGE_SIZE": 5 * 1024 * 1024,
             }
         )
         self.client = self.app.test_client()
@@ -40,6 +47,24 @@ class CounterVaultFlaskTests(unittest.TestCase):
                 "password_confirm": "secure-pass-123",
             },
         )
+
+    def auction_form(self, csrf_token, **overrides):
+        image = BytesIO()
+        Image.new("RGB", (1, 1), color="purple").save(image, format="PNG")
+        image.seek(0)
+        data = {
+            "_csrf_token": csrf_token,
+            "skin_name": "Dragon Lore",
+            "weapon_type": "Rifles",
+            "weapon": "AWP",
+            "rarity": "Covert",
+            "float_value": "0.07321",
+            "price": "120.50",
+            "duration_hours": "24",
+            "photo": (image, "dragon-lore.png"),
+        }
+        data.update(overrides)
+        return data
 
     def tearDown(self):
         self.temp_dir.cleanup()
@@ -127,12 +152,7 @@ class CounterVaultFlaskTests(unittest.TestCase):
         create_token = self.csrf_token()
         response = self.client.post(
             "/crear_subasta.html",
-            data={
-                "_csrf_token": create_token,
-                "skin_id": "1",
-                "price": "120.50",
-                "duration_hours": "24",
-            },
+            data=self.auction_form(create_token),
         )
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.headers["Location"], "/inventory.html")
@@ -146,7 +166,7 @@ class CounterVaultFlaskTests(unittest.TestCase):
             database.close()
 
         inventory = self.client.get("/inventory.html")
-        self.assertIn(b"AWP Asiimov", inventory.data)
+        self.assertIn(b"Dragon Lore", inventory.data)
         edit_page = self.client.get(f"/subastas/{auction_id}/editar")
         self.assertEqual(edit_page.status_code, 200)
         edit_token = re.search(
@@ -155,15 +175,20 @@ class CounterVaultFlaskTests(unittest.TestCase):
         ).group(1).decode()
         updated = self.client.post(
             f"/subastas/{auction_id}/editar",
-            data={
-                "_csrf_token": edit_token,
-                "skin_id": "2",
-                "price": "150",
-                "duration_hours": "72",
-            },
+            data=self.auction_form(
+                edit_token,
+                skin_name="Dragon Lore Updated",
+                weapon_type="Other",
+                weapon="Custom weapon",
+                rarity="Special",
+                float_value="0.5",
+                price="150",
+                duration_hours="72",
+                photo=(BytesIO(b""), ""),
+            ),
         )
         self.assertEqual(updated.status_code, 302)
-        self.assertIn(b"AK-47 Fire Serpent", self.client.get("/inventory.html").data)
+        self.assertIn(b"Dragon Lore Updated", self.client.get("/inventory.html").data)
 
         cancel_token = self.csrf_token()
         cancelled = self.client.post(
@@ -177,12 +202,7 @@ class CounterVaultFlaskTests(unittest.TestCase):
         self.register()
         self.client.post(
             "/crear_subasta.html",
-            data={
-                "_csrf_token": self.csrf_token(),
-                "skin_id": "1",
-                "price": "20",
-                "duration_hours": "24",
-            },
+            data=self.auction_form(self.csrf_token()),
         )
         with self.app.app_context():
             database = sqlite3.connect(self.app.config["DATABASE"])
@@ -208,6 +228,98 @@ class CounterVaultFlaskTests(unittest.TestCase):
             data={"_csrf_token": self.csrf_token()},
         )
         self.assertEqual(cancelled.status_code, 404)
+
+    def test_create_custom_auction_saves_metadata_and_uploaded_image(self):
+        self.register()
+        response = self.client.post(
+            "/crear_subasta.html",
+            data=self.auction_form(self.csrf_token()),
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 302)
+        with self.app.app_context():
+            database = sqlite3.connect(self.app.config["DATABASE"])
+            skin = database.execute(
+                """
+                SELECT s.name, s.weapon_type, s.weapon, s.rarity, s.float_value, s.image_path
+                FROM skins s JOIN auctions a ON a.skin_id = s.id
+                WHERE a.seller_id = ?
+                """,
+                (1,),
+            ).fetchone()
+            database.close()
+        self.assertEqual(skin[:5], ("Dragon Lore", "Rifles", "AWP", "Covert", 0.07321))
+        self.assertTrue(skin[5].startswith("uploads/"))
+
+        image = self.client.get(f"/{skin[5]}")
+        self.assertEqual(image.status_code, 200)
+        self.assertEqual(image.data[:8], b"\x89PNG\r\n\x1a\n")
+        image.close()
+        listing = self.client.get("/dashboard.html?weapon=AWP")
+        self.assertIn(b"Dragon Lore", listing.data)
+        self.assertIn(b"0.07321", listing.data)
+
+    def test_rejects_non_image_upload_without_creating_auction(self):
+        self.register()
+        response = self.client.post(
+            "/crear_subasta.html",
+            data=self.auction_form(
+                self.csrf_token(),
+                photo=(BytesIO(b"not an image"), "not-image.png"),
+            ),
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no parece ser una imagen válida", response.get_data(as_text=True))
+        with self.app.app_context():
+            database = sqlite3.connect(self.app.config["DATABASE"])
+            custom_auctions = database.execute(
+                "SELECT COUNT(*) FROM auctions WHERE seller_id = ?", (1,)
+            ).fetchone()[0]
+            database.close()
+        self.assertEqual(custom_auctions, 0)
+
+    def test_create_auction_rejects_float_outside_valid_range(self):
+        self.register()
+        response = self.client.post(
+            "/crear_subasta.html",
+            data=self.auction_form(
+                self.csrf_token(),
+                float_value="1.1",
+                photo=(BytesIO(b""), ""),
+            ),
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("float debe estar entre 0 y 1", response.get_data(as_text=True))
+        with self.app.app_context():
+            database = sqlite3.connect(self.app.config["DATABASE"])
+            count = database.execute(
+                "SELECT COUNT(*) FROM auctions WHERE seller_id = ?", (1,)
+            ).fetchone()[0]
+            database.close()
+        self.assertEqual(count, 0)
+
+    def test_create_auction_rejects_image_over_configured_limit(self):
+        self.register()
+        self.app.config["MAX_IMAGE_SIZE"] = 8
+        response = self.client.post(
+            "/crear_subasta.html",
+            data=self.auction_form(
+                self.csrf_token(),
+                photo=(BytesIO(b"x" * 9), "large.png"),
+            ),
+            content_type="multipart/form-data",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("no puede superar los 5 MB", response.get_data(as_text=True))
+        with self.app.app_context():
+            database = sqlite3.connect(self.app.config["DATABASE"])
+            count = database.execute(
+                "SELECT COUNT(*) FROM auctions WHERE seller_id = ?", (1,)
+            ).fetchone()[0]
+            database.close()
+        self.assertEqual(count, 0)
 
 
 if __name__ == "__main__":

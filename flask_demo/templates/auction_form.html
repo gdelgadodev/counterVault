@@ -18,19 +18,31 @@
         {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}<div class="messages">{% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
         {% endwith %}
-        <form class="auction-form" method="post">
+        <form class="auction-form" method="post" enctype="multipart/form-data">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-            <label>Skin
-                <select name="skin_id" required>
-                    {% for skin in skins %}
-                    <option value="{{ skin.id }}" {% if auction and auction.skin_id == skin.id %}selected{% endif %}>
-                        {{ skin.name }} — {{ skin.weapon_type }} / {{ skin.weapon }} — Float {{ '%.5f'|format(skin.float_value) }}
-                    </option>
-                    {% endfor %}
-                </select>
+            <label>Nombre de la skin
+                <input type="text" name="skin_name" maxlength="120" placeholder="Ej.: AWP Asiimov" value="{{ form.get('skin_name', auction.skin_name if auction else '') }}" required>
+            </label>
+            <label>Tipo de arma
+                <input type="text" name="weapon_type" list="weapon-type-options" maxlength="60" placeholder="Ej.: Rifles, Knives, Gloves..." value="{{ form.get('weapon_type', auction.weapon_type if auction else '') }}" required>
+                <datalist id="weapon-type-options">{% for value in weapon_types %}<option value="{{ value }}">{% endfor %}</datalist>
+            </label>
+            <label>Arma
+                <input type="text" name="weapon" maxlength="80" placeholder="Ej.: AK-47, AWP, Karambit..." value="{{ form.get('weapon', auction.weapon if auction else '') }}" required>
+            </label>
+            <label>Rareza
+                <input type="text" name="rarity" list="rarity-options" maxlength="60" placeholder="Ej.: Covert" value="{{ form.get('rarity', auction.rarity if auction else '') }}" required>
+                <datalist id="rarity-options">{% for value in rarities %}<option value="{{ value }}">{% endfor %}</datalist>
+            </label>
+            <label>Float (de 0 a 1)
+                <input type="number" name="float_value" min="0" max="1" step="0.00001" placeholder="Ej.: 0.07321" value="{{ form.get('float_value', auction.float_value if auction else '') }}" required>
+            </label>
+            <label>Foto de la skin {% if auction %}(opcional para conservar la actual){% endif %}
+                <input type="file" name="photo" accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp" {% if not auction %}required{% endif %}>
+                <small>PNG, JPG, GIF o WEBP. Máximo 5 MB.</small>
             </label>
             <label>Precio inicial (USD)
-                <input type="number" name="price" min="0.01" max="1000000000" step="0.01" placeholder="Ej.: 150.50" value="{{ '%.2f'|format(auction.price) if auction else '' }}" required>
+                <input type="number" name="price" min="0.01" max="1000000000" step="0.01" placeholder="Ej.: 150.50" value="{{ form.get('price', auction.price if auction else '') }}" required>
             </label>
             <label>Duración
                 <select name="duration_hours" required>
@@ -39,7 +51,10 @@
                     {% endfor %}
                 </select>
             </label>
-            <p class="demo-note">Skin y precio son datos de demostración; esto no publica artículos ni acepta ofertas reales.</p>
+            {% if auction %}
+            <img class="auction-photo-preview" src="{{ image_url(auction.image_path) }}" alt="Imagen actual de {{ auction.skin_name }}">
+            {% endif %}
+            <p class="demo-note">Los datos e imágenes son de demostración; esto no publica artículos ni acepta ofertas reales.</p>
             <div class="filter-actions">
                 <button class="action-button" type="submit">{{ 'Guardar cambios' if auction else 'Publicar subasta' }}</button>
                 <a class="secondary-button" href="{{ url_for('inventory') }}">Volver</a>

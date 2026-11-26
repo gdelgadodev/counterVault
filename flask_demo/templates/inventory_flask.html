@@ -21,7 +21,7 @@
         <section class="skin-grid">
             {% for auction in auctions %}
             <article class="skin-card">
-                <img src="{{ url_for('static', filename=auction.image_path) }}" alt="{{ auction.name }}">
+                <img src="{{ image_url(auction.image_path) }}" alt="{{ auction.name }}">
                 <div class="skin-details">
                     <h2>{{ auction.name }}</h2>
                     <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>
@@ -44,7 +44,7 @@
             <div class="empty-state"><p>Todavía no creaste subastas.</p><a class="action-button" href="{{ url_for('crear_subasta') }}">Crear la primera</a></div>
             {% endfor %}
         </section>
-        <p class="demo-note">En esta demo elegís una skin del catálogo de muestra; no se verifica la propiedad de artículos de Steam.</p>
+        <p class="demo-note">Las skins son datos ingresados por usuarios de la demo; no se verifica la propiedad de artículos de Steam.</p>
     </main>
 </body>
 </html>

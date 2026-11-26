@@ -2,12 +2,16 @@ import os
 import re
 import secrets
 import sqlite3
+import uuid
+import warnings
 from datetime import datetime, timedelta
 from functools import wraps
 from math import isfinite
+from io import BytesIO
 from pathlib import Path
 
-from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, g, redirect, render_template, request, send_from_directory, session, url_for
+from PIL import Image, UnidentifiedImageError
 from werkzeug.security import check_password_hash, generate_password_hash
 
 
@@ -24,6 +28,28 @@ WEAR_LEVELS = {
     "Well-Worn": (0.38, 0.45),
     "Battle-Scarred": (0.45, 1.0),
 }
+WEAPON_TYPES = (
+    "Rifles",
+    "Knives",
+    "Gloves",
+    "Submachine Guns",
+    "Pistols",
+    "Agents",
+    "Shotguns",
+    "Machine Guns",
+    "Other",
+)
+RARITIES = (
+    "Consumer-Grade",
+    "Industrial-Grade",
+    "Mil-Spec",
+    "Restricted",
+    "Classified",
+    "Covert",
+    "Contraband",
+    "Other",
+)
+IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 SKINS = (
     ("AWP Asiimov", "Rifles", "AWP", "Covert", "images/Skins CS2/Rifles/AWP/awpasiimov.png", 0.22),
     ("AK-47 Fire Serpent", "Rifles", "AK-47", "Covert", "images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png", 0.31),
@@ -47,6 +73,9 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("FLASK_SECRET_KEY", "solo-para-demo-local-cambiar"),
         DATABASE=str(ROOT / "countervault_demo.sqlite3"),
+        UPLOAD_FOLDER=str(ROOT / "uploads"),
+        MAX_CONTENT_LENGTH=6 * 1024 * 1024,
+        MAX_IMAGE_SIZE=5 * 1024 * 1024,
     )
     if test_config:
         app.config.update(test_config)
@@ -134,7 +163,15 @@ def create_app(test_config=None):
 
     @app.context_processor
     def csrf_context():
-        return {"csrf_token": lambda: session.setdefault("_csrf_token", secrets.token_hex(32))}
+        def image_url(image_path):
+            if image_path.startswith("uploads/"):
+                return url_for("uploaded_image", filename=image_path.removeprefix("uploads/"))
+            return url_for("static", filename=image_path)
+
+        return {
+            "csrf_token": lambda: session.setdefault("_csrf_token", secrets.token_hex(32)),
+            "image_url": image_url,
+        }
 
     @app.before_request
     def validate_csrf_token():
@@ -217,6 +254,18 @@ def create_app(test_config=None):
         session.clear()
         flash("Sesión cerrada.", "success")
         return redirect(url_for("login"))
+
+    @app.get("/uploads/<filename>")
+    @login_required
+    def uploaded_image(filename):
+        image_path = f"uploads/{filename}"
+        exists = get_db().execute(
+            "SELECT 1 FROM skins WHERE image_path = ?",
+            (image_path,),
+        ).fetchone()
+        if exists is None:
+            abort(404)
+        return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
 
     def get_filters():
         filters = {
@@ -361,52 +410,184 @@ def create_app(test_config=None):
         ).fetchall()
         return render_template("inventory_flask.html", auctions=auctions)
 
-    def parse_auction_form():
-        skin_id = request.form.get("skin_id", "").strip()
+    def parse_auction_form(current_image_path=None):
+        name = request.form.get("skin_name", "").strip()
+        weapon_type = request.form.get("weapon_type", "").strip()
+        weapon = request.form.get("weapon", "").strip()
+        rarity = request.form.get("rarity", "").strip()
         try:
-            skin_id = int(skin_id)
             price = float(request.form.get("price", ""))
+            float_value = float(request.form.get("float_value", ""))
             duration_hours = int(request.form.get("duration_hours", ""))
         except ValueError:
-            raise ValueError("Elegí una skin, un precio válido y una duración.") from None
+            raise ValueError("Ingresá un float, precio y duración válidos.") from None
+        if not name or len(name) > 120:
+            raise ValueError("El nombre de la skin es obligatorio y no puede superar 120 caracteres.")
+        if not weapon_type or len(weapon_type) > 60:
+            raise ValueError("El tipo de arma es obligatorio y no puede superar 60 caracteres.")
+        if not weapon or len(weapon) > 80:
+            raise ValueError("El nombre del arma es obligatorio y no puede superar 80 caracteres.")
+        if not rarity or len(rarity) > 60:
+            raise ValueError("La rareza es obligatoria y no puede superar 60 caracteres.")
+        if not isfinite(float_value) or not 0 <= float_value <= 1:
+            raise ValueError("El float debe estar entre 0 y 1.")
         if not isfinite(price) or not 0 < price <= 1_000_000_000:
             raise ValueError("El precio debe ser mayor que 0 y no superar 1.000.000.000.")
         if duration_hours not in (1, 6, 12, 24, 72, 168):
             raise ValueError("La duración seleccionada no es válida.")
-        skin = get_db().execute("SELECT id FROM skins WHERE id = ?", (skin_id,)).fetchone()
-        if skin is None:
-            raise ValueError("La skin seleccionada no existe en el catálogo de demo.")
-        return skin_id, price, duration_hours
+        photo = request.files.get("photo")
+        if photo is None or not photo.filename:
+            if current_image_path is None:
+                raise ValueError("Elegí una imagen para la skin.")
+            image_path = current_image_path
+            saved_path = None
+        else:
+            extension = Path(photo.filename).suffix.lower().lstrip(".")
+            if extension not in IMAGE_EXTENSIONS:
+                raise ValueError("La imagen debe ser PNG, JPG, GIF o WEBP.")
+            content = photo.stream.read(app.config["MAX_IMAGE_SIZE"] + 1)
+            if len(content) > app.config["MAX_IMAGE_SIZE"]:
+                raise ValueError("La imagen no puede superar los 5 MB.")
+            if not valid_image_content(extension, content):
+                raise ValueError("El archivo no parece ser una imagen válida del tipo elegido.")
+            filename = f"{uuid.uuid4().hex}.{extension}"
+            upload_folder = Path(app.config["UPLOAD_FOLDER"])
+            upload_folder.mkdir(parents=True, exist_ok=True)
+            saved_path = upload_folder / filename
+            saved_path.write_bytes(content)
+            image_path = f"uploads/{filename}"
+        return {
+            "name": name,
+            "weapon_type": weapon_type,
+            "weapon": weapon,
+            "rarity": rarity,
+            "float_value": float_value,
+            "image_path": image_path,
+            "saved_path": saved_path,
+            "price": price,
+            "duration_hours": duration_hours,
+        }
+
+    def valid_image_content(extension, content):
+        expected_format = {
+            "png": "PNG",
+            "jpg": "JPEG",
+            "jpeg": "JPEG",
+            "gif": "GIF",
+            "webp": "WEBP",
+        }[extension]
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", Image.DecompressionBombWarning)
+                with Image.open(BytesIO(content)) as image:
+                    if image.format != expected_format or image.width * image.height > 20_000_000:
+                        return False
+                    image.verify()
+        except (
+            Image.DecompressionBombError,
+            Image.DecompressionBombWarning,
+            OSError,
+            UnidentifiedImageError,
+            ValueError,
+        ):
+            return False
+        return True
+
+    def store_skin_and_auction(database, values, auction_id=None):
+        now = datetime.now()
+        try:
+            with database:
+                cursor = database.execute(
+                    """
+                    INSERT INTO skins (name, weapon_type, weapon, rarity, image_path, float_value)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        values["name"],
+                        values["weapon_type"],
+                        values["weapon"],
+                        values["rarity"],
+                        values["image_path"],
+                        values["float_value"],
+                    ),
+                )
+                skin_id = cursor.lastrowid
+                ends_at = (
+                    now + timedelta(hours=values["duration_hours"])
+                ).isoformat(timespec="seconds")
+                if auction_id is None:
+                    database.execute(
+                        """
+                        INSERT INTO auctions (skin_id, seller_id, price, ends_at, status, created_at)
+                        VALUES (?, ?, ?, ?, 'Activa', ?)
+                        """,
+                        (skin_id, session["user_id"], values["price"], ends_at, now.isoformat(timespec="seconds")),
+                    )
+                else:
+                    database.execute(
+                        """
+                        UPDATE auctions SET skin_id = ?, price = ?, ends_at = ?
+                        WHERE id = ? AND seller_id = ? AND status = 'Activa'
+                        """,
+                        (skin_id, values["price"], ends_at, auction_id, session["user_id"]),
+                    )
+        except Exception:
+            if values["saved_path"] is not None:
+                values["saved_path"].unlink(missing_ok=True)
+            raise
+
+        if auction_id is not None:
+            old_skin_id = values.get("old_skin_id")
+            old_skin = database.execute(
+                "SELECT image_path FROM skins WHERE id = ?",
+                (old_skin_id,),
+            ).fetchone()
+            references = database.execute(
+                "SELECT 1 FROM auctions WHERE skin_id = ?",
+                (old_skin_id,),
+            ).fetchone()
+            if old_skin is not None and references is None:
+                database.execute("DELETE FROM skins WHERE id = ?", (old_skin_id,))
+                database.commit()
+            old_path = values.get("old_image_path")
+            if old_path and old_path.startswith("uploads/"):
+                still_used = database.execute(
+                    "SELECT 1 FROM skins WHERE image_path = ?",
+                    (old_path,),
+                ).fetchone()
+                if still_used is None:
+                    (Path(app.config["UPLOAD_FOLDER"]) / old_path.removeprefix("uploads/")).unlink(
+                        missing_ok=True
+                    )
 
     @app.route("/crear_subasta.html", methods=["GET", "POST"])
     @login_required
     def crear_subasta():
         database = get_db()
         if request.method == "POST":
+            values = None
             try:
-                skin_id, price, duration_hours = parse_auction_form()
+                values = parse_auction_form()
             except ValueError as error:
                 flash(str(error), "error")
             else:
-                now = datetime.now()
-                database.execute(
-                    """
-                    INSERT INTO auctions (skin_id, seller_id, price, ends_at, status, created_at)
-                    VALUES (?, ?, ?, ?, 'Activa', ?)
-                    """,
-                    (
-                        skin_id,
-                        session["user_id"],
-                        price,
-                        (now + timedelta(hours=duration_hours)).isoformat(timespec="seconds"),
-                        now.isoformat(timespec="seconds"),
-                    ),
-                )
-                database.commit()
+                store_skin_and_auction(database, values)
                 flash("Subasta creada.", "success")
                 return redirect(url_for("inventory"))
-        skins = database.execute("SELECT * FROM skins ORDER BY weapon_type, weapon, name").fetchall()
-        return render_template("auction_form.html", skins=skins, auction=None)
+            return render_template(
+                "auction_form.html",
+                auction=None,
+                form=request.form,
+                weapon_types=WEAPON_TYPES,
+                rarities=RARITIES,
+            )
+        return render_template(
+            "auction_form.html",
+            auction=None,
+            form={},
+            weapon_types=WEAPON_TYPES,
+            rarities=RARITIES,
+        )
 
     @app.route("/subastas/<int:auction_id>/editar", methods=["GET", "POST"])
     @login_required
@@ -414,7 +595,8 @@ def create_app(test_config=None):
         database = get_db()
         auction = database.execute(
             """
-            SELECT a.*, s.name AS skin_name
+            SELECT a.*, s.name AS skin_name, s.weapon_type, s.weapon, s.rarity,
+                   s.image_path, s.float_value
             FROM auctions a JOIN skins s ON s.id = a.skin_id
             WHERE a.id = ? AND a.seller_id = ? AND a.status = 'Activa'
             """,
@@ -423,23 +605,27 @@ def create_app(test_config=None):
         if auction is None:
             abort(404)
         if request.method == "POST":
+            values = None
             try:
-                skin_id, price, duration_hours = parse_auction_form()
+                values = parse_auction_form(auction["image_path"])
             except ValueError as error:
                 flash(str(error), "error")
             else:
-                ends_at = (
-                    datetime.now() + timedelta(hours=duration_hours)
-                ).isoformat(timespec="seconds")
-                database.execute(
-                    "UPDATE auctions SET skin_id = ?, price = ?, ends_at = ? WHERE id = ? AND seller_id = ?",
-                    (skin_id, price, ends_at, auction_id, session["user_id"]),
-                )
-                database.commit()
+                values["old_image_path"] = auction["image_path"]
+                values["old_skin_id"] = auction["skin_id"]
+                store_skin_and_auction(database, values, auction_id)
                 flash("Subasta actualizada.", "success")
                 return redirect(url_for("inventory"))
-        skins = database.execute("SELECT * FROM skins ORDER BY weapon_type, weapon, name").fetchall()
-        return render_template("auction_form.html", skins=skins, auction=auction)
+            form = request.form
+        else:
+            form = dict(auction)
+        return render_template(
+            "auction_form.html",
+            auction=auction,
+            form=form,
+            weapon_types=WEAPON_TYPES,
+            rarities=RARITIES,
+        )
 
     @app.post("/subastas/<int:auction_id>/cancelar")
     @login_required
@@ -453,6 +639,17 @@ def create_app(test_config=None):
             abort(404)
         flash("Subasta cancelada.", "success")
         return redirect(url_for("inventory"))
+
+    @app.errorhandler(413)
+    def request_too_large(_error):
+        flash("La imagen no puede superar los 5 MB.", "error")
+        return render_template(
+            "auction_form.html",
+            auction=None,
+            form={},
+            weapon_types=WEAPON_TYPES,
+            rarities=RARITIES,
+        ), 413
 
     def page_endpoint(filename):
         endpoint = filename.removesuffix(".html").replace("-", "_")
