@@ -1,6 +1,6 @@
 # Counter Vault con Flask (demo)
 
-Esta copia conserva las pantallas, estilos, JavaScript e imágenes del sitio y las sirve desde Flask. Incluye registro, inicio/cierre de sesión y almacenamiento local de usuarios en SQLite; las contraseñas se guardan como hashes.
+Esta copia conserva las imágenes y estilos del sitio y los sirve desde Flask. Incluye registro, inicio/cierre de sesión, filtros reales sobre un catálogo de demo y gestión de subastas propias con SQLite; las contraseñas se guardan como hashes.
 
 ## Ejecutar en Windows
 
@@ -17,7 +17,11 @@ Abrí `http://127.0.0.1:5000` en el navegador. Creá una cuenta desde **Regístr
 ## Alcance de esta demo
 
 - El registro y el login sí guardan y verifican usuarios en `countervault_demo.sqlite3`.
-- El catálogo, los filtros, el inventario, las ofertas, los depósitos y la recuperación de contraseña siguen siendo pantallas de muestra; no realizan operaciones reales.
+- El dashboard permite filtrar las subastas activas por tipo de arma, arma, desgaste/float, rareza y rango de precios.
+- En **Mis subastas** se ven las publicaciones propias; **Crear subasta** permite elegir una skin de muestra, fijar un precio y una duración. Las publicaciones propias se pueden editar y cancelar.
+- Los formularios de escritura requieren sesión, token CSRF y validación del servidor. Una cuenta no puede editar ni cancelar subastas de otra cuenta.
+- El catálogo y las subastas iniciales son datos de demostración. No se conectan con Steam ni prueban la propiedad real de las skins.
+- Las ofertas, los depósitos, los pagos y la recuperación de contraseña siguen siendo pantallas de muestra; no realizan operaciones reales.
 - No ingreses datos reales de tarjetas. No se guarda ni procesa información de pago.
 - La base SQL original no se incluye: contiene ejemplos de contraseñas y datos de tarjetas en texto plano.
 - La clave secreta predeterminada es solo para desarrollo local. Antes de desplegar habría que establecer `FLASK_SECRET_KEY` y completar protecciones y funcionalidades que no están implementadas en esta demo.

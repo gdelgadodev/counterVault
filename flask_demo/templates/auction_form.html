@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Editar' if auction else 'Crear' }} subasta - Counter Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='basepagina.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auction_demo.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo-container"><img class="logo" src="{{ url_for('static', filename='images/ChatGPT Image 22 abr 2026, 10_16_22 p.m..png') }}" alt="Counter Vault"></div>
+        <nav><a href="{{ url_for('dashboard') }}">Subastas</a><a href="{{ url_for('inventory') }}">Mis subastas</a></nav>
+        <div class="dropmenu"><button>{{ session.get('username', 'Perfil') }}</button><div class="opciones_perfil"><a href="{{ url_for('dashboard') }}">Subastas</a><a href="{{ url_for('logout') }}">Cerrar sesión</a></div></div>
+    </header>
+    <main class="auction-page form-page">
+        <h1>{{ 'Editar subasta' if auction else 'Crear subasta' }}</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="messages">{% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+        {% endwith %}
+        <form class="auction-form" method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <label>Skin
+                <select name="skin_id" required>
+                    {% for skin in skins %}
+                    <option value="{{ skin.id }}" {% if auction and auction.skin_id == skin.id %}selected{% endif %}>
+                        {{ skin.name }} — {{ skin.weapon_type }} / {{ skin.weapon }} — Float {{ '%.5f'|format(skin.float_value) }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Precio inicial (USD)
+                <input type="number" name="price" min="0.01" max="1000000000" step="0.01" placeholder="Ej.: 150.50" value="{{ '%.2f'|format(auction.price) if auction else '' }}" required>
+            </label>
+            <label>Duración
+                <select name="duration_hours" required>
+                    {% for hours in (1, 6, 12, 24, 72, 168) %}
+                    <option value="{{ hours }}" {% if hours == 24 %}selected{% endif %}>{{ hours }} hora{{ '' if hours == 1 else 's' }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <p class="demo-note">Skin y precio son datos de demostración; esto no publica artículos ni acepta ofertas reales.</p>
+            <div class="filter-actions">
+                <button class="action-button" type="submit">{{ 'Guardar cambios' if auction else 'Publicar subasta' }}</button>
+                <a class="secondary-button" href="{{ url_for('inventory') }}">Volver</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

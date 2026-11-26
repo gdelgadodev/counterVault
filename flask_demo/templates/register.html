@@ -30,6 +30,7 @@
         {% endif %}
         {% endwith %}
         <form action="{{ url_for('register') }}" method="post" id="form" class="form" onsubmit="return validateForm()">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <div class="form-control">
                 <label for="register_username">Nombre de Usuario:</label>
                 <input type="text" id="register_username" name="username" placeholder="3-30 caracteres, sin espacios" required>
