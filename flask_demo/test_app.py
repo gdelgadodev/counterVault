@@ -66,6 +66,16 @@ class CounterVaultFlaskTests(unittest.TestCase):
         data.update(overrides)
         return data
 
+    def bid(self, auction_id, amount, return_to="dashboard"):
+        return self.client.post(
+            f"/subastas/{auction_id}/pujar",
+            data={
+                "_csrf_token": self.csrf_token(),
+                "amount": amount,
+                "return_to": return_to,
+            },
+        )
+
     def tearDown(self):
         self.temp_dir.cleanup()
 
@@ -224,6 +234,109 @@ class CounterVaultFlaskTests(unittest.TestCase):
         other_promoted, other_mine = other_inventory.split("<h2>Mis Subastas</h2>", maxsplit=1)
         self.assertIn("Dragon Lore", other_promoted)
         self.assertNotIn("Dragon Lore", other_mine)
+
+    def test_promoted_and_dashboard_auctions_have_bid_dialogs(self):
+        self.register()
+        dashboard = self.client.get("/dashboard.html").get_data(as_text=True)
+        self.assertIn('data-open-bid="bid-1"', dashboard)
+        self.assertIn("Pujar", dashboard)
+        self.assertIn("Precio actual / puja más alta", dashboard)
+        self.assertIn("Tu oferta (mínimo: $46.00)", dashboard)
+        self.assertIn("bid_dialogs.js", dashboard)
+
+        inventory = self.client.get("/inventory.html").get_data(as_text=True)
+        self.assertIn("Subastas Promovidas", inventory)
+        self.assertIn('data-open-bid="bid-1"', inventory)
+        self.assertIn('name="return_to" value="inventory"', inventory)
+        self.assertIn("Ofertar", inventory)
+
+    def test_bids_persist_and_highest_bidder_can_raise_offer(self):
+        self.register()
+        response = self.bid(1, "46.00", return_to="inventory")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.headers["Location"], "/inventory.html")
+
+        inventory = self.client.get("/inventory.html").get_data(as_text=True)
+        self.assertIn("Tu oferta es la más alta por ahora.", inventory)
+        self.assertIn("Aumentar puja", inventory)
+        self.assertIn("$46.00", inventory)
+
+        dashboard = self.client.get("/dashboard.html").get_data(as_text=True)
+        self.assertIn("$46.00", dashboard)
+        self.assertIn("mínimo: $47.00", dashboard)
+        raised = self.bid(1, "50")
+        self.assertEqual(raised.status_code, 302)
+        self.assertIn("$50.00", self.client.get("/dashboard.html").get_data(as_text=True))
+
+    def test_bid_must_exceed_current_highest_and_cannot_be_on_own_auction(self):
+        self.register()
+        self.assertEqual(self.bid(1, "46").status_code, 302)
+
+        self.client.get("/logout")
+        self.register(username="other_user", email="other@example.com")
+        too_low = self.bid(1, "46.99")
+        self.assertEqual(too_low.status_code, 302)
+        dashboard = self.client.get("/dashboard.html").get_data(as_text=True)
+        self.assertIn("La oferta mínima ahora es $47.00.", dashboard)
+        self.assertIn("$46.00", dashboard)
+
+        accepted = self.bid(1, "47")
+        self.assertEqual(accepted.status_code, 302)
+        self.assertIn("$47.00", self.client.get("/dashboard.html").get_data(as_text=True))
+
+        self.client.get("/logout")
+        self.client.post(
+            "/login.html",
+            data={
+                "_csrf_token": self.csrf_token(),
+                "email": "demo@example.com",
+                "password": "secure-pass-123",
+            },
+        )
+        inventory = self.client.get("/inventory.html").get_data(as_text=True)
+        self.assertIn("Tu puja: $46.00", inventory)
+        self.assertIn("(te superaron)", inventory)
+        self.assertIn("Aumentar puja", inventory)
+
+        self.client.get("/logout")
+        self.client.post(
+            "/login.html",
+            data={
+                "_csrf_token": self.csrf_token(),
+                "email": "other@example.com",
+                "password": "secure-pass-123",
+            },
+        )
+        self.client.post(
+            "/crear_subasta.html",
+            data=self.auction_form(self.csrf_token(), skin_name="My Auction"),
+        )
+        with self.app.app_context():
+            database = sqlite3.connect(self.app.config["DATABASE"])
+            own_auction_id = database.execute(
+                "SELECT id FROM auctions WHERE seller_id = ? ORDER BY id DESC LIMIT 1",
+                (2,),
+            ).fetchone()[0]
+            database.close()
+        self.assertEqual(self.bid(own_auction_id, "121").status_code, 302)
+        self.assertIn(
+            "No podés pujar en tu propia subasta.",
+            self.client.get("/dashboard.html").get_data(as_text=True),
+        )
+
+    def test_bid_rejects_invalid_amount_and_csrf(self):
+        self.register()
+        response = self.client.post(
+            "/subastas/1/pujar",
+            data={"_csrf_token": self.csrf_token(), "amount": "NaN"},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("Ingresá una oferta válida", self.client.get("/dashboard.html").get_data(as_text=True))
+        invalid_csrf = self.client.post(
+            "/subastas/1/pujar",
+            data={"_csrf_token": "invalid", "amount": "46"},
+        )
+        self.assertEqual(invalid_csrf.status_code, 400)
 
     def test_cannot_edit_or_cancel_another_users_auction(self):
         self.register()

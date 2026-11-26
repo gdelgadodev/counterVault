@@ -114,6 +114,136 @@
     background: #8c3232;
 }
 
+.bid-open-button,
+.place-bid-button,
+.cancel-bid-button,
+.close-bid-button {
+    display: block;
+    width: 100%;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+.bid-open-button,
+.place-bid-button {
+    background: #6a306b;
+}
+
+.place-bid-button {
+    background: #27ae60;
+}
+
+.place-bid-button:hover {
+    background: #219653;
+}
+
+.bid-open-button:hover {
+    background: #854285;
+}
+
+.cancel-bid-button {
+    background: #e74c3c;
+}
+
+.close-bid-button {
+    border: 1px solid #6a306b;
+    background: #383838;
+}
+
+.current-price-label,
+.bid-status {
+    margin: 0;
+    color: #bdbdbd;
+    font-size: 14px;
+}
+
+.bid-status,
+.bid-leading {
+    color: #6bd49a;
+}
+
+.bid-dialog {
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 28px;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    background: #202020;
+    color: aliceblue;
+    text-align: center;
+    box-shadow: 0 12px 40px #0009;
+}
+
+.bid-dialog::backdrop {
+    background: #000a;
+    backdrop-filter: blur(2px);
+}
+
+.bid-dialog h2 {
+    margin: 0 0 22px;
+    color: aliceblue;
+}
+
+.bid-dialog h3 {
+    min-height: 2.5em;
+    margin: 0 0 22px;
+    color: #aaa;
+    font-size: 18px;
+}
+
+.bid-dialog p {
+    margin: 12px 0;
+    color: #ccc;
+}
+
+.bid-dialog > strong {
+    display: block;
+    margin: 12px 0 34px;
+    color: #a64eae;
+    font-size: 22px;
+}
+
+.bid-dialog label {
+    display: block;
+    margin-bottom: 12px;
+    color: #ddd;
+}
+
+.bid-dialog input[type="number"] {
+    width: 100%;
+    margin-bottom: 34px;
+    padding: 12px;
+    border: 2px solid #6a306b;
+    border-radius: 8px;
+    background: #1f1f1f;
+    color: aliceblue;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.bid-dialog form {
+    display: grid;
+    gap: 10px;
+}
+
+.bid-dialog form label {
+    margin-bottom: 0;
+}
+
+.bid-dialog form input[type="number"] {
+    margin-bottom: 32px;
+}
+
+.bid-dialog .bid-outbid {
+    color: #ff8b8b;
+}
+
 .result-count {
     margin: 18px 0;
 }

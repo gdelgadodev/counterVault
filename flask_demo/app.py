@@ -5,6 +5,7 @@ import sqlite3
 import uuid
 import warnings
 from datetime import datetime, timedelta
+from decimal import Decimal, InvalidOperation
 from functools import wraps
 from math import isfinite
 from io import BytesIO
@@ -121,6 +122,17 @@ def create_app(test_config=None):
                 ends_at TEXT NOT NULL,
                 status TEXT NOT NULL DEFAULT 'Activa'
                     CHECK (status IN ('Activa', 'Cancelada', 'Finalizada')),
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        database.execute(
+            """
+            CREATE TABLE IF NOT EXISTS bids (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                auction_id INTEGER NOT NULL REFERENCES auctions(id),
+                bidder_id INTEGER NOT NULL REFERENCES users(id),
+                amount REAL NOT NULL CHECK (amount > 0),
                 created_at TEXT NOT NULL
             )
             """
@@ -279,7 +291,7 @@ def create_app(test_config=None):
             "float_max": request.args.get("float_max", "").strip(),
         }
         conditions = ["a.status = 'Activa'", "a.ends_at > ?"]
-        params = [datetime.now().isoformat(timespec="seconds")]
+        params = [session["user_id"], datetime.now().isoformat(timespec="seconds")]
         categories = {
             row["weapon_type"]
             for row in get_db().execute("SELECT DISTINCT weapon_type FROM skins")
@@ -357,8 +369,8 @@ def create_app(test_config=None):
                 numeric_filters.pop(upper_key)
                 flash(f"El {label} mínimo no puede superar al máximo.", "error")
         for key, column in (
-            ("price_min", "a.price"),
-            ("price_max", "a.price"),
+            ("price_min", "COALESCE((SELECT MAX(b.amount) FROM bids b WHERE b.auction_id = a.id), a.price)"),
+            ("price_max", "COALESCE((SELECT MAX(b.amount) FROM bids b WHERE b.auction_id = a.id), a.price)"),
             ("float_min", "s.float_value"),
             ("float_max", "s.float_value"),
         ):
@@ -369,7 +381,20 @@ def create_app(test_config=None):
         sql = """
             SELECT a.id AS auction_id, a.price, a.ends_at, a.seller_id,
                    s.id AS skin_id, s.name, s.weapon_type, s.weapon, s.rarity,
-                   s.image_path, s.float_value, u.username AS seller_name
+                   s.image_path, s.float_value, u.username AS seller_name,
+                   COALESCE(
+                       (SELECT MAX(b.amount) FROM bids b WHERE b.auction_id = a.id),
+                       a.price
+                   ) AS current_price,
+                   (
+                       SELECT b.bidder_id FROM bids b
+                       WHERE b.auction_id = a.id
+                       ORDER BY b.amount DESC, b.created_at DESC, b.id DESC LIMIT 1
+                   ) AS highest_bidder_id,
+                   (
+                       SELECT MAX(b.amount) FROM bids b
+                       WHERE b.auction_id = a.id AND b.bidder_id = ?
+                   ) AS my_bid
             FROM auctions a
             JOIN skins s ON s.id = a.skin_id
             LEFT JOIN users u ON u.id = a.seller_id
@@ -402,18 +427,44 @@ def create_app(test_config=None):
             """
             SELECT a.id AS auction_id, a.price, a.ends_at, a.status,
                    s.name, s.weapon_type, s.weapon, s.rarity, s.image_path, s.float_value
+                   , COALESCE(
+                       (SELECT MAX(b.amount) FROM bids b WHERE b.auction_id = a.id),
+                       a.price
+                   ) AS current_price,
+                   (
+                       SELECT b.bidder_id FROM bids b
+                       WHERE b.auction_id = a.id
+                       ORDER BY b.amount DESC, b.created_at DESC, b.id DESC LIMIT 1
+                   ) AS highest_bidder_id,
+                   (
+                       SELECT MAX(b.amount) FROM bids b
+                       WHERE b.auction_id = a.id AND b.bidder_id = ?
+                   ) AS my_bid
             FROM auctions a
             JOIN skins s ON s.id = a.skin_id
             WHERE a.seller_id = ?
             ORDER BY a.created_at DESC
             """,
-            (session["user_id"],),
+            (session["user_id"], session["user_id"]),
         ).fetchall()
         promoted_auctions = database.execute(
             """
             SELECT a.id AS auction_id, a.price, a.ends_at,
                    s.name, s.weapon_type, s.weapon, s.rarity, s.image_path, s.float_value,
-                   u.username AS seller_name
+                   u.username AS seller_name,
+                   COALESCE(
+                       (SELECT MAX(b.amount) FROM bids b WHERE b.auction_id = a.id),
+                       a.price
+                   ) AS current_price,
+                   (
+                       SELECT b.bidder_id FROM bids b
+                       WHERE b.auction_id = a.id
+                       ORDER BY b.amount DESC, b.created_at DESC, b.id DESC LIMIT 1
+                   ) AS highest_bidder_id,
+                   (
+                       SELECT MAX(b.amount) FROM bids b
+                       WHERE b.auction_id = a.id AND b.bidder_id = ?
+                   ) AS my_bid
             FROM auctions a
             JOIN skins s ON s.id = a.skin_id
             LEFT JOIN users u ON u.id = a.seller_id
@@ -422,7 +473,11 @@ def create_app(test_config=None):
               AND (a.seller_id IS NULL OR a.seller_id != ?)
             ORDER BY a.created_at DESC, a.id DESC
             """,
-            (datetime.now().isoformat(timespec="seconds"), session["user_id"]),
+            (
+                session["user_id"],
+                datetime.now().isoformat(timespec="seconds"),
+                session["user_id"],
+            ),
         ).fetchall()
         return render_template(
             "inventory_flask.html",
@@ -608,6 +663,80 @@ def create_app(test_config=None):
             weapon_types=WEAPON_TYPES,
             rarities=RARITIES,
         )
+
+    @app.post("/subastas/<int:auction_id>/pujar")
+    @login_required
+    def pujar(auction_id):
+        database = get_db()
+        try:
+            offer = Decimal(request.form.get("amount", "").strip())
+            if not offer.is_finite() or offer <= 0 or offer.as_tuple().exponent < -2:
+                raise InvalidOperation
+        except InvalidOperation:
+            flash("Ingresá una oferta válida con hasta dos decimales.", "error")
+            return redirect_to_bid_origin()
+
+        try:
+            database.execute("BEGIN IMMEDIATE")
+            auction = database.execute(
+                """
+                SELECT a.seller_id, a.price, a.ends_at, a.status,
+                       COALESCE(
+                           (SELECT MAX(b.amount) FROM bids b WHERE b.auction_id = a.id),
+                           a.price
+                       ) AS current_price
+                FROM auctions a WHERE a.id = ?
+                """,
+                (auction_id,),
+            ).fetchone()
+            if auction is None or auction["status"] != "Activa":
+                database.rollback()
+                abort(404)
+            if auction["ends_at"] <= datetime.now().isoformat(timespec="seconds"):
+                database.execute(
+                    "UPDATE auctions SET status = 'Finalizada' WHERE id = ? AND status = 'Activa'",
+                    (auction_id,),
+                )
+                database.commit()
+                flash("Esta subasta ya finalizó.", "error")
+                return redirect_to_bid_origin()
+            if auction["seller_id"] == session["user_id"]:
+                database.rollback()
+                flash("No podés pujar en tu propia subasta.", "error")
+                return redirect_to_bid_origin()
+
+            minimum = Decimal(str(auction["current_price"])) + Decimal("1.00")
+            if offer < minimum:
+                database.rollback()
+                flash(f"La oferta mínima ahora es ${minimum:.2f}.", "error")
+                return redirect_to_bid_origin()
+            if offer > Decimal("1000000000"):
+                database.rollback()
+                flash("La oferta no puede superar $1.000.000.000.", "error")
+                return redirect_to_bid_origin()
+            database.execute(
+                "INSERT INTO bids (auction_id, bidder_id, amount, created_at) VALUES (?, ?, ?, ?)",
+                (
+                    auction_id,
+                    session["user_id"],
+                    float(offer),
+                    datetime.now().isoformat(timespec="seconds"),
+                ),
+            )
+            database.commit()
+        except Exception:
+            if database.in_transaction:
+                database.rollback()
+            raise
+
+        flash(f"Tu oferta de ${offer:.2f} quedó registrada.", "success")
+        return redirect_to_bid_origin()
+
+    def redirect_to_bid_origin():
+        origin = request.form.get("return_to")
+        if origin == "inventory":
+            return redirect(url_for("inventory"))
+        return redirect(url_for("dashboard"))
 
     @app.route("/subastas/<int:auction_id>/editar", methods=["GET", "POST"])
     @login_required

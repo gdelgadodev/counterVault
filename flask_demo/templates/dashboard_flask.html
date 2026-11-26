@@ -47,15 +47,33 @@
                     <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>
                     <p>Float: {{ '%.5f'|format(auction.float_value) }}</p>
                     <p>Vendedor: {{ auction.seller_name or 'Counter Vault demo' }}</p>
-                    <strong>${{ '%.2f'|format(auction.price) }}</strong>
+                    <p class="current-price-label">Precio actual / puja más alta</p>
+                    <strong>${{ '%.2f'|format(auction.current_price) }}</strong>
+                    {% if auction.my_bid is not none %}
+                    <p class="bid-status">
+                        Tu puja: ${{ '%.2f'|format(auction.my_bid) }}
+                        {% if auction.highest_bidder_id == session.get('user_id') %} (vas ganando){% else %} (te superaron){% endif %}
+                    </p>
+                    {% endif %}
                     <small>Cierra: {{ auction.ends_at[:16].replace('T', ' ') }}</small>
+                    {% if auction.seller_id != session.get('user_id') %}
+                    <button class="bid-open-button" type="button" data-open-bid="bid-{{ auction.auction_id }}">
+                        {{ 'Aumentar puja' if auction.my_bid is not none else 'Pujar' }}
+                    </button>
+                    {% endif %}
                 </div>
             </article>
+            {% if auction.seller_id != session.get('user_id') %}
+            {% set bid_auction = auction %}
+            {% set bid_return_to = 'dashboard' %}
+            {% include 'bid_dialog.html' %}
+            {% endif %}
             {% else %}
             <p class="empty-state">No hay subastas que coincidan. Probá cambiar o limpiar los filtros.</p>
             {% endfor %}
         </section>
         <p class="demo-note">Catálogo de demostración: las skins no representan artículos reales de Steam.</p>
     </main>
+    <script src="{{ url_for('static', filename='Javascripts/bid_dialogs.js') }}"></script>
 </body>
 </html>

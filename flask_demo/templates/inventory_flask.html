@@ -30,16 +30,29 @@
                             <p>{{ promoted.weapon_type }} · {{ promoted.weapon }} · {{ promoted.rarity }}</p>
                             <p>Float: {{ '%.5f'|format(promoted.float_value) }}</p>
                             <p>Vendedor: {{ promoted.seller_name or 'Counter Vault demo' }}</p>
-                            <strong>${{ '%.2f'|format(promoted.price) }}</strong>
+                            <p class="current-price-label">Precio actual / puja más alta</p>
+                            <strong>${{ '%.2f'|format(promoted.current_price) }}</strong>
+                            {% if promoted.my_bid is not none %}
+                            <p class="bid-status">
+                                Tu puja: ${{ '%.2f'|format(promoted.my_bid) }}
+                                {% if promoted.highest_bidder_id == session.get('user_id') %} (vas ganando){% else %} (te superaron){% endif %}
+                            </p>
+                            {% endif %}
                             <small>Cierra: {{ promoted.ends_at[:16].replace('T', ' ') }}</small>
+                            <button class="bid-open-button" type="button" data-open-bid="bid-{{ promoted.auction_id }}">
+                                {{ 'Aumentar puja' if promoted.my_bid is not none else 'Pujar' }}
+                            </button>
                             <a class="secondary-button" href="{{ url_for('dashboard', weapon_type=promoted.weapon_type, weapon=promoted.weapon) }}">Ver en subastas</a>
                         </div>
                     </article>
+                    {% set bid_auction = promoted %}
+                    {% set bid_return_to = 'inventory' %}
+                    {% include 'bid_dialog.html' %}
                     {% else %}
                     <p class="empty-state">No hay subastas promovidas activas en este momento.</p>
                     {% endfor %}
                 </div>
-                <p class="demo-note">Las ofertas todavía no se procesan en esta demo.</p>
+                <p class="demo-note">Las pujas se guardan como datos de demostración; no se cobra dinero.</p>
             </div>
             <div class="showroom-section mis-subastas">
                 <h2>Mis Subastas</h2>
@@ -51,7 +64,13 @@
                             <h3>{{ auction.name }}</h3>
                             <p>{{ auction.weapon_type }} · {{ auction.weapon }} · {{ auction.rarity }}</p>
                             <p>Float: {{ '%.5f'|format(auction.float_value) }}</p>
-                            <strong>${{ '%.2f'|format(auction.price) }}</strong>
+                            <p class="current-price-label">Precio actual / puja más alta</p>
+                            <strong>${{ '%.2f'|format(auction.current_price) }}</strong>
+                            {% if auction.highest_bidder_id %}
+                            <p class="bid-status">
+                                {% if auction.highest_bidder_id == session.get('user_id') %}Tu oferta es la más alta{% else %}Hay una oferta{% endif %}
+                            </p>
+                            {% endif %}
                             <p class="status {{ 'active' if auction.status == 'Activa' else 'cancelled' if auction.status == 'Cancelada' else '' }}">
                                 {{ 'Cancelada' if auction.status == 'Cancelada' else auction.status }}
                             </p>
@@ -75,5 +94,6 @@
         </section>
         <p class="demo-note">Las skins son datos de demostración; no se verifica la propiedad de artículos de Steam.</p>
     </main>
+    <script src="{{ url_for('static', filename='Javascripts/bid_dialogs.js') }}"></script>
 </body>
 </html>
