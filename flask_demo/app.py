@@ -471,11 +471,16 @@ def create_app(test_config=None):
             WHERE a.status = 'Activa'
               AND a.ends_at > ?
               AND (a.seller_id IS NULL OR a.seller_id != ?)
+              AND EXISTS (
+                  SELECT 1 FROM bids b
+                  WHERE b.auction_id = a.id AND b.bidder_id = ?
+              )
             ORDER BY a.created_at DESC, a.id DESC
             """,
             (
                 session["user_id"],
                 datetime.now().isoformat(timespec="seconds"),
+                session["user_id"],
                 session["user_id"],
             ),
         ).fetchall()

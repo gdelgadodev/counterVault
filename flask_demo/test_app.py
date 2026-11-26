@@ -213,26 +213,40 @@ class CounterVaultFlaskTests(unittest.TestCase):
         public_auctions = self.client.get("/dashboard.html")
         self.assertNotIn(b"Dragon Lore Updated", public_auctions.data)
 
-    def test_inventory_keeps_promoted_and_my_auctions_separate(self):
+    def test_inventory_shows_only_auctions_user_has_bid_on(self):
         self.register()
         self.client.post(
             "/crear_subasta.html",
             data=self.auction_form(self.csrf_token()),
         )
+        with self.app.app_context():
+            database = sqlite3.connect(self.app.config["DATABASE"])
+            custom_auction_id = database.execute(
+                "SELECT id FROM auctions WHERE seller_id = ? ORDER BY id DESC LIMIT 1",
+                (1,),
+            ).fetchone()[0]
+            database.close()
 
         inventory = self.client.get("/inventory.html").get_data(as_text=True)
         promoted_section, my_section = inventory.split("<h2>Mis Subastas</h2>", maxsplit=1)
         self.assertIn("Subastas Promovidas", promoted_section)
-        self.assertIn("AWP Asiimov", promoted_section)
+        self.assertNotIn("AWP Asiimov", promoted_section)
         self.assertNotIn("Dragon Lore", promoted_section)
         self.assertIn("Dragon Lore", my_section)
-        self.assertIn("Ver en subastas", promoted_section)
 
         self.client.get("/logout")
         self.register(username="other_user", email="other@example.com")
         other_inventory = self.client.get("/inventory.html").get_data(as_text=True)
         other_promoted, other_mine = other_inventory.split("<h2>Mis Subastas</h2>", maxsplit=1)
+        self.assertNotIn("AWP Asiimov", other_promoted)
+        self.assertNotIn("Dragon Lore", other_promoted)
+
+        self.assertEqual(self.bid(custom_auction_id, "121.50", return_to="inventory").status_code, 302)
+        other_inventory = self.client.get("/inventory.html").get_data(as_text=True)
+        other_promoted, other_mine = other_inventory.split("<h2>Mis Subastas</h2>", maxsplit=1)
         self.assertIn("Dragon Lore", other_promoted)
+        self.assertNotIn("AWP Asiimov", other_promoted)
+        self.assertIn("Ver en subastas", other_promoted)
         self.assertNotIn("Dragon Lore", other_mine)
 
     def test_promoted_and_dashboard_auctions_have_bid_dialogs(self):
@@ -244,11 +258,12 @@ class CounterVaultFlaskTests(unittest.TestCase):
         self.assertIn("Tu oferta (mínimo: $46.00)", dashboard)
         self.assertIn("bid_dialogs.js", dashboard)
 
+        self.assertEqual(self.bid(1, "46", return_to="inventory").status_code, 302)
         inventory = self.client.get("/inventory.html").get_data(as_text=True)
         self.assertIn("Subastas Promovidas", inventory)
         self.assertIn('data-open-bid="bid-1"', inventory)
         self.assertIn('name="return_to" value="inventory"', inventory)
-        self.assertIn("Ofertar", inventory)
+        self.assertIn("Aumentar puja", inventory)
 
     def test_bids_persist_and_highest_bidder_can_raise_offer(self):
         self.register()
