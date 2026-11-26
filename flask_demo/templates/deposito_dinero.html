@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposita tu dinero</title>
+    <link rel="stylesheet" href="basepagina.css">
+    <link rel="stylesheet" href="deposito_dinero.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container"><img class="logo" src="images/ChatGPT Image 22 abr 2026, 10_16_22 p.m..png" alt="">
+        </div>
+        <nav>
+            <a href="dashboard.html">Subastas</a>
+            <a href="inventory.html">Inventario</a>
+        </nav>
+        <div class="dropmenu">
+            <button>Perfil</button>
+            <div class="opciones_perfil">
+                <a href="deposito_dinero.html">Depositar fondos</a>
+                <a href="/logout">Cerrar sesión</a>
+                <a href=>Saldo: $135.53</a>
+            </div>
+        </div>
+    </header>
+    
+    <h1>Depositar fondos</h1>
+    <h3>Completa tu información de pago</h3>
+    <p class="demo-notice">Demo visual: no se procesan pagos ni se guardan tarjetas. No ingreses datos reales.</p>
+    
+    <div>
+        <form action="" method="get" id="form" class="form">
+            <div class="form-control">
+                <label for="payment_option">Forma de Pago</label>
+                <select name="po" id="payment_option" title="Seleccionar">
+                    <option value="0" disabled selected>Seleccionar</option>
+                    <option value="MasterCard">MasterCard</option>
+                    <option value="Visa">Visa</option>
+                </select>
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_number">Número de Tarjeta</label>
+                <input type="text" name="cc" id="cc_number" placeholder="XXXX XXXX XXXX XXXX">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_exp_date">Fecha de Caducidad</label>
+                <input type="text" name="fechaVencimiento" id="cc_exp_date" placeholder="mm/aa">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_sec_code">Código de Seguridad</label>
+                <input type="text" name="cod_seguridad" id="cc_sec_code" placeholder="CVV">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_holder">Titular de la Tarjeta</label>
+                <input type="text" name="tarj_titular" id="cc_holder" placeholder="Nombre completo">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_country">País</label>
+                <input type="text" name="tarj_pais" id="cc_country" placeholder="Tu país">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_postalcode">Código Postal</label>
+                <input type="text" name="tarj_codpostal" id="cc_postalcode" placeholder="Código postal">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control">
+                <label for="cc_amount">Monto a Depositar</label>
+                <input type="number" name="tarj_monto" id="cc_amount" placeholder="Monto">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>Error</small>
+            </div>
+
+            <div class="form-control checkbox-control">
+                <input type="checkbox" name="guardar_tar_info" id="save_cc_info">
+                <label for="save_cc_info">Guardar información de la tarjeta para próximas compras</label>
+            </div>
+
+            <div class="botones-container">
+                <a href="dashboard.html" class="boton_atras">Atrás</a>
+                <a href="pago_exitoso.html" class="boton_continuar" onclick="return validateForm()">Continuar</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="Javascripts/validate_pago.js"></script>
+</body>
+
+</html>
