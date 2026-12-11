@@ -1,0 +1,871 @@
+ul {
+    list-style: none;
+    padding: 0px 0px;
+}
+
+.tabla-container { 
+    width: 100%;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: row;
+}
+
+.btn-toggle-sidebar {
+    display: none; 
+    background: #383838;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+/*ESTILOS DEL SHOWROOM*/
+.showroom {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 50px);
+}
+
+.showroom-section {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.showroom-section h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #6a306b;
+}
+
+.subastas-promovidas {
+    border-right: 2px solid #6a306b;
+}
+
+.mis-subastas {
+    border-left: none;
+}
+
+/*ESTILOS BASE DEL CONTAINER*/
+.container {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+.mis-subastas .container {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+    gap: 10px;
+    box-sizing: border-box;
+}
+
+
+.container div {
+    background-color: #1f1f1f;
+    border: none;
+    padding: 10px;
+    font-size: clamp(14px, 2.5vw, 20px);
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.container div:hover {
+    box-shadow: 0 4px 12px rgba(106, 48, 107, 0.3);
+}
+
+/*MEDIA QUERIES - RESPONSIVE*/
+@media (min-width: 1301px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mis-subastas .container {
+    grid-template-columns: repeat(2, 1fr);
+
+}
+}
+
+/*Tablet grande: 1300px y menos*/
+@media (max-width: 1300px) {
+    .container {
+        grid-template-columns: repeat(1, 1fr);
+    }
+    .mis-subastas .container {
+    grid-template-columns: repeat(1, 1fr);
+
+}
+    #sidebar {
+        width: 220px;
+    }
+    
+    button {
+        font-size: 24px;
+        padding: 12px 0;
+    }
+}
+
+/*Tablet: 870px y menos*/
+@media (max-width: 870px) {
+    .tabla-container {
+        flex-direction: column;
+    }
+    .mis-subastas .container {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 8px;
+       gap: 8px;
+}
+    .container {
+        grid-template-columns: repeat(1, 1fr);
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .btn-toggle-sidebar {
+    display: block;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 998;
+    }
+
+    #sidebar {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 50px;
+        width: 100%;
+        max-width: 280px;
+        overflow-y: auto;
+        max-height: calc(100vh - 50px);
+        z-index: 999;
+        box-shadow: 0 4px 12px #6a306b;
+    }
+
+    #sidebar.abierto {
+        display: block;
+    }
+    
+    .showroom {
+        min-height: auto;
+        flex: 1;
+    }
+}
+
+/*Móvil: 600px y menos*/
+@media (max-width: 600px) {
+    .tabla-container {
+        flex-direction: column;
+    }
+    
+    .container {
+        grid-template-columns: 1fr;
+        padding: 5px;
+        gap: 5px;
+    }
+    .mis-subastas .container {
+    grid-template-columns: repeat(1, 1fr);
+    padding: 8px;
+       gap: 8px;
+}
+    .btn-toggle-sidebar {
+        display: block;
+        width: 100%;
+        font-size: 16px;
+        padding: 10px 15px;
+    }
+
+    #sidebar {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 50px;
+        width: 100%;
+        max-width: 100%;
+        overflow-y: auto;
+        max-height: calc(100vh - 50px);
+        z-index: 999;
+        box-shadow: 0 4px 12px #6a306b;
+    }
+
+    #sidebar.abierto {
+        display: block;
+    }
+    
+    .titulo {
+        font-size: 16px;
+        padding-bottom: 10px;
+        padding-top: 10px;
+    }
+    
+    h2 {
+        font-size: 18px;
+    }
+    
+    button {
+        font-size: 16px;
+        padding: 10px 0;
+    }
+    
+    .boton_crearOferta {
+        bottom: 20px;
+        right: 20px;
+        padding: 12px 18px;
+        font-size: 24px;
+    }
+    .btn-toggle-sidebar {
+        display: block;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 998;
+    }
+}
+
+/*Móvil pequeño: 480px y menos*/
+@media (max-width: 480px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .select li a {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    
+    .slider-container {
+        width: 90%;
+        margin: 10px auto;
+    }
+    
+    .titulo {
+        font-size: 14px;
+    }
+    
+    h2 {
+        font-size: 16px;
+    }
+    
+    button {
+        font-size: 14px;
+        padding: 8px 0;
+    }
+    
+    .boton_crearOferta {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 15px;
+        font-size: 20px;
+    }
+    .btn-toggle-sidebar {
+        display: block;
+        width: 100%;
+        position: sticky;
+        top: 0;
+        z-index: 998;
+    }
+}
+
+/*Estilos del sidebar*/
+#sidebar > ul {
+    padding: 0px 0px;
+}
+
+#sidebar > ul > ul {
+    padding: 0px 0px;
+}
+
+#sidebar > ul > li {
+    padding: 0px 0px;
+}
+
+.titulo {
+    text-align: center;
+    padding-bottom: 50px;
+    padding-top: 50px;
+    font-size: 20px;
+}
+
+#sidebar {
+    overflow-y: visible;
+    background-color: #383838;
+    width: 284px;
+    flex-shrink: 0;
+}
+
+/*Estilos del menú select*/
+.select > li {
+    position: relative;
+    text-align: center;
+    width: 100%;
+    padding: 0px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.select > li > ul {
+    display: none;
+    position: absolute;
+    min-width: 110px;
+    left: 100%;
+    top: 0;
+    z-index: 10;
+    padding: 0px;
+    margin: 0%;
+}
+
+.select li a {
+    background-color: #383838 ;
+    color: aliceblue;
+    text-decoration: none;
+    
+    padding: 10px 0px;
+    display: block;
+}
+
+.select li a:hover {
+    background-color: #515151 ;
+}
+
+.select > li:hover > ul {
+    display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 100%;
+    z-index: 10;
+}
+
+.select li ul li {
+    position: relative;
+    padding: 0px;
+    text-align: center;
+}
+
+.select li ul li > ul {
+    display: none;
+    position: absolute;
+    min-width: 110px;
+    left: 100%;
+    top: 0;
+    z-index: 11;
+}
+
+.select li ul li:hover > ul {
+    display: block;
+    position: absolute;
+    min-width: 140px;
+    top: 0;
+    left: 100%;
+    padding: 0px;
+    z-index: 11;
+}
+
+/*Estilos del slider*/
+.slider-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #1f1f1f;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 16px auto;
+    width: 80%;
+}
+
+.slider-container p {
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+}
+
+#price_slider,
+#float_slider {
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    outline: none;
+    background: #ebe9e7;
+    border-radius: 5px;
+}
+
+/*Estilos del contenedor showroom*/
+.showroom {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    border: none;
+    z-index: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/*Estilos del contenedor de armas*/
+.armaOfertar {
+    background-color: #1f1f1f;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.armaOfertar:hover {
+    box-shadow: 0 4px 12px rgba(106, 48, 107, 0.3);
+}
+
+.NomEstadoArma {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.skin-image {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.PrecioTiempoArma {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/*Botones*/
+.open,
+button {
+    display: block;
+    width: 100%;
+    font-size: 18px;
+    background-color: #6a306b;
+    padding: 16px 0;
+    border: none;
+    color: aliceblue;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.open:hover,button:hover {
+    background-color: #934394;
+}
+
+.boton_crearOferta {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    border-radius: 50%;
+    z-index: 4;
+    font-size: 30px;
+    background-color: #6a306b;
+    border: 7px solid #ffffff;
+    color: aliceblue;
+    padding: 15px 25px;
+    text-align: center;
+    text-decoration: none;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.boton_crearOferta:hover {
+    background-color: #934394;
+}
+
+/*Estilos para modales*/
+.modal-container {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* no interfiere cuando está hidden */
+} 
+
+.modal-container.show {
+    opacity: 1;
+    pointer-events: auto;
+    position: fixed;
+    display:flex;
+    background-color: #1f1f1fa2; 
+    width: 100%;
+}
+
+.modal {
+    background-color: #2a2a2a;  
+    position: relative;
+    border-radius: 8px;         
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    overflow-y: auto;
+}
+
+
+h2 {
+    text-align: center;
+    font-size: 20px;
+}
+
+.modal h2 {
+    color: aliceblue;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal p {
+    color: #999;
+    margin-bottom: 15px;
+}
+
+.close {
+    font-size: 16px;
+    padding: 10px 20px;
+    background-color: #383838;
+    border: 2px solid #5e5e5e;
+    margin-top: 20px;
+}
+
+/*Estilos para modal de confirmación*/
+.confirmation-modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* no interfiere cuando está hidden */
+}
+
+.confirmation-modal.show {
+    opacity: 1;
+    pointer-events: auto;
+    position: fixed;
+    display:flex;
+    background-color: #1f1f1fa2; 
+    width: 100%;
+}
+
+.confirmation-content {
+    background-color: #2a2a2a;  
+    position: relative;
+    border-radius: 8px;         
+    padding: 30px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    text-align: center;
+    overflow-y: auto;
+}
+
+.confirmation-content h2 {
+    color: aliceblue;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.confirmation-content p {
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.confirmation-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.confirmation-buttons button {
+    flex: 1;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.confirmation-buttons .confirm {
+    background-color: #27ae60;
+    color: white;
+}
+
+.confirmation-buttons .confirm:hover {
+    background-color: #229954;
+}
+
+.confirmation-buttons .cancel-modal {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.confirmation-buttons .cancel-modal:hover {
+    background-color: #c0392b;
+}
+.container div .confirmation-content {
+  background-color: #1f1f1f;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+}
+.container div {
+  background-color: #1f1f1f;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  text-align: center;
+}
+div .container{
+    width: 100%;
+}
+
+
+#modal-container{
+    display: none;
+    background-color: #151515 ;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+}
+.show{
+    pointer-events:auto;
+    display: block;
+    position: absolute;
+    z-index: 5;
+    background-color: #1f1f1f;
+    width: 129px;
+    max-width: 100%;
+    padding: 10px 10px;
+
+    border-radius: 5px;
+    text-align: center;
+
+}
+.modal{
+    background-color: #1f1f1f;
+    position: relative;
+    width: 400px;
+    max-width: 100%;
+    padding: 10px 10px;
+    display: block;
+    border-radius: 5px;
+    text-align: center;
+    overflow-y: auto;
+
+}
+
+.modal h1{margin: 0;}
+
+.modal img {
+    max-width: 50%;
+    height: 10%;
+    margin: 2%;
+}
+
+.boton_crearSubasta {
+    display: block;        
+    width: 100%;           
+    font-size: 30px;
+    background-color: #6a306b;
+    border: none;
+    color: aliceblue;
+    padding: 15px 0;       
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-family: sans-serif;
+    box-shadow: 2px 2px 5px #6a306b;
+    box-sizing: border-box; 
+}
+
+.boton_crearSubasta:hover {
+    background-color: #934394;
+}
+
+/* Estilos para modal de oferta en subastas promovidas */
+.oferta-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.oferta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.oferta-nombre {
+    color: aliceblue;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0;
+}
+
+.oferta-item label {
+    color: #ccc;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.precio-mostrar {
+    background-color: #1f1f1f;
+    color: #6a306b;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    border: 2px solid #6a306b;
+}
+
+.oferta-input {
+    background-color: #1f1f1f;
+    color: aliceblue;
+    border: 2px solid #6a306b;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.oferta-input:focus {
+    border-color: #934394;
+    background-color: #2a2a2a;
+}
+
+.oferta-input::placeholder {
+    color: #666;
+}
+
+.botones-oferta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-ofertar {
+    background-color: #27ae60;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-ofertar:hover {
+    background-color: #229954;
+}
+
+.btn-cancelar-oferta {
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.btn-cancelar-oferta:hover {
+    background-color: #c0392b;
+}
+
+.modal .close-oferta {
+    width: 100%;
+    background-color: #383838;
+    color: aliceblue;
+    padding: 12px 20px;
+    border: 2px solid #5e5e5e;
+    margin: 0;
+}
+
+/* Estilos para validación de formularios */
+.form-control {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+}
+
+.form-control input {
+    background-color: #1f1f1f;
+    color: aliceblue;
+    border: 2px solid #6a306b;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-control input:focus {
+    border-color: #934394;
+    background-color: #2a2a2a;
+}
+
+.form-control small {
+    color: #e74c3c;
+    font-size: 12px;
+    min-height: 14px;
+    display: block;
+}
+
+.form-control.error input {
+    border-color: #e74c3c;
+}
+
+.form-control.error small {
+    color: #e74c3c;
+}
+
+.form-control.exito input {
+    border-color: #27ae60;
+}
+
+.form-control.exito small {
+    color: #27ae60;
+}

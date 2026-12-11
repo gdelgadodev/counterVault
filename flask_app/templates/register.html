@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta Counter Vault</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='basepagina.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+{% include "_encabezado_publico.html" %}
+    
+    <h1>Counter Vault</h1>
+    <h3>Crea tu cuenta para acceder al sitio</h3>
+    
+    <div>
+        <form action="{{ url_for('registro') }}" method="post" id="form" class="form">
+            <div class="form-control{% if errores.get('usuario') %} error{% endif %}">
+                <label for="register_username">Nombre de Usuario:</label>
+                <input type="text" id="register_username" name="usuario" value="{{ datos.get('usuario', '') }}" placeholder="Sin espacios ni caracteres especiales">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('usuario', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('mail') %} error{% endif %}">
+                <label for="register_email">Correo electrónico:</label>
+                <input type="email" id="register_email" name="mail" value="{{ datos.get('mail', '') }}" placeholder="example@email.com">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('mail', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('clave') %} error{% endif %}">
+                <label for="register_password">Contraseña:</label>
+                <input type="password" id="register_password" name="clave" placeholder="Mín. 8 caracteres">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('clave', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('clave2') %} error{% endif %}">
+                <label for="register_password_confirm">Confirmar Contraseña:</label>
+                <input type="password" id="register_password_confirm" name="clave2" placeholder="Repite tu contraseña">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('clave2', 'Error') }}</small>
+            </div>
+
+            <div class="botones-container">
+                <a href="{{ url_for('login') }}" class="boton_atras">Volver</a>
+                <a href="{{ url_for('dashboard') }}" class="boton_crear_cuenta" onclick="return enviarSiEsValido()">Crear Cuenta</a>
+            </div>
+        </form>
+    </div>
+    
+    <script src="{{ url_for('static', filename='Javascripts/validation_register.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/enviar_formulario.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/registro_fetch.js') }}"></script>
+</body>
+
+</html>

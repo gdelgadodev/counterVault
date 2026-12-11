@@ -1,0 +1,18 @@
+{# Contenido de <div class="showroom"> en el inventario: las dos secciones.
+   Flask también devuelve este fragmento cuando filtros_fetch.js pide resultados. #}
+                <div class="showroom-section subastas-promovidas">
+                    <h2>Subastas Promovidas</h2>
+                    <div class="container">
+{% for subasta in promovidas %}
+{% include "_tarjeta_promovida.html" %}
+{% endfor %}
+                    </div>
+                </div>
+                <div class="showroom-section mis-subastas">
+                    <h2>Mis Subastas</h2>
+                    <div class="container">
+{% for subasta in mis_subastas %}
+{% include "_tarjeta_mi_subasta.html" %}
+{% endfor %}
+                    </div>
+                </div>

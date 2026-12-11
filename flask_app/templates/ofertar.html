@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='basepagina.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='ofertar.css') }}">
+</head>
+
+<body>
+{% include "_encabezado.html" %}
+
+    <div>
+        <div><img src="{{ url_for('static', filename=subasta['rutaImagen']) }}" alt=""></div>
+        <div data-segundos="{{ subasta['segundos'] }}">Tiempo Restante: {{ subasta['tiempo_texto'] }}</div>
+        <div><label for="offer_price">Tu oferta</label></div>
+        <div><input type="text" name="ofertaPrecio" id="offer_price" placeholder="minimum price: {{ subasta['oferta_minima_texto'] }}$"></div>
+
+        <div>
+            <a href="{{ url_for('inventario') }}" class="boton_ofertar" data-id="{{ subasta['id'] }}" onclick="return ofertarDesdePagina(this)">Ofertar</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/ofertar_pagina.js') }}"></script>
+</body>
+
+</html>

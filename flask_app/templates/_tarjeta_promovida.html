@@ -1,0 +1,37 @@
+{# Tarjeta de "Subastas Promovidas" (mismo HTML que inventory.html original). #}
+                    <div class="armaOfertar" data-id="{{ subasta['id'] }}" data-segundos="{{ subasta['segundos'] }}" data-precio="{{ subasta['precio_texto'] }}">
+                        <div class="NomEstadoArma">
+                            <p>{{ subasta['titulo'] }}</p>
+                        </div>
+                        <img class="skin-image" src="{{ url_for('static', filename=subasta['rutaImagen']) }}" alt="{{ subasta['nombre'] }}">
+                        <div class="PrecioTiempoArma">
+                            <p>{{ subasta['precio_texto'] }} {{ subasta['tiempo_texto'] }}</p>
+                        </div>
+                        <button class="open">+</button>
+                        <div class="modal-container">
+                            <div class="modal">
+                                <h2>Realizar Oferta</h2>
+                                <div class="oferta-contenido">
+                                    <div class="oferta-item">
+                                        <p class="oferta-nombre">{{ subasta['titulo'] }}</p>
+                                    </div>
+                                    <div class="oferta-item">
+                                        <label>Precio Actual:</label>
+                                        <div class="precio-mostrar">{{ subasta['precio_texto'] }}</div>
+                                    </div>
+                                    <div class="oferta-item">
+                                        <label>Tu Oferta (mínimo: ${{ subasta['oferta_minima_texto'] }}):</label>
+                                        <div class="form-control">
+                                            <input type="number" class="oferta-input" min="{{ subasta['oferta_minima_texto'] }}" placeholder="${{ subasta['oferta_minima_texto'] }}" value="">
+                                            <small></small>
+                                        </div>
+                                    </div>
+                                    <div class="botones-oferta">
+                                        <button class="btn-ofertar">Ofertar</button>
+                                        <button class="btn-cancelar-oferta">Cancelar</button>
+                                        <button class="close-oferta">Cerrar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>

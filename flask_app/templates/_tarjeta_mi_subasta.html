@@ -1,0 +1,21 @@
+{# Tarjeta de "Mis Subastas" (mismo HTML que inventory.html original). #}
+                    <div class="armaOfertar" data-id="{{ subasta['id'] }}" data-segundos="{{ subasta['segundos'] }}" data-precio="{{ subasta['precio_texto'] }}">
+                        <div class="NomEstadoArma">
+                            <p>{{ subasta['titulo'] }}</p>
+                        </div>
+                        <img class="skin-image" src="{{ url_for('static', filename=subasta['rutaImagen']) }}" alt="{{ subasta['nombre'] }}">
+                        <div class="PrecioTiempoArma">
+                            <p>{{ subasta['precio_texto'] }} {{ subasta['tiempo_texto'] }}</p>
+                        </div>
+                        <button class="cancel">Cancelar Subasta</button>
+                        <div class="confirmation-modal">
+                            <div class="confirmation-content">
+                                <h2>¿Está seguro?</h2>
+                                <p>{{ subasta['titulo'] }}</p>
+                                <div class="confirmation-buttons">
+                                    <button class="confirm">Sí</button>
+                                    <button class="cancel-modal">Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>

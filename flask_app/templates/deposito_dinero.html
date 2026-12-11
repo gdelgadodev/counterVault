@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposita tu dinero</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='basepagina.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='deposito_dinero.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+{% include "_encabezado.html" %}
+    
+    <h1>Depositar fondos</h1>
+    <h3>Completa tu información de pago</h3>
+    
+    <div>
+        <form action="{{ url_for('deposito') }}" method="post" id="form" class="form">
+            <div class="form-control{% if errores.get('po') %} error{% endif %}">
+                <label for="payment_option">Forma de Pago</label>
+                <select name="po" id="payment_option" title="Seleccionar">
+                    <option value="0" disabled selected>Seleccionar</option>
+                    <option value="MasterCard">MasterCard</option>
+                    <option value="Visa">Visa</option>
+                </select>
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('po', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('cc') %} error{% endif %}">
+                <label for="cc_number">Número de Tarjeta</label>
+                <input type="text" name="cc" id="cc_number" placeholder="XXXX XXXX XXXX XXXX">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('cc', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('fechaVencimiento') %} error{% endif %}">
+                <label for="cc_exp_date">Fecha de Caducidad</label>
+                <input type="text" name="fechaVencimiento" id="cc_exp_date" placeholder="mm/aa">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('fechaVencimiento', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('cod_seguridad') %} error{% endif %}">
+                <label for="cc_sec_code">Código de Seguridad</label>
+                <input type="text" name="cod_seguridad" id="cc_sec_code" placeholder="CVV">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('cod_seguridad', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('tarj_titular') %} error{% endif %}">
+                <label for="cc_holder">Titular de la Tarjeta</label>
+                <input type="text" name="tarj_titular" id="cc_holder" placeholder="Nombre completo">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('tarj_titular', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('tarj_pais') %} error{% endif %}">
+                <label for="cc_country">País</label>
+                <input type="text" name="tarj_pais" id="cc_country" placeholder="Tu país">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('tarj_pais', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('tarj_codpostal') %} error{% endif %}">
+                <label for="cc_postalcode">Código Postal</label>
+                <input type="text" name="tarj_codpostal" id="cc_postalcode" placeholder="Código postal">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('tarj_codpostal', 'Error') }}</small>
+            </div>
+
+            <div class="form-control{% if errores.get('tarj_monto') %} error{% endif %}">
+                <label for="cc_amount">Monto a Depositar</label>
+                <input type="number" name="tarj_monto" id="cc_amount" value="{{ datos.get('tarj_monto', '') }}" placeholder="Monto">
+                <i class="fas fa-check-circle"></i>
+                <i class="fas fa-exclamation-circle"></i>
+                <small>{{ errores.get('tarj_monto', 'Error') }}</small>
+            </div>
+
+            <div class="form-control checkbox-control">
+                <input type="checkbox" name="guardar_tar_info" id="save_cc_info">
+                <label for="save_cc_info">Guardar información de la tarjeta para próximas compras</label>
+            </div>
+
+            <div class="botones-container">
+                <a href="{{ url_for('dashboard') }}" class="boton_atras">Atrás</a>
+                <a href="{{ url_for('pago_exitoso') }}" class="boton_continuar" onclick="return enviarSiEsValido()">Continuar</a>
+            </div>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='Javascripts/validate_pago.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/enviar_formulario.js') }}"></script>
+</body>
+
+</html>

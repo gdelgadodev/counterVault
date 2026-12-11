@@ -1,0 +1,54 @@
+{# Tarjetas del dashboard. Mismo HTML que las tarjetas escritas a mano en el
+   dashboard.html original; Jinja repite una por cada subasta.
+   Flask también devuelve este fragmento cuando filtros_fetch.js pide resultados. #}
+{% for subasta in subastas %}
+                    <div class="armaOfertar" data-id="{{ subasta['id'] }}" data-segundos="{{ subasta['segundos'] }}" data-precio="{{ subasta['precio_texto'] }}">
+                        <div class="NomEstadoArma">
+                            <p>{{ subasta['titulo'] }}</p>
+                        </div>
+                        <img class="skin-image" src="{{ url_for('static', filename=subasta['rutaImagen']) }}"
+                            alt="Imagen no encontrada - {{ subasta['nombre'] }}">
+                        <div class="PrecioTiempoArma">
+                            <p>{{ subasta['precio_texto'] }} {{ subasta['tiempo_texto'] }}</p>
+                        </div>
+
+                        <button class="open">Ofertar</button>
+
+                        <div class="modal-container">
+                            <div class="modal" id="modal-{{ subasta['id'] }}">
+                                <div>
+                                    <h1>{{ subasta['nombre'] }}</h1>
+                                    <p>
+                                        <img class="skin-image" src="{{ url_for('static', filename=subasta['rutaImagen']) }}" alt="">
+                                    </p>
+                                    <p>Estado de desgaste: {{ subasta['abreviatura'] }}</p>
+                                    <p>Float: {{ subasta['float_texto'] }}</p>
+                                    <p>Tipo de Arma: {{ subasta['tipoArma'] }}</p>
+                                    <p>Rareza: {{ subasta['rareza'] }}</p>
+
+                                    <div class="form-control">
+                                        <label for="ofertaUsuario">Tu oferta:</label>
+                                        <div>
+                                            <input type="text" placeholder="Oferta mínima: ${{ subasta['oferta_minima_texto'] }}" data-minimo="{{ subasta['oferta_minima'] }}">
+                                        </div>
+                                        <i class="fas fa-check-circle"></i>
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <small>Error</small>
+                                    </div>
+
+                                    <table>
+                                        <tr>
+                                            <td>
+                                                <button class="close">Cerrar</button>
+                                            </td>
+                                            <td>
+                                                <button class="continue" onclick="return ofertarConFetch(this)"
+                                                    data-modal="modal-{{ subasta['id'] }}" data-id="{{ subasta['id'] }}">Continuar</button>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+{% endfor %}

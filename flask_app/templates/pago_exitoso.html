@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago Exitoso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='basepagina.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='pago_exitoso.css') }}">
+</head>
+
+<body>
+{% include "_encabezado.html" %}
+
+    <h2>Pago Exitoso!</h2>
+    <div>
+        <div><img src="{{ url_for('static', filename='images/tick.png') }}" alt="Tick"></div>
+        <div>
+            <a href="{{ url_for('inventario') }}" class="boton_continuar">Continuar</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
