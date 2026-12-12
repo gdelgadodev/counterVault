@@ -30,7 +30,6 @@ SQL_PRECIO_ACTUAL = """COALESCE((SELECT MAX(oferta.valor) FROM oferta
 
 def buscar_usuario_por_mail(mail):
     """Retorna (usuario, consulta_ok).
-
     usuario es None si no hay nadie con ese mail; consulta_ok es False si no
     se pudo consultar la base.
     """
@@ -51,7 +50,6 @@ def buscar_usuario_por_mail(mail):
 
 def existe_usuario(campo, valor):
     """True si ya hay un usuario con ese nombre ('usuario') o mail ('mail').
-
     Retorna None si el campo no es válido o si falló la consulta.
     """
     existe = None

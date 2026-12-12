@@ -130,7 +130,7 @@ CREATE TABLE `transaccion_saldo` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- ---------------------------------------------------------------------
--- Datos de ejemplo (basados en DB/consultas_countervault.sql)
+-- Datos de ejemplo
 -- ---------------------------------------------------------------------
 
 INSERT INTO estado_arma (id, estado, float_wear) VALUES
@@ -144,7 +144,7 @@ INSERT INTO pais (id, nombre) VALUES
 (1, 'Argentina'), (2, 'Brasil'), (3, 'Chile'), (4, 'Colombia'),
 (5, 'México'), (6, 'Peru'), (7, 'Venezuela'), (8, 'Uruguay');
 
--- Mismos usuarios y contraseñas de ejemplo que el script original.
+
 INSERT INTO usuario (id, mail, `contraseña`, nombreDeUsuario) VALUES
 (1, 'juanperez@example.com', 'password123', 'JuanPerez'),
 (2, 'mariagomez@example.com', 'password456', 'MariaGomez'),
@@ -155,9 +155,7 @@ INSERT INTO usuario (id, mail, `contraseña`, nombreDeUsuario) VALUES
 (7, 'miguelsanchez@example.com', 'password432', 'MiguelSanchez'),
 (8, 'lauragarcia@example.com', 'password765', 'LauraGarcia');
 
--- Las 8 armas originales (nombre con el formato de las tarjetas del HTML,
--- float tomado de los modales de dashboard.html) + las 6 imágenes que ya
--- estaban en images/ pero no tenían subasta.
+
 INSERT INTO armas (id, estado_id, nombre, tipoArma, rareza, rutaImagen, arma, floatValor) VALUES
 (1, 1, 'AWP - Asiimov', 'Rifles', 'Covert', 'images/Skins CS2/Rifles/AWP/awpasiimov.png', 'AWP', 0.013412),
 (2, 3, 'AK-47 - Fire Serpent', 'Rifles', 'Covert', 'images/Skins CS2/Rifles/AK-47/AK47 fire serpent.png', 'AK-47', 0.313412),
@@ -174,8 +172,7 @@ INSERT INTO armas (id, estado_id, nombre, tipoArma, rareza, rutaImagen, arma, fl
 (13, 3, 'Galil AR - Eco', 'Rifles', 'Classified', 'images/Skins CS2/Rifles/GALIL-AR/Galil eco.png', 'GALIL-AR', 0.162),
 (14, 4, 'SG 553 - Integrale', 'Rifles', 'Covert', 'images/Skins CS2/Rifles/SG/SG integrale.png', 'SG', 0.391);
 
--- precioMinimo = oferta mínima de cada modal del HTML original.
--- tiempo = fecha de fin, relativa a hoy (ajuste 5).
+
 INSERT INTO subasta (id, arma_id, precioMinimo, tiempo, estado, usuario_id) VALUES
 (1, 1, 46.0, NOW() + INTERVAL 1 DAY, 'Activa', 1),
 (2, 2, 900.0, NOW() + INTERVAL 2 DAY, 'Activa', 2),
@@ -192,8 +189,7 @@ INSERT INTO subasta (id, arma_id, precioMinimo, tiempo, estado, usuario_id) VALU
 (13, 13, 8.0, NOW() + INTERVAL 1 DAY, 'Activa', 5),
 (14, 14, 12.0, NOW() + INTERVAL 7 DAY, 'Activa', 6);
 
--- En el script original cada usuario ofertaba en SU PROPIA subasta;
--- la app no lo permite, así que las ofertas de ejemplo son de otro usuario.
+
 INSERT INTO oferta (id, usuario_id, subasta_id, valor) VALUES
 (1, 2, 1, 46.0),
 (2, 3, 2, 900.0),
@@ -203,9 +199,7 @@ INSERT INTO oferta (id, usuario_id, subasta_id, valor) VALUES
 (6, 8, 7, 100.0),
 (7, 7, 8, 20.0);
 
--- Mismas transacciones que el script original. Las de ejemplo dejan
--- saldos chicos o negativos, así que se suma un ingreso a cada usuario
--- para poder probar las ofertas.
+
 INSERT INTO transaccion_saldo (id, tipo, valor, usuario_id) VALUES
 (1, 'Ingreso', 1000.0, 1),
 (2, 'Gastos', 46.0, 1),
