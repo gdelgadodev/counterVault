@@ -80,6 +80,33 @@ function validarCampos() {
 
 
 
+function validarSelecciones() {
+    const mensajes = [];
+
+    if (seleccionSubasta.tipo_arma === "" || seleccionSubasta.arma === "") {
+        mensajes.push("Elegí un tipo de arma y un arma.");
+    }
+
+    if (seleccionSubasta.estado === "") {
+        mensajes.push("Elegí el estado del arma.");
+    }
+
+    if (seleccionSubasta.rareza === "") {
+        mensajes.push("Elegí el tipo de skin.");
+    }
+
+    if (archivoImagen.files.length === 0) {
+        mensajes.push("Elegí una imagen de la skin.");
+    }
+
+    if (mensajes.length > 0) {
+        alert(mensajes.join("\n"));
+    }
+
+    return mensajes.length === 0;
+}
+
+
 // Muestra los errores que devolvió Flask, cada uno en su campo.
 function mostrarErroresServidor(errores) {
     const camposConSmall = {
