@@ -34,6 +34,17 @@ function actualizarTarjeta(tarjeta, datos) {
 }
 
 
+// Después de ofertar, Flask manda el saldo nuevo (la oferta queda reservada).
+// Se escribe en el menú Perfil del encabezado, sin recargar la página.
+function actualizarSaldoEncabezado(datos) {
+    const enlaceSaldo = document.getElementById("saldo_encabezado");
+
+    if (enlaceSaldo !== null && datos["saldo_texto"] !== undefined) {
+        enlaceSaldo.textContent = "Saldo: " + datos["saldo_texto"];
+    }
+}
+
+
 async function consultarPrecios() {
     const tarjetas = document.querySelectorAll(".armaOfertar[data-id]");
     const ids = [];

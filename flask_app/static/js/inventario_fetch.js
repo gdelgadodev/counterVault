@@ -36,6 +36,8 @@ async function enviarOfertaInventario(evento) {
             actualizarTarjeta(tarjeta, datos);
         }
 
+        actualizarSaldoEncabezado(datos);
+
         if (datos["exito"]) {
             input.value = "";
             formControl.className = "form-control";

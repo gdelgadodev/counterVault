@@ -1,43 +1,8 @@
--- =====================================================================
--- CounterVault - Base de datos para la app Flask
--- =====================================================================
--- Este script NO modifica la base original `countervault` ni los
--- archivos DB/countervault.sql y DB/consultas_countervault.sql.
--- Crea una base aparte, `countervault_flask`, con las MISMAS tablas y
--- columnas que diseñaron, más estos ajustes (todos explicados en
--- CAMBIOS.md):
---
---   1. Claves foráneas de `usuario` dadas vuelta: en el script original
---      `usuario.id` apuntaba a `subasta.usuario_id`, `oferta.usuario_id`,
---      etc. Eso impide registrar un usuario nuevo (MariaDB exige que ya
---      exista una subasta de ese usuario). Acá son al revés:
---      `subasta.usuario_id` -> `usuario.id`, y lo mismo en oferta,
---      datos_pago y transaccion_saldo.
---   2. `armas` suma dos columnas que la interfaz ya pedía:
---        - `arma`: el modelo (AWP, AK-47, KARAMBIT...), para el filtro
---          "Tipos de Arma" y el formulario de Crear Subasta.
---        - `floatValor`: el float de la skin (el modal lo muestra y el
---          filtro/slider de Float lo usa).
---   3. `usuario.mail` y `usuario.nombreDeUsuario` son UNIQUE (no puede
---      haber dos cuentas con el mismo mail o nombre).
---   4. Las contraseñas siguen en texto plano, como en su script y como
---      en los ejemplos de la cátedra (08_turnos_integrado). Ver CAMBIOS.md.
---   5. Las fechas de fin de las subastas de ejemplo son relativas a hoy
---      (NOW() + N días); las originales (junio/julio 2026) ya vencieron.
---   6. No se cargan datos de tarjetas en `datos_pago` (la tabla existe
---      igual). Ver CAMBIOS.md.
---
--- Uso (XAMPP / phpMyAdmin): pestaña "Importar" y elegir este archivo,
--- o desde consola:  mysql -u root < countervault_flask.sql
--- =====================================================================
 
 DROP DATABASE IF EXISTS countervault_flask;
 CREATE DATABASE countervault_flask CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE countervault_flask;
 
--- ---------------------------------------------------------------------
--- Tablas (mismas columnas que DB/countervault.sql salvo lo indicado)
--- ---------------------------------------------------------------------
 
 CREATE TABLE `estado_arma` (
   `id` int(11) NOT NULL AUTO_INCREMENT,

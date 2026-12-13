@@ -1,8 +1,4 @@
-// Filtros del sidebar con fetch(). Al elegir una opción de Estado, Tipos de
-// Arma o Rareza, o al soltar un slider, se piden a Flask las subastas que
-// cumplen los filtros. Flask responde HTML parcial (las tarjetas armadas con
-// Jinja) y acá solo se inserta en la página.
-// filtros.js (original) sigue mostrando el valor de los sliders y abriendo el sidebar.
+
 
 const filtrosElegidos = {
     estado: "",
@@ -117,7 +113,6 @@ function elegirOpcionFiltro(evento) {
     const enlaceTitulo = lista.querySelector("li > a");
     let numeroLista = 0;
 
-    // Los enlaces tienen href="": sin esto la página se recargaría.
     evento.preventDefault();
 
     for (let indice = 0; indice < listasFiltro.length; indice += 1) {
@@ -141,7 +136,6 @@ function iniciarFiltros() {
         enlaces[indice].addEventListener("click", elegirOpcionFiltro);
     }
 
-    // "change" ocurre al soltar el slider (filtros.js ya usa "input" para el número).
     sliderPrecioFiltro.addEventListener("change", consultarFiltros);
     sliderFloatFiltro.addEventListener("change", consultarFiltros);
 }

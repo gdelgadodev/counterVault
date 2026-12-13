@@ -1,6 +1,4 @@
-{# Tarjetas del dashboard. Mismo HTML que las tarjetas escritas a mano en el
-   dashboard.html original; Jinja repite una por cada subasta.
-   Flask también devuelve este fragmento cuando filtros_fetch.js pide resultados. #}
+
 {% for subasta in subastas %}
                     <div class="armaOfertar" data-id="{{ subasta['id'] }}" data-segundos="{{ subasta['segundos'] }}" data-precio="{{ subasta['precio_texto'] }}">
                         <div class="NomEstadoArma">

@@ -235,6 +235,7 @@ def ofertar_subasta(id):
     datos = getRequest()
     estado_http = 200
     subasta = None
+    saldo_nuevo = ""
 
     if not usuario_conectado():
         exito = False
@@ -243,11 +244,16 @@ def ofertar_subasta(id):
     else:
         exito, mensaje = controller.ofertar(session["usuario_id"], id, datos.get("oferta", ""))
         subasta = controller.obtener_subasta(id)
+        saldo_nuevo = controller.saldo_texto(session["usuario_id"])
 
         if not exito:
             estado_http = 400
 
     resultado = {"exito": exito, "mensaje": mensaje}
+
+    if saldo_nuevo != "":
+        # Saldo después de ofertar, para actualizar el encabezado sin recargar.
+        resultado["saldo_texto"] = saldo_nuevo
 
     if subasta is not None:
         resultado["precio_texto"] = subasta["precio_texto"]

@@ -42,6 +42,8 @@ async function enviarOferta(boton, modal, input, formControl, small) {
             actualizarTarjeta(tarjeta, datos);
         }
 
+        actualizarSaldoEncabezado(datos);
+
         if (datos["exito"]) {
             setSuccessFor(formControl, small);
             small.innerText = datos["mensaje"];
@@ -75,9 +77,7 @@ function ofertarConFetch(boton) {
 }
 
 
-// Cuando filtros_fetch.js reemplaza las tarjetas, las nuevas no tienen los
-// eventos que botonAgregarOferta.js agregó al cargar la página.
-// Esta función se los agrega usando las MISMAS funciones de ese archivo.
+
 function prepararTarjetas(contenedor) {
     const botonesAbrir = contenedor.querySelectorAll(".open");
     const botonesCerrarModal = contenedor.querySelectorAll(".close");

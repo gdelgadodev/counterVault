@@ -84,15 +84,29 @@ def insertar_usuario(mail, clave, nombre):
 # ---------------------------------------------------------------------------
 
 def consultar_saldo(usuario_id):
-    """Saldo = suma de 'Ingreso' menos suma de 'Gastos'. None si falló."""
+    """Saldo disponible = Ingresos - Gastos - ofertas reservadas. None si falló.
+
+    Una oferta queda reservada (baja el saldo) mientras sea la más alta de una
+    subasta que no fue cancelada. Si otro la supera o cancelan la subasta, deja
+    de restar y la plata vuelve sola al saldo.
+    """
     sql = """
         SELECT
             COALESCE(SUM(CASE WHEN tipo = 'Ingreso' THEN valor ELSE 0 END), 0)
-          - COALESCE(SUM(CASE WHEN tipo = 'Gastos' THEN valor ELSE 0 END), 0) AS saldo
+          - COALESCE(SUM(CASE WHEN tipo = 'Gastos' THEN valor ELSE 0 END), 0)
+          - (SELECT COALESCE(SUM(oferta.valor), 0)
+             FROM oferta
+             INNER JOIN subasta ON oferta.subasta_id = subasta.id
+             WHERE oferta.usuario_id = %s
+               AND subasta.estado = 'Activa'
+               AND oferta.id = (SELECT mejor.id FROM oferta AS mejor
+                                WHERE mejor.subasta_id = oferta.subasta_id
+                                ORDER BY mejor.valor DESC, mejor.id DESC
+                                LIMIT 1)) AS saldo
         FROM transaccion_saldo
         WHERE usuario_id = %s
     """
-    filas = selectDB(CONFIG_DB, sql, (usuario_id,), dictionary=True)
+    filas = selectDB(CONFIG_DB, sql, (usuario_id, usuario_id), dictionary=True)
     saldo = None
 
     if filas:
@@ -221,6 +235,23 @@ def insertar_oferta(usuario_id, subasta_id, valor):
     sql = "INSERT INTO oferta (usuario_id, subasta_id, valor) VALUES (%s, %s, %s)"
     filas_insertadas = insertDB(CONFIG_DB, sql, (usuario_id, subasta_id, valor))
     return filas_insertadas
+
+
+def buscar_mejor_oferta(subasta_id):
+    """La oferta más alta de una subasta: {usuario_id, valor}, o None si no hay."""
+    sql = """
+        SELECT usuario_id, valor FROM oferta
+        WHERE subasta_id = %s
+        ORDER BY valor DESC, id DESC
+        LIMIT 1
+    """
+    filas = selectDB(CONFIG_DB, sql, (subasta_id,), dictionary=True)
+    mejor = None
+
+    if filas:
+        mejor = filas[0]
+
+    return mejor
 
 
 def cancelar_subasta(usuario_id, subasta_id):

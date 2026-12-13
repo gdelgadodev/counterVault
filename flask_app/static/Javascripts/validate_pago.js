@@ -6,7 +6,7 @@ const cc_titular = document.getElementById('cc_holder');
 const cc_country = document.getElementById('cc_country');
 const cc_postalcode = document.getElementById('cc_postalcode');
 
-/*Función principal que valida todos los campos del formulario*/
+
 function validateForm() {
     const payment_optionValor = payment_option.value.trim();
     const numTarjValor = numTarj.value.trim();

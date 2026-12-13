@@ -2,8 +2,6 @@
 
 import mysql.connector
 
-# Marcadores: %s usa tuplas/listas y %(nombre)s usa diccionarios;
-# no usar %d ni %f.
 
 def _conectar(configDB):
     conexion = mysql.connector.connect(

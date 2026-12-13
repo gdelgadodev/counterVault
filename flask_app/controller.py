@@ -418,6 +418,12 @@ def ofertar(usuario_id, subasta_id, texto_oferta):
         mensaje = "El monto mínimo es $" + subasta["oferta_minima_texto"]
     else:
         saldo = model.consultar_saldo(usuario_id)
+        mejor = model.buscar_mejor_oferta(subasta_id)
+
+        # Si la oferta más alta ya es tuya, esa plata está reservada en esta
+        # misma subasta: al subirla se libera, así que cuenta como disponible.
+        if saldo is not None and mejor is not None and mejor["usuario_id"] == usuario_id:
+            saldo = saldo + float(mejor["valor"])
 
         if saldo is None:
             mensaje = "No se pudo consultar tu saldo."
