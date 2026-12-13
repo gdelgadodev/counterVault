@@ -139,20 +139,20 @@ INSERT INTO armas (id, estado_id, nombre, tipoArma, rareza, rutaImagen, arma, fl
 
 
 INSERT INTO subasta (id, arma_id, precioMinimo, tiempo, estado, usuario_id) VALUES
-(1, 1, 46.0, NOW() + INTERVAL 1 DAY, 'Activa', 1),
-(2, 2, 900.0, NOW() + INTERVAL 2 DAY, 'Activa', 2),
-(3, 3, 12600.0, NOW() + INTERVAL 3 DAY, 'Activa', 3),
-(4, 4, 2390.0, NOW() + INTERVAL 30 HOUR, 'Activa', 4),
-(5, 5, 130.0, NOW() + INTERVAL 20 HOUR, 'Activa', 5),
-(6, 6, 190.0, NOW() + INTERVAL 4 DAY, 'Activa', 6),
-(7, 7, 100.0, NOW() + INTERVAL 12 HOUR, 'Activa', 7),
-(8, 8, 20.0, NOW() + INTERVAL 5 DAY, 'Activa', 8),
-(9, 9, 450.0, NOW() + INTERVAL 6 DAY, 'Activa', 1),
-(10, 10, 210.0, NOW() + INTERVAL 2 DAY, 'Activa', 2),
-(11, 11, 1500.0, NOW() + INTERVAL 3 DAY, 'Activa', 3),
-(12, 12, 35.0, NOW() + INTERVAL 18 HOUR, 'Activa', 4),
-(13, 13, 8.0, NOW() + INTERVAL 1 DAY, 'Activa', 5),
-(14, 14, 12.0, NOW() + INTERVAL 7 DAY, 'Activa', 6);
+(1, 1, 46.0, NOW() + INTERVAL 20 DAY, 'Activa', 1),
+(2, 2, 900.0, NOW() + INTERVAL 25 DAY, 'Activa', 2),
+(3, 3, 12600.0, NOW() + INTERVAL 30 DAY, 'Activa', 3),
+(4, 4, 2390.0, NOW() + INTERVAL 18 DAY, 'Activa', 4),
+(5, 5, 130.0, NOW() + INTERVAL 16 DAY, 'Activa', 5),
+(6, 6, 190.0, NOW() + INTERVAL 27 DAY, 'Activa', 6),
+(7, 7, 100.0, NOW() + INTERVAL 15 DAY, 'Activa', 7),
+(8, 8, 20.0, NOW() + INTERVAL 22 DAY, 'Activa', 8),
+(9, 9, 450.0, NOW() + INTERVAL 29 DAY, 'Activa', 1),
+(10, 10, 210.0, NOW() + INTERVAL 19 DAY, 'Activa', 2),
+(11, 11, 1500.0, NOW() + INTERVAL 24 DAY, 'Activa', 3),
+(12, 12, 35.0, NOW() + INTERVAL 17 DAY, 'Activa', 4),
+(13, 13, 8.0, NOW() + INTERVAL 21 DAY, 'Activa', 5),
+(14, 14, 12.0, NOW() + INTERVAL 28 DAY, 'Activa', 6);
 
 
 INSERT INTO oferta (id, usuario_id, subasta_id, valor) VALUES

@@ -264,6 +264,19 @@ def cancelar_subasta(usuario_id, subasta_id):
     return filas_actualizadas
 
 
+def seleccionar_subastas_vencidas():
+    """Ids de las subastas que siguen 'Activa' pero ya pasaron su fecha de fin."""
+    sql = "SELECT id FROM subasta WHERE estado = 'Activa' AND tiempo <= NOW()"
+    filas = selectDB(CONFIG_DB, sql, None, dictionary=True)
+    return filas
+
+
+def actualizar_fin_subasta(subasta_id, fecha_fin):
+    sql = "UPDATE subasta SET tiempo = %s WHERE id = %s"
+    filas_actualizadas = updateDB(CONFIG_DB, sql, (fecha_fin, subasta_id))
+    return filas_actualizadas
+
+
 def insertar_arma(nombre, tipo, rareza, ruta_imagen, arma, valor_float, estado):
     """El estado_id se toma de estado_arma según el nombre del estado."""
     sql = """

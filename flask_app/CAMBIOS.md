@@ -183,9 +183,9 @@ terminal donde corre `python run.py`.
 - **Precio de una subasta** = la oferta más alta o, si todavía no hay ofertas,
   el `precioMinimo`. **Oferta mínima** = `precioMinimo` si no hay ofertas, o la
   mejor oferta + $1 (como en el HTML original: $45 → mínimo $46).
-- **Para ofertar hay que tener saldo** mayor o igual a la oferta. El saldo es
-  la suma de los "Ingreso" menos la de los "Gastos" de `transaccion_saldo`. Por
-  ahora ofertar no descuenta saldo (ver Pendientes).
+- **Para ofertar hay que tener saldo** mayor o igual a la oferta. El saldo
+  disponible es la suma de los "Ingreso" menos la de los "Gastos" de
+  `transaccion_saldo`, **menos las ofertas reservadas** (ver la sección 8).
 - **Una subasta está activa** si su estado es 'Activa' y su `tiempo` (fecha de
   fin) todavía no pasó. Al cancelarla queda en 'Cancelada'.
 - **Crear Subasta:** el float tiene que corresponder al estado elegido (por
@@ -212,9 +212,9 @@ terminal donde corre `python run.py`.
   `check_password_hash` en el login).
 - **Recuperar contraseña** no tiene lógica: el formulario no pide el correo y
   no hay envío de mails. Valida como antes y vuelve al login.
-- **Cierre de subastas:** cuando una subasta termina, deja de mostrarse, pero
-  no se le cobra al ganador ni se le paga al vendedor (no se generan
-  "Gastos" / "Ingreso").
+- **Cierre de subastas:** cuando una subasta termina, deja de mostrarse. La
+  oferta ganadora sigue reservada en el saldo del ganador (no vuelve), pero no
+  se le paga al vendedor (no se genera su "Ingreso").
 - **Menú "Gloves"**: en el HTML original lista cuchillos (BAYONET, KARAMBIT…),
   así que filtrar por Gloves → KARAMBIT no devuelve nada. Lo dejé como estaba.
 - `static/Javascripts/countdowns.js` y `validation_crear_subasta.js` quedaron
@@ -239,3 +239,62 @@ mismo esquema (solo para las pruebas, no se entrega). Probé:
 
 Lo único que no se pudo probar acá es la conexión a un MySQL real. Al
 ejecutarlo en XAMPP, conviene repetir el recorrido de la sección 5.
+
+## 8. Cambio posterior: ofertar descuenta el saldo
+
+**Qué hace:** cuando ofertás, el saldo del encabezado baja por el monto de la
+oferta, en el momento y sin recargar. Si otro usuario te supera, o si el dueño
+cancela la subasta, la plata vuelve sola a tu saldo.
+
+**Cómo funciona:** la oferta queda **reservada**. No se escriben filas nuevas
+en `transaccion_saldo`: el saldo se calcula restando las ofertas del usuario
+que hoy son **la más alta** de una subasta que **no fue cancelada**. Así no
+hace falta registrar devoluciones, y vale también para las ofertas que ya
+estaban en la base. Si subís tu propia oferta, solo queda reservada la nueva.
+
+**Archivos que cambiaron:**
+
+| Archivo | Cambio |
+|---|---|
+| `model.py` | `consultar_saldo()` resta las ofertas reservadas. Nueva `buscar_mejor_oferta(subasta_id)`. |
+| `controller.py` | `ofertar()`: si la oferta más alta ya es tuya, ese monto cuenta como disponible al subirla. |
+| `route.py` | `/subastas/<id>/ofertar` también devuelve `saldo_texto` en el JSON. |
+| `templates/_encabezado.html` | Se agregó `id="saldo_encabezado"` al enlace del saldo (solo el atributo; no cambia cómo se ve). |
+| `static/js/precios_en_vivo.js` | Nueva `actualizarSaldoEncabezado(datos)`: escribe el saldo nuevo en el encabezado. |
+| `static/js/ofertas_fetch.js` y `static/js/inventario_fetch.js` | Llaman a `actualizarSaldoEncabezado(datos)` después de ofertar. |
+
+**Probado:** las 50 pruebas anteriores y 11 nuevas (ofertar baja el saldo,
+subir tu propia oferta, que otro te supere, saldo insuficiente, cancelar la
+subasta). La consulta del saldo también se probó en el MariaDB de XAMPP.
+
+## 9. Cambio posterior: las subastas de ejemplo no se terminan (modo demostración)
+
+**Problema:** las subastas de ejemplo tienen una fecha de fin contada desde
+que se carga la base (`NOW() + INTERVAL ...`). Con los días se vencían y la
+página se iba quedando sin armas.
+
+**Qué hace ahora:** cada vez que se abre el Dashboard, el Inventario, la página
+de una subasta, o se piden los precios en vivo, las subastas que siguen
+**'Activa'** pero ya vencieron reciben una **fecha de fin nueva** (entre 2 y 7
+días, según su id, para que no terminen todas juntas). Las **canceladas no se
+tocan**. Las ofertas y todo lo demás se conservan.
+
+Se activa y desactiva en `appConfig.py`:
+
+```python
+RENOVAR_SUBASTAS_VENCIDAS = True   # False: las subastas terminan de verdad
+```
+
+**Archivos que cambiaron:**
+
+| Archivo | Cambio |
+|---|---|
+| `appConfig.py` | Nueva opción `RENOVAR_SUBASTAS_VENCIDAS`. |
+| `model.py` | Nuevas `seleccionar_subastas_vencidas()` (SELECT) y `actualizar_fin_subasta()` (UPDATE con `%s`). |
+| `controller.py` | Nueva `renovar_subastas_vencidas()`. La llaman `subastas_dashboard`, `subastas_promovidas`, `mis_subastas`, `obtener_subasta` y `precios_actuales` antes de consultar. |
+| `sql/countervault_flask.sql` | Las 14 subastas de ejemplo duran entre 15 y 30 días desde que se carga la base (antes, entre 12 horas y 7 días). |
+
+**Probado:** subastas vencidas a mano vuelven a aparecer con fechas distintas,
+una cancelada no se renueva, y una que vence con la página abierta sigue
+activa en el precio en vivo. Las pruebas anteriores siguen pasando.
+

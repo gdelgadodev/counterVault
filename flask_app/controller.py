@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from math import isfinite
 
 import model
+from appConfig import RENOVAR_SUBASTAS_VENCIDAS
 
 # Los mismos valores que la tabla estado_arma: (estado, abreviatura, float mínimo, float máximo).
 ESTADOS = [
@@ -326,22 +327,45 @@ def obtener_filtros(datos):
     return filtros
 
 
+def renovar_subastas_vencidas():
+    """Modo demostración (RENOVAR_SUBASTAS_VENCIDAS en appConfig.py).
+
+    Las subastas de ejemplo tienen una fecha de fin contada desde que se cargó
+    la base, y con los días se van venciendo. Con esta opción, cada subasta
+    activa que ya venció recibe una fecha de fin nueva (entre 2 y 7 días, según
+    su id, para que no terminen todas a la vez). Las canceladas no se tocan.
+    """
+    if RENOVAR_SUBASTAS_VENCIDAS:
+        vencidas = model.seleccionar_subastas_vencidas()
+
+        if vencidas:
+            for fila in vencidas:
+                dias = 2 + fila["id"] % 6
+                horas = (fila["id"] * 7) % 24
+                fecha_fin = datetime.now().replace(microsecond=0) + timedelta(days=dias, hours=horas)
+                model.actualizar_fin_subasta(fila["id"], fecha_fin)
+
+
 def subastas_dashboard(usuario_id, filtros):
+    renovar_subastas_vencidas()
     tarjetas = preparar_tarjetas(model.subastas_dashboard(usuario_id, filtros))
     return tarjetas
 
 
 def subastas_promovidas(usuario_id, filtros):
+    renovar_subastas_vencidas()
     tarjetas = preparar_tarjetas(model.subastas_promovidas(usuario_id, filtros))
     return tarjetas
 
 
 def mis_subastas(usuario_id, filtros):
+    renovar_subastas_vencidas()
     tarjetas = preparar_tarjetas(model.mis_subastas(usuario_id, filtros))
     return tarjetas
 
 
 def obtener_subasta(subasta_id):
+    renovar_subastas_vencidas()
     fila = model.seleccionar_subasta(subasta_id)
     tarjeta = None
 
@@ -372,6 +396,7 @@ def precios_actuales(texto_ids):
             ids.append(int(texto))
 
     if ids:
+        renovar_subastas_vencidas()
         tarjetas = preparar_tarjetas(model.seleccionar_subastas_por_ids(ids))
 
         if tarjetas is None:
