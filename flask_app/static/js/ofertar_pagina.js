@@ -1,9 +1,5 @@
-// Página ofertar.html: cuenta regresiva real y envío de la oferta con fetch().
-// Flask responde JSON; si la oferta se registra, se pasa al inventario.
-
 const tiempoRestante = document.querySelector("[data-segundos]");
 const inputOferta = document.querySelector("#offer_price");
-
 
 function dosCifras(numero) {
     let texto = String(numero);
@@ -55,7 +51,6 @@ async function enviarOfertaPagina(enlace) {
 }
 
 
-// Se llama desde onclick="return ofertarDesdePagina(this)".
 function ofertarDesdePagina(enlace) {
     if (inputOferta.value.trim() === "") {
         alert("El monto no puede estar vacío");

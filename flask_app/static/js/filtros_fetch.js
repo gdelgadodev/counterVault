@@ -1,17 +1,15 @@
-
-
 const filtrosElegidos = {
     estado: "",
     tipo: "",
     arma: "",
     rareza: "",
 };
+
 const listasFiltro = document.querySelectorAll("#sidebar ul.select");
 const sliderPrecioFiltro = document.querySelector("#price_slider");
 const sliderFloatFiltro = document.querySelector("#float_slider");
 
-
-// En el inventario hay dos secciones; en el dashboard, una sola lista.
+//se fija si esta parado en inventario o subastas
 function contenedorDeTarjetas() {
     let contenedor = document.querySelector(".showroom .container");
 
@@ -22,7 +20,7 @@ function contenedorDeTarjetas() {
     return contenedor;
 }
 
-
+//te arma una url con los filtros aplicados "traducidos" para que la pagina los entienda
 function armarUrlFiltros() {
     let vista = "dashboard";
     let url;
@@ -41,7 +39,7 @@ function armarUrlFiltros() {
     return url;
 }
 
-
+//espera a que se arme la url, se pasa a html y usa las tarjetas que cumplan con los filtros
 async function consultarFiltros() {
     const contenedor = contenedorDeTarjetas();
     let respuesta;
@@ -56,15 +54,13 @@ async function consultarFiltros() {
 
         html = await respuesta.text();
         contenedor.innerHTML = html;
-        // Las tarjetas nuevas necesitan sus eventos (abrir modal, ofertar...).
         prepararTarjetas(contenedor);
     } catch (error) {
         console.log(error);
     }
 }
 
-
-// Guarda la opción elegida según la lista (0 = Estado, 1 = Tipos de Arma, 2 = Rareza).
+//selecciono los filtros y se dejan marcados
 function guardarOpcion(numeroLista, enlace) {
     const texto = enlace.textContent.trim();
     const itemEnlace = enlace.parentElement;
@@ -106,7 +102,7 @@ function guardarOpcion(numeroLista, enlace) {
     return textoVisible;
 }
 
-
+//cuando elijo uno, hace que la pag no se actualice y guarda la opcion con lo elegido
 function elegirOpcionFiltro(evento) {
     const enlace = evento.currentTarget;
     const lista = enlace.closest("ul.select");
@@ -127,7 +123,6 @@ function elegirOpcionFiltro(evento) {
         consultarFiltros();
     }
 }
-
 
 function iniciarFiltros() {
     const enlaces = document.querySelectorAll("#sidebar ul.select a");

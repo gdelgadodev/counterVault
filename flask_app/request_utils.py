@@ -2,7 +2,6 @@ from flask import request
 
 
 def getRequest():
-    """Retorna un diccionario con los datos recibidos por GET o POST."""
     datos = {}
 
     if request.method == "GET":

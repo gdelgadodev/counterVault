@@ -1,10 +1,3 @@
-// Crear Subasta: reemplaza a Javascripts/validation_crear_subasta.js.
-// El original buscaba un campo "pattern" (pattern_crear_subasta) que no existe
-// en crear_subasta.html, así que validateForm() se cortaba con un error.
-// Acá se usan las mismas reglas para precio, float y tiempo, se agregan los
-// menús desplegables y la imagen, y el formulario se envía con fetch() + FormData
-// (hace falta FormData para mandar la imagen). Flask responde JSON.
-
 const precio = document.getElementById("precio_crear_subasta");
 const float = document.getElementById("float_crear_subasta");
 const nombreArma = document.getElementById("nom_arma");
@@ -38,8 +31,6 @@ function esHoraValida(hora) {
     return /^([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$/.test(hora);
 }
 
-
-// Validación de los campos con <small> (mismas reglas que el archivo original).
 function validarCampos() {
     const precioValor = precio.value.trim();
     const floatValor = float.value.trim();
@@ -77,9 +68,6 @@ function validarCampos() {
     return isValid;
 }
 
-
-
-
 function validarSelecciones() {
     const mensajes = [];
 
@@ -106,8 +94,6 @@ function validarSelecciones() {
     return mensajes.length === 0;
 }
 
-
-// Muestra los errores que devolvió Flask, cada uno en su campo.
 function mostrarErroresServidor(errores) {
     const camposConSmall = {
         precio: precio,
@@ -169,7 +155,6 @@ async function enviarSubasta() {
 }
 
 
-// Se llama desde onclick="return crearSubastaConFetch()" del botón "Crear Subasta".
 function crearSubastaConFetch() {
     const camposValidos = validarCampos();
 
@@ -182,7 +167,6 @@ function crearSubastaConFetch() {
 }
 
 
-// Guarda lo elegido en un menú desplegable y lo muestra en lugar de "Seleccione...".
 function elegirOpcionSubasta(evento) {
     const enlace = evento.currentTarget;
     const lista = enlace.closest("ul.select");

@@ -1,7 +1,3 @@
-# CONTROLLER: validaciones y reglas del negocio de CounterVault.
-# Recibe los datos que llegan desde route.py, decide si son válidos, llama a
-# model.py para leer o guardar, y prepara los datos que muestran las plantillas.
-
 import re
 from datetime import datetime, timedelta
 from math import isfinite
@@ -9,7 +5,6 @@ from math import isfinite
 import model
 from appConfig import RENOVAR_SUBASTAS_VENCIDAS
 
-# Los mismos valores que la tabla estado_arma: (estado, abreviatura, float mínimo, float máximo).
 ESTADOS = [
     ("Factory New", "FN", 0.0, 0.07),
     ("Minimal Wear", "MW", 0.07, 0.15),
@@ -18,7 +13,6 @@ ESTADOS = [
     ("Battle-Scarred", "BS", 0.45, 1.0),
 ]
 
-# Los mismos valores que los enum de la tabla armas.
 TIPOS_ARMA = ["Rifles", "Knives", "Gloves", "Submachine Guns", "Pistols",
               "Agents", "Shotguns", "Machine Guns"]
 RAREZAS = ["Contraband", "Covert", "Classified", "Restricted", "Mil-Spec",
@@ -30,7 +24,6 @@ RAREZAS = ["Contraband", "Covert", "Classified", "Restricted", "Mil-Spec",
 # ===========================================================================
 
 def formatear_precio(valor):
-    """Escribe el precio como en el HTML original: $12.500 o $45,50."""
     texto = ""
 
     if valor == int(valor):
@@ -38,19 +31,16 @@ def formatear_precio(valor):
     else:
         texto = "{:,.2f}".format(valor)
 
-    # Formato argentino: punto para los miles y coma para los decimales.
     texto = texto.replace(",", "#").replace(".", ",").replace("#", ".")
     return "$" + texto
 
 
 def formatear_saldo(valor):
-    """Escribe el saldo como en el menú Perfil original: $135.53."""
     texto = "$" + "{:.2f}".format(valor)
     return texto
 
 
 def formatear_numero_simple(valor):
-    """46.0 -> '46'; 46.5 -> '46.50' (como el placeholder 'Oferta mínima: $46')."""
     texto = "{:.2f}".format(valor)
 
     if valor == int(valor):
@@ -60,7 +50,6 @@ def formatear_numero_simple(valor):
 
 
 def formatear_tiempo(segundos):
-    """Segundos -> 'hh:mm:ss', el mismo formato que countdowns.js."""
     horas = segundos // 3600
     minutos = (segundos % 3600) // 60
     resto = segundos % 60
@@ -79,7 +68,6 @@ def abreviatura_estado(estado):
 
 
 def preparar_tarjeta(fila):
-    """Agrega a una fila de model.py los textos que usan las plantillas."""
     tarjeta = dict(fila)
     mejor_oferta = fila["mejorOferta"]
 
@@ -108,7 +96,6 @@ def preparar_tarjeta(fila):
 
 
 def preparar_tarjetas(filas):
-    """None si falló la consulta; si no, la lista de tarjetas."""
     tarjetas = None
 
     if filas is not None:
@@ -134,12 +121,10 @@ def validar_email(email):
 
 
 def iniciar_sesion(datos):
-    """Retorna (usuario, error). usuario es None si no se pudo entrar."""
     usuario, consulta_ok = model.buscar_usuario_por_mail(datos.get("email", "").strip())
     error = ""
 
     if not consulta_ok:
-        # El detalle del error queda en la terminal donde corre python run.py.
         error = "No se pudo conectar con la base de datos (ver la terminal)"
     elif usuario is None or usuario["clave"] != datos.get("password", ""):
         usuario = None
@@ -149,7 +134,6 @@ def iniciar_sesion(datos):
 
 
 def dato_disponible(campo, valor):
-    """True si el usuario o mail está libre, False si ya existe, None si no se pudo saber."""
     existe = model.existe_usuario(campo, valor)
     disponible = None
 
@@ -160,10 +144,6 @@ def dato_disponible(campo, valor):
 
 
 def validar_registro(datos):
-    """Vuelve a validar en Python lo mismo que validation_register.js.
-
-    Retorna un diccionario {campo: mensaje} con los errores encontrados.
-    """
     errores = {}
     usuario = datos.get("usuario", "").strip()
     mail = datos.get("mail", "").strip()
@@ -198,7 +178,6 @@ def validar_registro(datos):
 
 
 def registrar_usuario(datos):
-    """Retorna (usuario, errores). usuario es el registro recién creado o None."""
     errores = validar_registro(datos)
     usuario = None
 
@@ -214,7 +193,6 @@ def registrar_usuario(datos):
 
 
 def saldo_texto(usuario_id):
-    """Texto del saldo para el menú Perfil ($0.00 si no se pudo consultar)."""
     saldo = model.consultar_saldo(usuario_id)
     texto = "$0.00"
 
@@ -225,11 +203,6 @@ def saldo_texto(usuario_id):
 
 
 def depositar(usuario_id, datos):
-    """Revisa el formulario de deposito_dinero.html y registra el Ingreso.
-
-    Retorna {campo: mensaje}; vacío si salió bien. Los datos de la tarjeta
-    solo se validan: no se guardan en ningún lado (ver CAMBIOS.md).
-    """
     errores = {}
     monto = 0
     campos_obligatorios = ["po", "cc", "fechaVencimiento", "cod_seguridad",
@@ -259,7 +232,6 @@ def depositar(usuario_id, datos):
 # ===========================================================================
 
 def normalizar_estado(texto):
-    """'Factory New (FN)' -> 'Factory New'. Retorna '' si no es un estado válido."""
     estado = ""
     texto_limpio = texto.split("(")[0].strip()
 
@@ -271,7 +243,6 @@ def normalizar_estado(texto):
 
 
 def normalizar_rareza(texto):
-    """'Consumer Grade' (texto del menú) -> 'Consumer-Grade' (valor de la base)."""
     rareza = ""
     texto_limpio = texto.strip().replace(" ", "-")
 
@@ -282,7 +253,6 @@ def normalizar_rareza(texto):
 
 
 def leer_numero(texto):
-    """Texto -> número. None si no es un número válido."""
     numero = None
 
     try:
@@ -297,7 +267,6 @@ def leer_numero(texto):
 
 
 def obtener_filtros(datos):
-    """Toma los datos de getRequest() y deja solo filtros válidos."""
     filtros = {}
     tipo = datos.get("tipo", "").strip()
     arma = datos.get("arma", "").strip()
@@ -328,13 +297,6 @@ def obtener_filtros(datos):
 
 
 def renovar_subastas_vencidas():
-    """Modo demostración (RENOVAR_SUBASTAS_VENCIDAS en appConfig.py).
-
-    Las subastas de ejemplo tienen una fecha de fin contada desde que se cargó
-    la base, y con los días se van venciendo. Con esta opción, cada subasta
-    activa que ya venció recibe una fecha de fin nueva (entre 2 y 7 días, según
-    su id, para que no terminen todas a la vez). Las canceladas no se tocan.
-    """
     if RENOVAR_SUBASTAS_VENCIDAS:
         vencidas = model.seleccionar_subastas_vencidas()
 
@@ -376,7 +338,6 @@ def obtener_subasta(subasta_id):
 
 
 def precio_maximo_slider():
-    """Máximo del slider de Precio: el precio más alto de las subastas activas."""
     maximo = model.precio_maximo_activo()
     resultado = 100
 
@@ -387,7 +348,6 @@ def precio_maximo_slider():
 
 
 def precios_actuales(texto_ids):
-    """Datos para precios_en_vivo.js. None si falló la consulta."""
     ids = []
     precios = []
 
@@ -420,7 +380,6 @@ def precios_actuales(texto_ids):
 # ===========================================================================
 
 def ofertar(usuario_id, subasta_id, texto_oferta):
-    """Retorna (exito, mensaje)."""
     exito = False
     mensaje = ""
     subasta = obtener_subasta(subasta_id)
@@ -464,7 +423,6 @@ def ofertar(usuario_id, subasta_id, texto_oferta):
 
 
 def cancelar_subasta(usuario_id, subasta_id):
-    """Retorna (exito, mensaje)."""
     exito = False
     mensaje = "No se pudo cancelar la subasta."
 
@@ -480,7 +438,6 @@ def cancelar_subasta(usuario_id, subasta_id):
 # ===========================================================================
 
 def segundos_de_tiempo(texto):
-    """'hh:mm:ss' -> segundos. Retorna None si el formato no es válido."""
     segundos = None
 
     if re.fullmatch(r"([0-1]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]", texto):
@@ -491,11 +448,6 @@ def segundos_de_tiempo(texto):
 
 
 def validar_subasta(datos):
-    """Vuelve a validar en Python el formulario de crear_subasta.html.
-
-    Retorna {campo: mensaje}. Los nombres de campo coinciden con los que
-    usa crear_subasta_fetch.js para mostrar cada error.
-    """
     errores = {}
     tipo = datos.get("tipo_arma", "").strip()
     arma = datos.get("arma", "").strip()
@@ -535,8 +487,6 @@ def validar_subasta(datos):
 
 
 def crear_subasta(usuario_id, datos):
-    """Guarda el arma y la subasta. datos["subirFotoSkin"] ya tiene el nombre
-    del archivo guardado por uploadFile(). Retorna (exito, mensaje)."""
     exito = False
     mensaje = ""
     ruta_imagen = "uploads/" + datos["subirFotoSkin"]

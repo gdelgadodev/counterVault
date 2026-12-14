@@ -1,9 +1,3 @@
-// Precio en vivo: cada INTERVALO_PRECIOS milisegundos (config.py) fetch() le
-// pide a Flask el precio actual de las subastas que están en pantalla.
-// Flask responde JSON con una lista: [{id, precio_texto, oferta_minima, ...}].
-
-// Actualiza los textos de una tarjeta (y de su modal) con los datos de Flask.
-// También la usan ofertas_fetch.js e inventario_fetch.js después de ofertar.
 function actualizarTarjeta(tarjeta, datos) {
     const inputDashboard = tarjeta.querySelector(".modal input[type='text']");
     const inputInventario = tarjeta.querySelector(".oferta-input");
@@ -15,13 +9,13 @@ function actualizarTarjeta(tarjeta, datos) {
         tarjeta.dataset.segundos = datos["segundos"];
     }
 
-    // Modal del dashboard: "Oferta mínima: $46"
+    //modal dashboard
     if (inputDashboard !== null) {
         inputDashboard.placeholder = "Oferta mínima: $" + datos["oferta_minima_texto"];
         inputDashboard.dataset.minimo = datos["oferta_minima"];
     }
 
-    // Modal del inventario: "Precio Actual" y "Tu Oferta (mínimo: $46):"
+    //modal inventario
     if (inputInventario !== null) {
         inputInventario.min = datos["oferta_minima_texto"];
         inputInventario.placeholder = "$" + datos["oferta_minima_texto"];
@@ -33,9 +27,6 @@ function actualizarTarjeta(tarjeta, datos) {
     }
 }
 
-
-// Después de ofertar, Flask manda el saldo nuevo (la oferta queda reservada).
-// Se escribe en el menú Perfil del encabezado, sin recargar la página.
 function actualizarSaldoEncabezado(datos) {
     const enlaceSaldo = document.getElementById("saldo_encabezado");
 
@@ -43,7 +34,6 @@ function actualizarSaldoEncabezado(datos) {
         enlaceSaldo.textContent = "Saldo: " + datos["saldo_texto"];
     }
 }
-
 
 async function consultarPrecios() {
     const tarjetas = document.querySelectorAll(".armaOfertar[data-id]");
@@ -75,7 +65,6 @@ async function consultarPrecios() {
             if (tarjeta !== null && precio["activa"]) {
                 actualizarTarjeta(tarjeta, precio);
             } else if (tarjeta !== null) {
-                // La subasta terminó o la cancelaron: se saca de la pantalla.
                 tarjeta.remove();
             }
         }

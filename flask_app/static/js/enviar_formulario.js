@@ -1,5 +1,3 @@
-
-
 function enviarSiEsValido() {
     const formulario = document.querySelector("#form");
 
@@ -7,6 +5,5 @@ function enviarSiEsValido() {
         formulario.submit();
     }
 
-    // false evita que el enlace <a> cambie de página
     return false;
 }

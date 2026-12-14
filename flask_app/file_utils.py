@@ -6,7 +6,6 @@ from werkzeug.utils import secure_filename
 
 
 def uploadFile(datos=None, campo="archivo", carpeta="static/uploads", extensiones_permitidas=None):
-    """Guarda un archivo válido y completa el diccionario recibido."""
     if datos is None:
         datos = {}
 

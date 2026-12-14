@@ -1,8 +1,3 @@
-// Dashboard: el botón "Continuar" del modal envía la oferta a Flask con fetch().
-// Antes (validation_oferta.js) solo validaba y saltaba a inventory.html.
-// Usa las mismas reglas de validación y las funciones setErrorFor() /
-// setSuccessFor() de validation_oferta.js. Flask responde JSON.
-
 function validarOfertaDashboard(input, formControl, small) {
     const ofertaValor = input.value.trim();
     const minimo = parseFloat(input.dataset.minimo);
@@ -48,7 +43,6 @@ async function enviarOferta(boton, modal, input, formControl, small) {
             setSuccessFor(formControl, small);
             small.innerText = datos["mensaje"];
             input.value = "";
-            // Se cierra el modal, igual que botonAgregarOferta.js con "Cerrar".
             modal.closest(".modal-container").classList.remove("show");
         } else {
             setErrorFor(formControl, small, datos["mensaje"]);
@@ -62,7 +56,6 @@ async function enviarOferta(boton, modal, input, formControl, small) {
 }
 
 
-// Se llama desde onclick="return ofertarConFetch(this)".
 function ofertarConFetch(boton) {
     const modal = document.getElementById(boton.dataset.modal);
     const input = modal.querySelector("input[type='text']");
@@ -75,7 +68,6 @@ function ofertarConFetch(boton) {
 
     return false;
 }
-
 
 
 function prepararTarjetas(contenedor) {

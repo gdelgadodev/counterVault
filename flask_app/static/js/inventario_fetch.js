@@ -1,12 +1,3 @@
-// Inventario: envía con fetch() las ofertas de "Subastas Promovidas" y las
-// cancelaciones de "Mis Subastas". Flask responde JSON.
-//
-// Los archivos originales siguen funcionando igual:
-// - botonInventarioOferta.js valida la oferta y cierra el modal (realizarOferta).
-// - botonCancelarSubasta.js cierra la confirmación al tocar "Sí".
-// Este archivo agrega un segundo evento a esos mismos botones que, después
-// de lo anterior, avisa a Flask.
-
 async function enviarOfertaInventario(evento) {
     const boton = evento.currentTarget;
     const tarjeta = boton.closest(".armaOfertar");
@@ -14,11 +5,11 @@ async function enviarOfertaInventario(evento) {
     const input = contenedorModal.querySelector(".oferta-input");
     const formControl = input.parentElement;
     const small = formControl.querySelector("small");
-    const datosFormulario = new FormData();
+    const datosFormulario = new FormData(); //los datos del arma con la imagen
     let respuesta;
     let datos;
 
-    // realizarOferta() deja la clase "exito" solo si la oferta es válida.
+    
     if (formControl.className !== "form-control exito") {
         return;
     }
@@ -42,7 +33,6 @@ async function enviarOfertaInventario(evento) {
             input.value = "";
             formControl.className = "form-control";
         } else {
-            // Flask rechazó la oferta: se vuelve a abrir el modal con el motivo.
             contenedorModal.classList.add("show");
             setErrorFor(formControl, small, datos["mensaje"]);
         }
@@ -83,10 +73,6 @@ function agregarEventos(elementos, nombreEvento, funcion) {
     }
 }
 
-
-// Cuando filtros_fetch.js reemplaza las tarjetas, las nuevas no tienen los
-// eventos que los archivos originales agregaron al cargar la página.
-// Se agregan usando las MISMAS funciones de esos archivos y, después, las de acá.
 function prepararTarjetas(contenedor) {
     agregarEventos(contenedor.querySelectorAll(".open"), "click", abrirModal);
     agregarEventos(contenedor.querySelectorAll(".close-oferta"), "click", cerrarModal);
@@ -106,7 +92,4 @@ function agregarEventosFetch(contenedor) {
     agregarEventos(contenedor.querySelectorAll(".confirm"), "click", cancelarSubastaConFetch);
 }
 
-
-// Las tarjetas que vienen con la página ya tienen los eventos originales:
-// solo se agregan los de fetch().
 agregarEventosFetch(document);

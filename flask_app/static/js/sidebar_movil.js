@@ -1,9 +1,5 @@
-// Panel de Filtros en pantallas angostas (870 px o menos).
-// Usa las funciones de Javascripts/filtros.js (ocultarSidebar).
-
 const botonFiltrosMovil = document.querySelector(".btn-toggle-sidebar");
 const panelFiltrosMovil = document.getElementById("sidebar");
-
 
 function panelEsFlotante() {
     return window.getComputedStyle(panelFiltrosMovil).position === "fixed";
@@ -24,7 +20,6 @@ function ubicarPanelFiltros() {
             panelFiltrosMovil.style.height = "";
         }
     } else {
-        
         panelFiltrosMovil.style.top = "";
         panelFiltrosMovil.style.maxHeight = "";
         panelFiltrosMovil.style.height = "";

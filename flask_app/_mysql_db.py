@@ -1,5 +1,3 @@
-"""Funciones simples para acceder a MySQL desde los ejemplos de PWM."""
-
 import mysql.connector
 
 
@@ -18,10 +16,6 @@ def _conectar(configDB):
 
 
 def selectDB(configDB, sql, valores=None, title=False, dictionary=False):
-    """Ejecuta un SELECT y retorna tuplas o diccionarios.
-
-    Si title es True, el primer elemento del resultado contiene los títulos.
-    """
     conexion = None
     cursor = None
     registros = None

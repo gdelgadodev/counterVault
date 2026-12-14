@@ -1,8 +1,3 @@
-// Reemplaza a Javascripts/countdowns.js en las páginas de Flask.
-// countdowns.js inventaba un tiempo al azar; acá cada tarjeta trae de Flask
-// los segundos que le quedan (data-segundos) y el precio actual (data-precio).
-// precios_en_vivo.js actualiza esos dos datos cada pocos segundos.
-
 function agregarCeroContador(numero) {
     let texto = String(numero);
 

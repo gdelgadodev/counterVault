@@ -1,7 +1,3 @@
-# ROUTE: las rutas de Flask de CounterVault.
-# Cada ruta: verifica la sesión, toma los datos con getRequest(), llama al
-# controller y decide qué devolver (plantilla, redirección, HTML parcial o JSON).
-
 import os
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
@@ -40,7 +36,6 @@ def guardar_sesion(usuario):
 
 @app.context_processor
 def datos_encabezado():
-    """Variables disponibles en todas las plantillas (el saldo del menú Perfil)."""
     texto = "$0.00"
 
     if usuario_conectado():
@@ -57,11 +52,7 @@ def archivo_demasiado_grande(error):
     respuesta = jsonify({"exito": False, "mensaje": mensaje, "errores": {"foto": mensaje}}), 413
     return respuesta
 
-
-# ---------------------------------------------------------------------------
-# Sesión: login, registro, recuperar contraseña y logout
-# ---------------------------------------------------------------------------
-
+# sesion: login, registro, recuperar contraseña y logout
 @app.route("/")
 def inicio():
     respuesta = redirect(url_for("login"))
@@ -114,7 +105,6 @@ def registro():
 
 @app.route("/usuarios/disponible")
 def usuario_disponible():
-    """fetch() desde register.html: ¿el usuario o mail ya existe? Responde JSON."""
     datos = getRequest()
     disponible = controller.dato_disponible(datos.get("campo", ""), datos.get("valor", "").strip())
     estado_http = 200
@@ -139,10 +129,8 @@ def logout():
     return respuesta
 
 
-# ---------------------------------------------------------------------------
-# Páginas con subastas
-# ---------------------------------------------------------------------------
 
+#paginas con subastas
 @app.route("/dashboard")
 def dashboard():
     respuesta = None
@@ -183,7 +171,6 @@ def inventario():
 
 @app.route("/subastas/filtrar")
 def filtrar_subastas():
-    """fetch() desde el sidebar de Filtros. Responde HTML parcial (Jinja)."""
     datos = getRequest()
     filtros = controller.obtener_filtros(datos)
     respuesta = None
@@ -212,7 +199,6 @@ def filtrar_subastas():
 
 @app.route("/subastas/precios")
 def consultar_precios():
-    """fetch() cada pocos segundos (precio en vivo). Responde JSON."""
     datos = getRequest()
     respuesta = None
 
@@ -231,7 +217,6 @@ def consultar_precios():
 
 @app.route("/subastas/<int:id>/ofertar", methods=["POST"])
 def ofertar_subasta(id):
-    """fetch() desde los modales de oferta. Responde JSON."""
     datos = getRequest()
     estado_http = 200
     subasta = None
@@ -266,7 +251,6 @@ def ofertar_subasta(id):
 
 @app.route("/subastas/<int:id>/cancelar", methods=["POST"])
 def cancelar(id):
-    """fetch() desde el "Sí" de Cancelar Subasta. Responde JSON."""
     estado_http = 200
 
     if not usuario_conectado():
@@ -285,7 +269,6 @@ def cancelar(id):
 
 @app.route("/subastas/<int:id>")
 def pagina_ofertar(id):
-    """La página ofertar.html original, con los datos de una subasta."""
     respuesta = None
 
     if not usuario_conectado():
@@ -313,7 +296,6 @@ def pagina_crear_subasta():
 
 @app.route("/subastas/crear", methods=["POST"])
 def guardar_subasta():
-    """fetch() + FormData desde crear_subasta.html (incluye la imagen). Responde JSON."""
     datos = getRequest()
     errores = {}
     exito = False
@@ -353,10 +335,7 @@ def guardar_subasta():
     return respuesta
 
 
-# ---------------------------------------------------------------------------
-# Depositar fondos
-# ---------------------------------------------------------------------------
-
+#depositar fondos
 @app.route("/deposito", methods=["GET", "POST"])
 def deposito():
     datos = {}
