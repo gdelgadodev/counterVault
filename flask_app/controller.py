@@ -19,10 +19,7 @@ RAREZAS = ["Contraband", "Covert", "Classified", "Restricted", "Mil-Spec",
            "Industrial-Grade", "Consumer-Grade"]
 
 
-# ===========================================================================
-# Formato de los datos que se muestran en las páginas
-# ===========================================================================
-
+#formato de los datos que se muestran en las pags
 def formatear_precio(valor):
     texto = ""
 
@@ -107,10 +104,7 @@ def preparar_tarjetas(filas):
     return tarjetas
 
 
-# ===========================================================================
-# Usuarios: login, registro y saldo
-# ===========================================================================
-
+#usuarios: login, registro y saldo
 def validar_email(email):
     email_valido = False
 
@@ -227,10 +221,7 @@ def depositar(usuario_id, datos):
     return errores
 
 
-# ===========================================================================
-# Subastas: filtros y listados
-# ===========================================================================
-
+#subastas: filtros y listados
 def normalizar_estado(texto):
     estado = ""
     texto_limpio = texto.split("(")[0].strip()
@@ -375,10 +366,7 @@ def precios_actuales(texto_ids):
     return precios
 
 
-# ===========================================================================
-# Subastas: ofertar y cancelar
-# ===========================================================================
-
+#subastas: ofertar y cancelar
 def ofertar(usuario_id, subasta_id, texto_oferta):
     exito = False
     mensaje = ""
@@ -404,8 +392,6 @@ def ofertar(usuario_id, subasta_id, texto_oferta):
         saldo = model.consultar_saldo(usuario_id)
         mejor = model.buscar_mejor_oferta(subasta_id)
 
-        # Si la oferta más alta ya es tuya, esa plata está reservada en esta
-        # misma subasta: al subirla se libera, así que cuenta como disponible.
         if saldo is not None and mejor is not None and mejor["usuario_id"] == usuario_id:
             saldo = saldo + float(mejor["valor"])
 
@@ -433,10 +419,8 @@ def cancelar_subasta(usuario_id, subasta_id):
     return exito, mensaje
 
 
-# ===========================================================================
-# Subastas: crear
-# ===========================================================================
 
+#crear subastas
 def segundos_de_tiempo(texto):
     segundos = None
 

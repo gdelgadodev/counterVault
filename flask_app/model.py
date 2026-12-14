@@ -16,7 +16,7 @@ SQL_TARJETAS = """
 SQL_PRECIO_ACTUAL = """COALESCE((SELECT MAX(oferta.valor) FROM oferta
     WHERE oferta.subasta_id = subasta.id), subasta.precioMinimo)"""
 
-# Usuarios
+#usuarios
 def buscar_usuario_por_mail(mail):
     sql = """
         SELECT id, mail, `contraseña` AS clave, nombreDeUsuario
@@ -60,10 +60,7 @@ def insertar_usuario(mail, clave, nombre):
     return filas_insertadas
 
 
-# ---------------------------------------------------------------------------
-# Saldo
-# ---------------------------------------------------------------------------
-
+#saldo
 def consultar_saldo(usuario_id):
     sql = """
         SELECT
@@ -98,8 +95,7 @@ def insertar_deposito(usuario_id, monto):
     filas_insertadas = insertDB(CONFIG_DB, sql, (monto, usuario_id))
     return filas_insertadas
 
-# Subastas: listados con filtros
-
+#subastas: listados con filtros
 def agregar_condiciones_filtros(filtros, condiciones, valores):
     if "estado" in filtros:
         condiciones.append("estado_arma.estado = %s")
@@ -192,7 +188,7 @@ def precio_maximo_activo():
     return maximo
 
 
-# Subastas: ofertar, cancelar y crear
+#subastas: ofertar, cancelar y crear
 def insertar_oferta(usuario_id, subasta_id, valor):
     sql = "INSERT INTO oferta (usuario_id, subasta_id, valor) VALUES (%s, %s, %s)"
     filas_insertadas = insertDB(CONFIG_DB, sql, (usuario_id, subasta_id, valor))
